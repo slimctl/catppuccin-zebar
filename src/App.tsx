@@ -47,19 +47,22 @@ export function App() {
         </Show>
       </div>
       {/* What you glance at: date, time and weather. */}
-      <div class="pill gap-3 not-has-[*]:hidden">
-        <Show when={isVisible('date') && output.date}>
-          {(date) => <Clock formatted={date().formatted} />}
-        </Show>
-        <Show when={isVisible('weather') && output.weather}>
-          {(weather) => (
-            <Weather weather={weather()} city={city()?.name ?? output.ip?.approxCity} />
-          )}
-        </Show>
+      {/* The outer div keeps the middle column, even when the pill inside is hidden. */}
+      <div>
+        <div class="pill gap-3 empty:hidden">
+          <Show when={isVisible('date') && output.date}>
+            {(date) => <Clock formatted={date().formatted} />}
+          </Show>
+          <Show when={isVisible('weather') && output.weather}>
+            {(weather) => (
+              <Weather weather={weather()} city={city()?.name ?? output.ip?.approxCity} />
+            )}
+          </Show>
+        </div>
       </div>
       <div class="flex gap-2 justify-self-end">
         {/* Controls. A group disappears when everything in it is hidden. */}
-        <div class="pill gap-2.5 not-has-[*]:hidden">
+        <div class="pill gap-2.5 empty:hidden">
           <Show when={isVisible('keyboard') && output.keyboard}>
             {(keyboard) => <Keyboard layout={keyboard().layout} />}
           </Show>
@@ -72,7 +75,7 @@ export function App() {
           </Show>
         </div>
         {/* System */}
-        <div class="pill gap-2.5 not-has-[*]:hidden">
+        <div class="pill gap-2.5 empty:hidden">
           <Show when={isVisible('network') && hasNetworkParts() && output.network}>
             {(network) => <Network network={network()} publicIp={output.ip?.address} />}
           </Show>
