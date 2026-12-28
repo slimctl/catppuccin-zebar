@@ -37,8 +37,10 @@ export function Network(props: { network: NonNullable<Output['network']> }) {
       class="text-ctp-sky"
       label={
         <>
-          <Icon size={14} />
-          <span class="hidden 2xl:inline">{props.network.defaultGateway?.ssid}</span>
+          <Show when={isVisible('network')}>
+            <Icon size={14} />
+            <span class="hidden 2xl:inline">{props.network.defaultGateway?.ssid}</span>
+          </Show>
           <Show when={isVisible('speed') && props.network.traffic}>
             {(traffic) => (
               <span class="flex items-center gap-2 tabular-nums">

@@ -4,6 +4,7 @@ export const TOGGLES = {
   media: 'Music',
   volume: 'Volume',
   weather: 'Weather',
+  network: 'Network',
   speed: 'Speed',
   cpu: 'CPU',
   memory: 'RAM',

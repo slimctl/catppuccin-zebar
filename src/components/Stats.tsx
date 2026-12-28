@@ -25,7 +25,9 @@ function batteryStatus(battery: Battery) {
 export function Stats(props: { output: Output }) {
   return (
     <>
-      <Show when={props.output.network}>{(network) => <Network network={network()} />}</Show>
+      <Show when={(isVisible('network') || isVisible('speed')) && props.output.network}>
+        {(network) => <Network network={network()} />}
+      </Show>
       <Show when={isVisible('cpu') && props.output.cpu}>
         {(cpu) => (
           <HoverPanel
