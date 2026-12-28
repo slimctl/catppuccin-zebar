@@ -12,10 +12,14 @@ import { Weather } from './components/Weather';
 import { Workspaces } from './components/Workspaces';
 import { applyPreferences } from './state/apply';
 import { background, city, isVisible } from './state/preferences';
+import { partsOf } from './utils/settings';
 import { output } from './zebar/providers';
 
 export function App() {
   applyPreferences();
+
+  // With every part off, the network item would be an empty gap in its pill.
+  const hasNetworkParts = () => partsOf('network').some((part) => isVisible(part.key));
 
   return (
     <main
@@ -63,7 +67,7 @@ export function App() {
         </div>
         {/* System */}
         <div class="pill gap-2.5 not-has-[*]:hidden">
-          <Show when={isVisible('network') && output.network}>
+          <Show when={isVisible('network') && hasNetworkParts() && output.network}>
             {(network) => <Network network={network()} publicIp={output.ip?.address} />}
           </Show>
           <Show when={isVisible('cpu') && output.cpu}>{(cpu) => <Cpu cpu={cpu()} />}</Show>

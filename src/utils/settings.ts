@@ -16,7 +16,7 @@ export const WIDGETS = {
   volume: { label: 'Volume', parts: { percent: 'Percentage' } },
   network: {
     label: 'Network',
-    parts: { name: 'Wi-Fi name', download: 'Download', upload: 'Upload' },
+    parts: { icon: 'Icon', name: 'Wi-Fi name', download: 'Download', upload: 'Upload' },
   },
   cpu: { label: 'CPU', parts: { percent: 'Percentage' } },
   memory: { label: 'RAM', parts: { percent: 'Percentage' } },

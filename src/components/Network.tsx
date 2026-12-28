@@ -43,13 +43,15 @@ export function Network(props: {
       title="Network"
       label={
         <>
-          <Icon
-            size={14}
-            class={iconClass(
-              connection() ? null : 'critical',
-              'text-ctp-blue accent-icons:text-accent',
-            )}
-          />
+          <Show when={isVisible('network.icon')}>
+            <Icon
+              size={14}
+              class={iconClass(
+                connection() ? null : 'critical',
+                'text-ctp-blue accent-icons:text-accent',
+              )}
+            />
+          </Show>
           <Show when={isVisible('network.name')}>
             <span class="hidden 2xl:inline">{props.network.defaultGateway?.ssid}</span>
           </Show>
