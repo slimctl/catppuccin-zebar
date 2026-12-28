@@ -1,0 +1,23 @@
+@import "tailwindcss";
+/* Also defines the .latte, .frappe, .macchiato and .mocha flavor classes. */
+@import "@catppuccin/tailwindcss/mocha.css";
+
+@theme inline {
+  /* --accent is set by the palette menu. */
+  --color-accent: var(--accent, var(--catppuccin-color-mauve));
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    user-select: none;
+  }
+}
+
+@utility pill {
+  @apply flex h-7 items-center gap-2 rounded-full bg-ctp-base/90 px-3;
+}
