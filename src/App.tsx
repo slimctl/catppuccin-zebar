@@ -1,6 +1,7 @@
 import { Show } from 'solid-js';
 import { Stats } from './components/Stats';
 import { TilingDirection } from './components/TilingDirection';
+import { Weather } from './components/Weather';
 import { Workspaces } from './components/Workspaces';
 import { output } from './providers';
 
@@ -15,6 +16,9 @@ export function App() {
       </div>
       <div class="pill gap-3 justify-self-end">
         <Show when={output.glazewm}>{(glazewm) => <TilingDirection glazewm={glazewm()} />}</Show>
+        <Show when={output.weather}>
+          {(weather) => <Weather weather={weather()} city={output.ip?.approxCity} />}
+        </Show>
         <Stats output={output} />
       </div>
     </main>
