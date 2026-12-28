@@ -1,8 +1,8 @@
 import Settings from '@lucide/solid/icons/settings';
-import { createSignal, For, onCleanup } from 'solid-js';
+import { For, onCleanup } from 'solid-js';
+import { closePanel, isOpen, openPanel } from '../state/panel';
 import { isVisible, toggle } from '../state/preferences';
 import { TOGGLE_KEYS, TOGGLES } from '../utils/settings';
-import { expandWindow, restoreWindow } from '../zebar/window';
 import { MenuOption } from './MenuOption';
 import { ThemeOptions } from './ThemeOptions';
 
@@ -10,15 +10,13 @@ import { ThemeOptions } from './ThemeOptions';
 const GAP = 8;
 
 export function SettingsMenu() {
-  const [open, setOpen] = createSignal(false);
+  const open = () => isOpen('settings');
   let root: HTMLDivElement | undefined;
   let panel: HTMLDivElement | undefined;
 
   const show = (next: boolean) => {
-    if (next === open()) return;
-    setOpen(next);
-    if (next) expandWindow((panel?.offsetHeight ?? 0) + GAP * 2);
-    else restoreWindow();
+    if (next) openPanel('settings', (panel?.offsetHeight ?? 0) + GAP * 2, true);
+    else closePanel('settings');
   };
 
   // Close on Escape, on a click elsewhere in the window, or when another window gets focus.
@@ -37,7 +35,7 @@ export function SettingsMenu() {
     document.removeEventListener('pointerdown', onPointerDown);
     document.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('blur', onBlur);
-    restoreWindow();
+    closePanel('settings');
   });
 
   return (

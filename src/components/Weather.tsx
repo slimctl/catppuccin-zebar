@@ -8,8 +8,9 @@ import CloudSun from '@lucide/solid/icons/cloud-sun';
 import Moon from '@lucide/solid/icons/moon';
 import Sun from '@lucide/solid/icons/sun';
 import { dynamic } from '@solidjs/web';
+import { Show } from 'solid-js';
 import type { Output } from '../zebar/providers';
-import { HoverDetails } from './HoverDetails';
+import { Detail, HoverPanel } from './HoverPanel';
 
 type WeatherOutput = NonNullable<Output['weather']>;
 
@@ -32,24 +33,27 @@ export function Weather(props: { weather: WeatherOutput; city: string | undefine
   // Swaps the component when the status changes. Cloud covers a status we do not know.
   const Icon = dynamic(() => ICONS[props.weather.status] ?? Cloud);
 
-  const details = () => {
-    // 'light_rain_night' reads as 'Light rain'.
-    const sky = props.weather.status.replace(/_(day|night)$/, '').replaceAll('_', ' ');
-    return [
-      props.city,
-      sky.charAt(0).toUpperCase() + sky.slice(1),
-      `Wind ${Math.round(props.weather.windSpeed)} km/h`,
-      `${Math.round(props.weather.fahrenheitTemp)}°F`,
-    ]
-      .filter(Boolean)
-      .join(' · ');
+  // 'light_rain_night' reads as 'Light rain'.
+  const sky = () => {
+    const words = props.weather.status.replace(/_(day|night)$/, '').replaceAll('_', ' ');
+    return words.charAt(0).toUpperCase() + words.slice(1);
   };
 
   return (
-    <span class="group flex items-center gap-1 text-ctp-blue">
-      <HoverDetails text={details()} />
-      <Icon size={14} />
-      {Math.round(props.weather.celsiusTemp)}°C
-    </span>
+    <HoverPanel
+      title="Weather"
+      class="text-ctp-blue"
+      label={
+        <>
+          <Icon size={14} />
+          {Math.round(props.weather.celsiusTemp)}°C
+        </>
+      }
+    >
+      <Show when={props.city}>{(city) => <Detail label="City" value={city()} />}</Show>
+      <Detail label="Sky" value={sky()} />
+      <Detail label="Wind" value={`${Math.round(props.weather.windSpeed)} km/h`} />
+      <Detail label="Fahrenheit" value={`${Math.round(props.weather.fahrenheitTemp)}°F`} />
+    </HoverPanel>
   );
 }

@@ -7,19 +7,19 @@ import { Show } from 'solid-js';
 import { isVisible } from '../state/preferences';
 import { formatDuration, formatGigabytes } from '../utils/format';
 import type { Output } from '../zebar/providers';
-import { HoverDetails } from './HoverDetails';
+import { Detail, HoverPanel } from './HoverPanel';
 import { Network } from './Network';
 
-function batteryDetails(battery: NonNullable<Output['battery']>) {
-  const { isCharging, timeTillEmpty, timeTillFull, healthPercent } = battery;
+type Battery = NonNullable<Output['battery']>;
+
+function batteryStatus(battery: Battery) {
+  const { isCharging, timeTillEmpty, timeTillFull } = battery;
   const time = isCharging
     ? timeTillFull && `${formatDuration(timeTillFull)} until full`
     : timeTillEmpty && `${formatDuration(timeTillEmpty)} left`;
 
   // On Windows, 'full' means on mains power and not charging, at any charge level.
-  const status = battery.state === 'full' ? 'Plugged in, not charging' : time || battery.state;
-
-  return [status, `Health ${Math.round(healthPercent)}%`].join(' · ');
+  return battery.state === 'full' ? 'Plugged in' : time || battery.state;
 }
 
 export function Stats(props: { output: Output }) {
@@ -28,42 +28,63 @@ export function Stats(props: { output: Output }) {
       <Show when={props.output.network}>{(network) => <Network network={network()} />}</Show>
       <Show when={isVisible('cpu') && props.output.cpu}>
         {(cpu) => (
-          <span class="group flex items-center gap-1 text-ctp-peach">
-            <HoverDetails
-              text={`${(cpu().frequency / 1000).toFixed(1)} GHz · ${cpu().physicalCoreCount} cores · ${cpu().logicalCoreCount} threads`}
-            />
-            <Cpu size={14} />
-            <span class="min-w-[3ch] tabular-nums">{Math.round(cpu().usage)}%</span>
-          </span>
+          <HoverPanel
+            title="CPU"
+            class="text-ctp-peach"
+            label={
+              <>
+                <Cpu size={14} />
+                <span class="min-w-[3ch] tabular-nums">{Math.round(cpu().usage)}%</span>
+              </>
+            }
+          >
+            <Detail label="Speed" value={`${(cpu().frequency / 1000).toFixed(1)} GHz`} />
+            <Detail label="Cores" value={String(cpu().physicalCoreCount)} />
+            <Detail label="Threads" value={String(cpu().logicalCoreCount)} />
+          </HoverPanel>
         )}
       </Show>
       <Show when={isVisible('memory') && props.output.memory}>
         {(memory) => (
-          <span class="group flex items-center gap-1 text-ctp-green">
-            <HoverDetails
-              text={`${formatGigabytes(memory().usedMemory)} of ${formatGigabytes(memory().totalMemory)} GB used`}
-            />
-            <MemoryStick size={14} />
-            <span class="min-w-[3ch] tabular-nums">{Math.round(memory().usage)}%</span>
-          </span>
+          <HoverPanel
+            title="Memory"
+            class="text-ctp-green"
+            label={
+              <>
+                <MemoryStick size={14} />
+                <span class="min-w-[3ch] tabular-nums">{Math.round(memory().usage)}%</span>
+              </>
+            }
+          >
+            <Detail label="Used" value={`${formatGigabytes(memory().usedMemory)} GB`} />
+            <Detail label="Total" value={`${formatGigabytes(memory().totalMemory)} GB`} />
+          </HoverPanel>
         )}
       </Show>
       <Show when={isVisible('battery') && props.output.battery}>
         {(battery) => (
-          <span class="group flex items-center gap-1 text-ctp-yellow">
-            <HoverDetails text={batteryDetails(battery())} />
-            <Show
-              when={battery().isCharging}
-              fallback={
-                <Show when={battery().state === 'full'} fallback={<BatteryMedium size={14} />}>
-                  <Plug size={14} />
+          <HoverPanel
+            title="Battery"
+            class="text-ctp-yellow"
+            label={
+              <>
+                <Show
+                  when={battery().isCharging}
+                  fallback={
+                    <Show when={battery().state === 'full'} fallback={<BatteryMedium size={14} />}>
+                      <Plug size={14} />
+                    </Show>
+                  }
+                >
+                  <BatteryCharging size={14} />
                 </Show>
-              }
-            >
-              <BatteryCharging size={14} />
-            </Show>
-            <span class="min-w-[3ch] tabular-nums">{Math.round(battery().chargePercent)}%</span>
-          </span>
+                <span class="min-w-[3ch] tabular-nums">{Math.round(battery().chargePercent)}%</span>
+              </>
+            }
+          >
+            <Detail label="Status" value={batteryStatus(battery())} />
+            <Detail label="Health" value={`${Math.round(battery().healthPercent)}%`} />
+          </HoverPanel>
         )}
       </Show>
     </>

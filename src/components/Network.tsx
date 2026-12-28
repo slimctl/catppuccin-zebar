@@ -11,7 +11,7 @@ import { Show } from 'solid-js';
 import { isVisible } from '../state/preferences';
 import { formatRate } from '../utils/format';
 import { NETWORK_REFRESH_MS, type Output } from '../zebar/providers';
-import { HoverDetails } from './HoverDetails';
+import { Detail, HoverPanel } from './HoverPanel';
 
 export function Network(props: { network: NonNullable<Output['network']> }) {
   const Icon = dynamic(() => {
@@ -26,42 +26,50 @@ export function Network(props: { network: NonNullable<Output['network']> }) {
     return WifiZero;
   });
 
-  const details = () => {
-    const connection = props.network.defaultInterface;
-    if (!connection) return 'Not connected';
-
-    const signal = props.network.defaultGateway?.signalStrength;
-    return [
-      props.network.defaultGateway?.ssid,
-      connection.friendlyName ?? connection.name,
-      connection.ipv4Addresses[0],
-      signal == null ? null : `Signal ${signal}%`,
-    ]
-      .filter(Boolean)
-      .join(' · ');
-  };
+  const connection = () => props.network.defaultInterface;
+  const signal = () => props.network.defaultGateway?.signalStrength;
 
   const rate = (bytes: number) => formatRate(bytes / (NETWORK_REFRESH_MS / 1000));
 
   return (
-    <span class="group flex items-center gap-1 text-ctp-sky">
-      <HoverDetails text={details()} />
-      <Icon size={14} />
-      <span class="hidden 2xl:inline">{props.network.defaultGateway?.ssid}</span>
-      <Show when={isVisible('speed') && props.network.traffic}>
-        {(traffic) => (
-          <span class="flex items-center gap-2 tabular-nums">
-            <span class="flex items-center gap-1 text-ctp-subtext1">
-              <ArrowDown size={12} class="text-ctp-sapphire" />
-              <span class="min-w-[7ch]">{rate(traffic().received.bytes)}</span>
-            </span>
-            <span class="flex items-center gap-1 text-ctp-subtext1">
-              <ArrowUp size={12} class="text-ctp-lavender" />
-              <span class="min-w-[7ch]">{rate(traffic().transmitted.bytes)}</span>
-            </span>
-          </span>
+    <HoverPanel
+      title="Network"
+      class="text-ctp-sky"
+      label={
+        <>
+          <Icon size={14} />
+          <span class="hidden 2xl:inline">{props.network.defaultGateway?.ssid}</span>
+          <Show when={isVisible('speed') && props.network.traffic}>
+            {(traffic) => (
+              <span class="flex items-center gap-2 tabular-nums">
+                <span class="flex items-center gap-1 text-ctp-subtext1">
+                  <ArrowDown size={12} class="text-ctp-sapphire" />
+                  <span>{rate(traffic().received.bytes)}</span>
+                </span>
+                <span class="flex items-center gap-1 text-ctp-subtext1">
+                  <ArrowUp size={12} class="text-ctp-lavender" />
+                  <span>{rate(traffic().transmitted.bytes)}</span>
+                </span>
+              </span>
+            )}
+          </Show>
+        </>
+      }
+    >
+      <Show when={connection()} fallback={<span>Not connected</span>}>
+        {(active) => (
+          <>
+            <Show when={props.network.defaultGateway?.ssid}>
+              {(ssid) => <Detail label="Wi-Fi" value={ssid()} />}
+            </Show>
+            <Detail label="Adapter" value={active().friendlyName ?? active().name} />
+            <Detail label="IP" value={active().ipv4Addresses[0] ?? 'None'} />
+            <Show when={signal() != null}>
+              <Detail label="Signal" value={`${signal()}%`} />
+            </Show>
+          </>
         )}
       </Show>
-    </span>
+    </HoverPanel>
   );
 }
