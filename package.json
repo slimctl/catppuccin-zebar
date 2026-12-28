@@ -1,0 +1,39 @@
+{
+  "name": "catppuccin-zebar",
+  "version": "0.1.0",
+  "description": "A Catppuccin top bar for Zebar and GlazeWM.",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build",
+    "install:windows": "vite build && node scripts/install.mjs",
+    "typecheck": "tsc",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "test": "vitest run",
+    "check": "biome check && tsc && vitest run && vite build"
+  },
+  "dependencies": {
+    "@lucide/solid": "1.96.0",
+    "@solidjs/web": "2.0.6",
+    "@tauri-apps/api": "2.0.2",
+    "solid-js": "2.0.6",
+    "zebar": "3.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@catppuccin/tailwindcss": "^1.0.0",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
