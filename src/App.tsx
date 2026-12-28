@@ -2,6 +2,7 @@ import { Show } from 'solid-js';
 import { Battery } from './components/Battery';
 import { Clock } from './components/Clock';
 import { Cpu } from './components/Cpu';
+import { Disk } from './components/Disk';
 import { Memory } from './components/Memory';
 import { Network } from './components/Network';
 import { NowPlaying } from './components/NowPlaying';
@@ -73,6 +74,9 @@ export function App() {
           <Show when={isVisible('cpu') && output.cpu}>{(cpu) => <Cpu cpu={cpu()} />}</Show>
           <Show when={isVisible('memory') && output.memory}>
             {(memory) => <Memory memory={memory()} />}
+          </Show>
+          <Show when={isVisible('disk') && output.disk}>
+            {(disk) => <Disk disks={disk().disks} />}
           </Show>
           <Show when={isVisible('battery') && output.battery}>
             {(battery) => <Battery battery={battery()} />}

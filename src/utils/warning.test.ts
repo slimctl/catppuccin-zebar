@@ -1,10 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { batteryLevel, iconClass, usageLevel, warningClass } from './warning';
+import { batteryLevel, diskLevel, iconClass, usageLevel, warningClass } from './warning';
 
 describe('usageLevel', () => {
   it('warns above 90%', () => {
     expect(usageLevel(90)).toBeNull();
     expect(usageLevel(91)).toBe('warning');
+  });
+});
+
+describe('diskLevel', () => {
+  it('warns below 10% free and turns critical below 5%', () => {
+    expect(diskLevel(10, 100)).toBeNull();
+    expect(diskLevel(9, 100)).toBe('warning');
+    expect(diskLevel(4, 100)).toBe('critical');
   });
 });
 

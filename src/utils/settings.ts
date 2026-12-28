@@ -20,6 +20,7 @@ export const WIDGETS = {
   },
   cpu: { label: 'CPU', parts: { percent: 'Percentage' } },
   memory: { label: 'RAM', parts: { percent: 'Percentage' } },
+  disk: { label: 'Disk', parts: { free: 'Free space' } },
   battery: { label: 'Battery', parts: { percent: 'Percentage' } },
 } as const satisfies Record<string, Widget>;
 

@@ -4,6 +4,12 @@ type Level = 'warning' | 'critical' | null;
 /** For CPU and memory use. */
 export const usageLevel = (percent: number): Level => (percent > 90 ? 'warning' : null);
 
+export function diskLevel(freeBytes: number, totalBytes: number): Level {
+  const share = freeBytes / totalBytes;
+  if (share < 0.05) return 'critical';
+  return share < 0.1 ? 'warning' : null;
+}
+
 export function batteryLevel(percent: number, onPower: boolean): Level {
   if (onPower || percent >= 20) return null;
   return percent < 10 ? 'critical' : 'warning';
