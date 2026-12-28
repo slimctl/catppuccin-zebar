@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activeVpn } from './network';
+import { activeVpn, speed } from './network';
 
 const adapter = (changes: object) => ({
   name: 'adapter',
@@ -38,5 +38,17 @@ describe('activeVpn', () => {
 
     expect(activeVpn([adapter({ ...tailscale, ipv4Addresses: [] })])).toBeNull();
     expect(activeVpn([adapter({ ...tailscale, ipv4Addresses: ['169.254.3.4'] })])).toBeNull();
+  });
+});
+
+describe('speed', () => {
+  // Zebar already divides by its refresh interval, so the figure must not be divided again.
+  it('shows the figure Zebar reports as bytes per second', () => {
+    expect(speed(20 * 1024)).toEqual({ text: '20 KB/s', idle: false });
+  });
+
+  it('counts anything under 10 KB/s as idle', () => {
+    expect(speed(9 * 1024).idle).toBe(true);
+    expect(speed(10 * 1024).idle).toBe(false);
   });
 });

@@ -1,3 +1,5 @@
+import { formatRate } from './format';
+
 type Adapter = {
   name: string;
   friendlyName: string | null;
@@ -25,4 +27,12 @@ export function activeVpn(adapters: Adapter[]) {
     if (address) return { name: adapter.friendlyName ?? adapter.name, address };
   }
   return null;
+}
+
+// Slower than this is background chatter.
+const IDLE_BYTES_PER_SECOND = 10 * 1024;
+
+/** Zebar's figure is already per second, though it arrives once per refresh. */
+export function speed(perSecond: number) {
+  return { text: formatRate(perSecond), idle: perSecond < IDLE_BYTES_PER_SECOND };
 }

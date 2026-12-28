@@ -2,16 +2,13 @@ import { createStore, reconcile } from 'solid-js';
 import * as zebar from 'zebar';
 import { activeVpn } from '../utils/network';
 
-/** Zebar reports network traffic per refresh, so speeds depend on this. */
-export const NETWORK_REFRESH_MS = 5000;
-
 const providers = zebar.createProviderGroup({
   glazewm: { type: 'glazewm' },
   date: { type: 'date', formatting: 'EEE d MMM  HH:mm' },
   cpu: { type: 'cpu' },
   memory: { type: 'memory' },
   battery: { type: 'battery' },
-  network: { type: 'network', refreshInterval: NETWORK_REFRESH_MS },
+  network: { type: 'network', refreshInterval: 5000 },
   media: { type: 'media' },
   audio: { type: 'audio' },
   ip: { type: 'ip' },

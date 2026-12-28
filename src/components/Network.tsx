@@ -9,14 +9,10 @@ import WifiZero from '@lucide/solid/icons/wifi-zero';
 import { dynamic } from '@solidjs/web';
 import { Show } from 'solid-js';
 import { isVisible } from '../state/preferences';
-import { formatRate } from '../utils/format';
-import { activeVpn } from '../utils/network';
+import { activeVpn, speed } from '../utils/network';
 import { iconClass, warningClass } from '../utils/warning';
-import { NETWORK_REFRESH_MS, type Output } from '../zebar/providers';
+import type { Output } from '../zebar/providers';
 import { Detail, HoverPanel } from './HoverPanel';
-
-// Slower than this is background chatter, so the speed is dimmed.
-const IDLE_BYTES_PER_SECOND = 10 * 1024;
 
 export function Network(props: {
   network: NonNullable<Output['network']>;
@@ -39,10 +35,8 @@ export function Network(props: {
 
   // The speeds turn red along with the icon when there is no connection.
   const textColor = () => (connection() ? 'text-ctp-subtext1' : warningClass('critical'));
-  const perSecond = (bytes: number) => bytes / (NETWORK_REFRESH_MS / 1000);
-  const rate = (bytes: number) => formatRate(perSecond(bytes));
-  // Not while disconnected: the red warning has to stay bright.
-  const dimmed = (bytes: number) => !!connection() && perSecond(bytes) < IDLE_BYTES_PER_SECOND;
+  // Idle speeds are dimmed, but not while disconnected: the red warning has to stay bright.
+  const dimmed = (bytes: number) => !!connection() && speed(bytes).idle;
 
   return (
     <HoverPanel
@@ -71,7 +65,7 @@ export function Network(props: {
                     ]}
                   >
                     <ArrowDown size={12} class="text-ctp-blue accent-icons:text-accent" />
-                    <span>{rate(traffic().received.bytes)}</span>
+                    <span>{speed(traffic().received.bytes).text}</span>
                   </span>
                 </Show>
                 <Show when={isVisible('network.upload')}>
@@ -83,7 +77,7 @@ export function Network(props: {
                     ]}
                   >
                     <ArrowUp size={12} class="text-ctp-blue accent-icons:text-accent" />
-                    <span>{rate(traffic().transmitted.bytes)}</span>
+                    <span>{speed(traffic().transmitted.bytes).text}</span>
                   </span>
                 </Show>
               </span>
