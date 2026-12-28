@@ -29,7 +29,6 @@ export function Volume(props: {
   return (
     <HoverPanel
       title="Volume"
-      class={props.device.isMuted ? 'text-ctp-overlay1' : 'text-ctp-pink'}
       onWheel={onWheel}
       label={
         <button
@@ -37,7 +36,12 @@ export function Volume(props: {
           class="flex cursor-pointer items-center gap-1 hover:text-accent"
           onClick={() => props.audio.setMute(!props.device.isMuted)}
         >
-          <Icon size={14} />
+          <Icon
+            size={14}
+            class={
+              props.device.isMuted ? 'text-ctp-overlay1' : 'text-ctp-pink accent-icons:text-accent'
+            }
+          />
           <Show when={isVisible('volume.percent')}>
             <span class="min-w-[3ch] tabular-nums">{Math.round(props.device.volume)}%</span>
           </Show>

@@ -9,7 +9,7 @@ export function TilingDirection(props: { glazewm: NonNullable<Output['glazewm']>
   return (
     <button
       type="button"
-      class="cursor-pointer hover:text-accent"
+      class="cursor-pointer text-ctp-teal accent-icons:text-accent hover:text-accent"
       title={`Tiling: ${glazewm().tilingDirection}`}
       onClick={() => glazewm().runCommand('toggle-tiling-direction')}
     >

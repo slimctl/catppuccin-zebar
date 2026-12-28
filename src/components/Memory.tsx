@@ -2,6 +2,7 @@ import MemoryStick from '@lucide/solid/icons/memory-stick';
 import { Show } from 'solid-js';
 import { isVisible } from '../state/preferences';
 import { formatGigabytes } from '../utils/format';
+import { iconClass, usageLevel, warningClass } from '../utils/warning';
 import type { Output } from '../zebar/providers';
 import { Detail, HoverPanel } from './HoverPanel';
 
@@ -9,12 +10,21 @@ export function Memory(props: { memory: NonNullable<Output['memory']> }) {
   return (
     <HoverPanel
       title="Memory"
-      class="text-ctp-green"
       label={
         <>
-          <MemoryStick size={14} />
+          <MemoryStick
+            size={14}
+            class={iconClass(
+              usageLevel(props.memory.usage),
+              'text-ctp-green accent-icons:text-accent',
+            )}
+          />
           <Show when={isVisible('memory.percent')}>
-            <span class="min-w-[3ch] tabular-nums">{Math.round(props.memory.usage)}%</span>
+            <span
+              class={['min-w-[3ch] tabular-nums', warningClass(usageLevel(props.memory.usage))]}
+            >
+              {Math.round(props.memory.usage)}%
+            </span>
           </Show>
         </>
       }

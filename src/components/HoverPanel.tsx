@@ -12,7 +12,6 @@ export function HoverPanel(
   props: ParentProps<{
     title: string;
     label: JSX.Element;
-    class: string;
     onWheel?: (event: WheelEvent) => void;
   }>,
 ) {
@@ -41,7 +40,7 @@ export function HoverPanel(
   return (
     <span
       ref={(element) => (root = element)}
-      class={['flex items-center gap-1', props.class]}
+      class="flex items-center gap-1"
       onMouseEnter={show}
       onMouseLeave={hide}
       onWheel={(event) => props.onWheel?.(event)}

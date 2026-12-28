@@ -2,6 +2,9 @@
 /* Also defines the .latte, .frappe, .macchiato and .mocha flavor classes. */
 @import "@catppuccin/tailwindcss/mocha.css";
 
+/* For the Icons setting: `accent-icons:` classes apply when it is set to accent. */
+@custom-variant accent-icons (&:where([data-icons="accent"] *));
+
 @theme inline {
   /* --accent is set by the palette menu. */
   --color-accent: var(--accent, var(--catppuccin-color-mauve));

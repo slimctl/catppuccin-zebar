@@ -2,7 +2,7 @@
 import { createSignal } from 'solid-js';
 import { parseCity } from '../utils/location';
 import { parseHidden, type Toggle, toggled } from '../utils/settings';
-import { parseAccent, parseBackground, parseFlavor } from '../utils/theme';
+import { parseAccent, parseBackground, parseFlavor, parseIconColors } from '../utils/theme';
 
 const listeners = new AbortController();
 import.meta.hot?.dispose(() => listeners.abort());
@@ -32,6 +32,7 @@ function createPreference<T>(
 
 export const [flavor, setFlavor] = createPreference('flavor', parseFlavor);
 export const [accent, setAccent] = createPreference('accent', parseAccent);
+export const [iconColors, setIconColors] = createPreference('icons', parseIconColors);
 export const [background, setBackground] = createPreference('background', parseBackground);
 /** The weather city. Null means Zebar guesses it from the public IP address. */
 export const [city, setCity] = createPreference('city', parseCity, JSON.stringify);

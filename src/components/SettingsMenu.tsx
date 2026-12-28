@@ -55,7 +55,10 @@ export function SettingsMenu() {
     <div class="flex items-center" ref={(element) => (root = element)}>
       <button
         type="button"
-        class={['cursor-pointer hover:text-accent', { 'text-accent': open() }]}
+        class={[
+          'cursor-pointer hover:text-accent',
+          open() ? 'text-accent' : 'text-ctp-lavender accent-icons:text-accent',
+        ]}
         title="Settings"
         onClick={() => show(!open())}
       >

@@ -11,6 +11,7 @@ import { Show } from 'solid-js';
 import { isVisible } from '../state/preferences';
 import { formatRate } from '../utils/format';
 import { activeVpn } from '../utils/network';
+import { iconClass, warningClass } from '../utils/warning';
 import { NETWORK_REFRESH_MS, type Output } from '../zebar/providers';
 import { Detail, HoverPanel } from './HoverPanel';
 
@@ -33,15 +34,22 @@ export function Network(props: {
   const connection = () => props.network.defaultInterface;
   const signal = () => props.network.defaultGateway?.signalStrength;
 
+  // The speeds turn red along with the icon when there is no connection.
+  const textColor = () => (connection() ? 'text-ctp-subtext1' : warningClass('critical'));
   const rate = (bytes: number) => formatRate(bytes / (NETWORK_REFRESH_MS / 1000));
 
   return (
     <HoverPanel
       title="Network"
-      class="text-ctp-sky"
       label={
         <>
-          <Icon size={14} />
+          <Icon
+            size={14}
+            class={iconClass(
+              connection() ? null : 'critical',
+              'text-ctp-sky accent-icons:text-accent',
+            )}
+          />
           <Show when={isVisible('network.name')}>
             <span class="hidden 2xl:inline">{props.network.defaultGateway?.ssid}</span>
           </Show>
@@ -49,14 +57,14 @@ export function Network(props: {
             {(traffic) => (
               <span class="flex items-center gap-2 tabular-nums">
                 <Show when={isVisible('network.download')}>
-                  <span class="flex items-center gap-1 text-ctp-subtext1">
-                    <ArrowDown size={12} class="text-ctp-sapphire" />
+                  <span class={['flex items-center gap-1', textColor()]}>
+                    <ArrowDown size={12} class="text-ctp-sapphire accent-icons:text-accent" />
                     <span>{rate(traffic().received.bytes)}</span>
                   </span>
                 </Show>
                 <Show when={isVisible('network.upload')}>
-                  <span class="flex items-center gap-1 text-ctp-subtext1">
-                    <ArrowUp size={12} class="text-ctp-lavender" />
+                  <span class={['flex items-center gap-1', textColor()]}>
+                    <ArrowUp size={12} class="text-ctp-lavender accent-icons:text-accent" />
                     <span>{rate(traffic().transmitted.bytes)}</span>
                   </span>
                 </Show>

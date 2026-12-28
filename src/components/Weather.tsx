@@ -43,10 +43,9 @@ export function Weather(props: { weather: WeatherOutput; city: string | undefine
   return (
     <HoverPanel
       title="Weather"
-      class="text-ctp-blue"
       label={
         <>
-          <Icon size={14} />
+          <Icon size={14} class="text-ctp-blue accent-icons:text-accent" />
           <Show when={isVisible('weather.temperature')}>
             {Math.round(props.weather.celsiusTemp)}°C
           </Show>

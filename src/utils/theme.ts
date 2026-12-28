@@ -40,3 +40,10 @@ export type Background = (typeof BACKGROUNDS)[number];
 export function parseBackground(value: string | null): Background {
   return BACKGROUNDS.find((background) => background === value) ?? 'filled';
 }
+
+export const ICON_COLORS = ['colorful', 'accent'] as const;
+export type IconColors = (typeof ICON_COLORS)[number];
+
+export function parseIconColors(value: string | null): IconColors {
+  return ICON_COLORS.find((colors) => colors === value) ?? 'colorful';
+}

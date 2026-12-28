@@ -18,7 +18,7 @@ export function NowPlaying(props: { media: NonNullable<Output['media']> }) {
         <Show when={isVisible('media.skip')}>
           <button
             type="button"
-            class="cursor-pointer hover:text-accent"
+            class="cursor-pointer text-ctp-mauve accent-icons:text-accent hover:text-accent"
             title="Previous"
             onClick={() => props.media.previous()}
           >
@@ -31,8 +31,11 @@ export function NowPlaying(props: { media: NonNullable<Output['media']> }) {
           title="Play or pause"
           onClick={() => props.media.togglePlayPause()}
         >
-          <Show when={session()?.isPlaying} fallback={<Play size={14} />}>
-            <Pause size={14} />
+          <Show
+            when={session()?.isPlaying}
+            fallback={<Play size={14} class="text-ctp-mauve accent-icons:text-accent" />}
+          >
+            <Pause size={14} class="text-ctp-mauve accent-icons:text-accent" />
           </Show>
           <Show when={isVisible('media.title')}>
             <span class="max-w-32 truncate xl:max-w-48 2xl:max-w-64">{session()?.title}</span>
@@ -48,7 +51,7 @@ export function NowPlaying(props: { media: NonNullable<Output['media']> }) {
         <Show when={isVisible('media.skip')}>
           <button
             type="button"
-            class="cursor-pointer hover:text-accent"
+            class="cursor-pointer text-ctp-mauve accent-icons:text-accent hover:text-accent"
             title="Next"
             onClick={() => props.media.next()}
           >

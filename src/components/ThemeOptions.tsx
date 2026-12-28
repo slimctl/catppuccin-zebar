@@ -3,14 +3,16 @@ import {
   accent,
   background,
   flavor,
+  iconColors,
   setAccent,
   setBackground,
   setFlavor,
+  setIconColors,
 } from '../state/preferences';
-import { ACCENTS, accentColor, BACKGROUNDS, FLAVORS } from '../utils/theme';
+import { ACCENTS, accentColor, BACKGROUNDS, FLAVORS, ICON_COLORS } from '../utils/theme';
 import { MenuOption } from './MenuOption';
 
-/** Flavor, accent and background choices. */
+/** Flavor, accent, icon color and background choices. */
 export function ThemeOptions() {
   return (
     <>
@@ -43,6 +45,18 @@ export function ThemeOptions() {
                 title={name}
                 onClick={() => setAccent(name)}
               />
+            )}
+          </For>
+        </div>
+      </section>
+      <section class="flex flex-col gap-2">
+        <h2 class="text-ctp-subtext0">Icons</h2>
+        <div class="flex gap-1">
+          <For each={ICON_COLORS}>
+            {(name) => (
+              <MenuOption active={iconColors() === name} onClick={() => setIconColors(name)}>
+                <span class="capitalize">{name}</span>
+              </MenuOption>
             )}
           </For>
         </div>
