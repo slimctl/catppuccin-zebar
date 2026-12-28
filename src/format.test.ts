@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatRate } from './format';
+import { formatDuration, formatGigabytes, formatRate } from './format';
 
 describe('formatRate', () => {
   it('shows kilobytes below one megabyte', () => {
@@ -10,5 +10,18 @@ describe('formatRate', () => {
   it('switches to megabytes, never showing 1000 KB/s', () => {
     expect(formatRate(999_600)).toBe('1.0 MB/s');
     expect(formatRate(1_250_000)).toBe('1.3 MB/s');
+  });
+});
+
+describe('formatDuration', () => {
+  it('shows minutes, then hours and minutes', () => {
+    expect(formatDuration(45 * 60_000)).toBe('45m');
+    expect(formatDuration(135 * 60_000)).toBe('2h 15m');
+  });
+});
+
+describe('formatGigabytes', () => {
+  it('uses binary gigabytes with one decimal', () => {
+    expect(formatGigabytes(16 * 1024 ** 3)).toBe('16.0');
   });
 });

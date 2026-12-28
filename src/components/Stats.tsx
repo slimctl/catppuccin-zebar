@@ -2,9 +2,24 @@ import BatteryCharging from '@lucide/solid/icons/battery-charging';
 import BatteryMedium from '@lucide/solid/icons/battery-medium';
 import Cpu from '@lucide/solid/icons/cpu';
 import MemoryStick from '@lucide/solid/icons/memory-stick';
+import Plug from '@lucide/solid/icons/plug';
 import { Show } from 'solid-js';
+import { formatDuration, formatGigabytes } from '../format';
 import type { Output } from '../providers';
+import { HoverDetails } from './HoverDetails';
 import { Network } from './Network';
+
+function batteryDetails(battery: NonNullable<Output['battery']>) {
+  const { isCharging, timeTillEmpty, timeTillFull, healthPercent } = battery;
+  const time = isCharging
+    ? timeTillFull && `${formatDuration(timeTillFull)} until full`
+    : timeTillEmpty && `${formatDuration(timeTillEmpty)} left`;
+
+  // On Windows, 'full' means on mains power and not charging, at any charge level.
+  const status = battery.state === 'full' ? 'Plugged in, not charging' : time || battery.state;
+
+  return [status, `Health ${Math.round(healthPercent)}%`].join(' · ');
+}
 
 export function Stats(props: { output: Output }) {
   return (
@@ -12,7 +27,10 @@ export function Stats(props: { output: Output }) {
       <Show when={props.output.network}>{(network) => <Network network={network()} />}</Show>
       <Show when={props.output.cpu}>
         {(cpu) => (
-          <span class="flex items-center gap-1 text-ctp-peach">
+          <span class="group flex items-center gap-1 text-ctp-peach">
+            <HoverDetails
+              text={`${(cpu().frequency / 1000).toFixed(1)} GHz · ${cpu().physicalCoreCount} cores · ${cpu().logicalCoreCount} threads`}
+            />
             <Cpu size={14} />
             {Math.round(cpu().usage)}%
           </span>
@@ -20,7 +38,10 @@ export function Stats(props: { output: Output }) {
       </Show>
       <Show when={props.output.memory}>
         {(memory) => (
-          <span class="flex items-center gap-1 text-ctp-green">
+          <span class="group flex items-center gap-1 text-ctp-green">
+            <HoverDetails
+              text={`${formatGigabytes(memory().usedMemory)} of ${formatGigabytes(memory().totalMemory)} GB used`}
+            />
             <MemoryStick size={14} />
             {Math.round(memory().usage)}%
           </span>
@@ -28,8 +49,16 @@ export function Stats(props: { output: Output }) {
       </Show>
       <Show when={props.output.battery}>
         {(battery) => (
-          <span class="flex items-center gap-1 text-ctp-yellow">
-            <Show when={battery().isCharging} fallback={<BatteryMedium size={14} />}>
+          <span class="group flex items-center gap-1 text-ctp-yellow">
+            <HoverDetails text={batteryDetails(battery())} />
+            <Show
+              when={battery().isCharging}
+              fallback={
+                <Show when={battery().state === 'full'} fallback={<BatteryMedium size={14} />}>
+                  <Plug size={14} />
+                </Show>
+              }
+            >
               <BatteryCharging size={14} />
             </Show>
             {Math.round(battery().chargePercent)}%
