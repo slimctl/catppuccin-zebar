@@ -38,7 +38,11 @@ export function Stats(props: { output: Output }) {
               </>
             }
           >
-            <Detail label="Speed" value={`${(cpu().frequency / 1000).toFixed(1)} GHz`} />
+            <Detail label="Usage" value={`${Math.round(cpu().usage)}%`} />
+            {/* Zebar reports 0 when it cannot read the speed, as happens on Windows. */}
+            <Show when={cpu().frequency > 0}>
+              <Detail label="Speed" value={`${(cpu().frequency / 1000).toFixed(1)} GHz`} />
+            </Show>
             <Detail label="Cores" value={String(cpu().physicalCoreCount)} />
             <Detail label="Threads" value={String(cpu().logicalCoreCount)} />
           </HoverPanel>
@@ -56,6 +60,7 @@ export function Stats(props: { output: Output }) {
               </>
             }
           >
+            <Detail label="Usage" value={`${Math.round(memory().usage)}%`} />
             <Detail label="Used" value={`${formatGigabytes(memory().usedMemory)} GB`} />
             <Detail label="Total" value={`${formatGigabytes(memory().totalMemory)} GB`} />
           </HoverPanel>
