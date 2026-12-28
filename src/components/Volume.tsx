@@ -33,7 +33,7 @@ export function Volume(props: {
       label={
         <button
           type="button"
-          class="flex cursor-pointer items-center gap-1 hover:text-accent"
+          class="hit-area flex cursor-pointer items-center gap-1 hover:text-accent"
           onClick={() => props.audio.setMute(!props.device.isMuted)}
         >
           <Icon

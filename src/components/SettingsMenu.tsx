@@ -56,7 +56,7 @@ export function SettingsMenu() {
       <button
         type="button"
         class={[
-          'cursor-pointer hover:text-accent',
+          'hit-area cursor-pointer hover:text-accent',
           open() ? 'text-accent' : 'text-ctp-lavender accent-icons:text-accent',
         ]}
         title="Settings"

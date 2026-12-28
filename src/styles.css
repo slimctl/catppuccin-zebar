@@ -25,6 +25,12 @@
   @apply flex h-7 items-center gap-2 rounded-full border border-ctp-surface0 bg-ctp-base px-3 shadow-sm shadow-black/20;
 }
 
+/* Makes a small button easier to click without moving anything: 5px more on every side.
+   Not a negative margin, because Zebar's stylesheet resets button margins. */
+@utility hit-area {
+  @apply relative after:absolute after:-inset-1.25;
+}
+
 /* The filled part of the track follows --level, which the component sets. */
 @utility volume-slider {
   @apply h-1.5 cursor-pointer appearance-none rounded-full;
