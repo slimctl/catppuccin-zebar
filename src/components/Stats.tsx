@@ -64,7 +64,12 @@ export function Stats(props: { output: Output }) {
           >
             <Detail label="Usage" value={`${Math.round(memory().usage)}%`} />
             <Detail label="Used" value={`${formatGigabytes(memory().usedMemory)} GB`} />
+            <Detail label="Free" value={`${formatGigabytes(memory().freeMemory)} GB`} />
             <Detail label="Total" value={`${formatGigabytes(memory().totalMemory)} GB`} />
+            <Detail
+              label="Swap"
+              value={`${formatGigabytes(memory().usedSwap)} / ${formatGigabytes(memory().totalSwap)} GB`}
+            />
           </HoverPanel>
         )}
       </Show>
