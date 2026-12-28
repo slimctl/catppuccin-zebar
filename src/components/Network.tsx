@@ -9,6 +9,7 @@ import WifiZero from '@lucide/solid/icons/wifi-zero';
 import { dynamic } from '@solidjs/web';
 import { Show } from 'solid-js';
 import { formatRate } from '../format';
+import { isVisible } from '../preferences';
 import { NETWORK_REFRESH_MS, type Output } from '../providers';
 import { HoverDetails } from './HoverDetails';
 
@@ -46,7 +47,7 @@ export function Network(props: { network: NonNullable<Output['network']> }) {
       <HoverDetails text={details()} />
       <Icon size={14} />
       {props.network.defaultGateway?.ssid}
-      <Show when={props.network.traffic}>
+      <Show when={isVisible('speed') && props.network.traffic}>
         {(traffic) => (
           <span class="flex items-center gap-2 tabular-nums">
             <span class="flex items-center gap-1 text-ctp-subtext1">

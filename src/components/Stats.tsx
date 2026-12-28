@@ -5,6 +5,7 @@ import MemoryStick from '@lucide/solid/icons/memory-stick';
 import Plug from '@lucide/solid/icons/plug';
 import { Show } from 'solid-js';
 import { formatDuration, formatGigabytes } from '../format';
+import { isVisible } from '../preferences';
 import type { Output } from '../providers';
 import { HoverDetails } from './HoverDetails';
 import { Network } from './Network';
@@ -25,7 +26,7 @@ export function Stats(props: { output: Output }) {
   return (
     <>
       <Show when={props.output.network}>{(network) => <Network network={network()} />}</Show>
-      <Show when={props.output.cpu}>
+      <Show when={isVisible('cpu') && props.output.cpu}>
         {(cpu) => (
           <span class="group flex items-center gap-1 text-ctp-peach">
             <HoverDetails
@@ -36,7 +37,7 @@ export function Stats(props: { output: Output }) {
           </span>
         )}
       </Show>
-      <Show when={props.output.memory}>
+      <Show when={isVisible('memory') && props.output.memory}>
         {(memory) => (
           <span class="group flex items-center gap-1 text-ctp-green">
             <HoverDetails
@@ -47,7 +48,7 @@ export function Stats(props: { output: Output }) {
           </span>
         )}
       </Show>
-      <Show when={props.output.battery}>
+      <Show when={isVisible('battery') && props.output.battery}>
         {(battery) => (
           <span class="group flex items-center gap-1 text-ctp-yellow">
             <HoverDetails text={batteryDetails(battery())} />

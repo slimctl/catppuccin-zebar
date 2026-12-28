@@ -1,0 +1,35 @@
+export const FLAVORS = ['latte', 'frappe', 'macchiato', 'mocha'] as const;
+export type Flavor = (typeof FLAVORS)[number];
+
+export const DEFAULT_FLAVOR: Flavor = 'mocha';
+
+export function parseFlavor(value: string | null): Flavor {
+  return FLAVORS.find((flavor) => flavor === value) ?? DEFAULT_FLAVOR;
+}
+
+export const ACCENTS = [
+  'rosewater',
+  'flamingo',
+  'pink',
+  'mauve',
+  'red',
+  'maroon',
+  'peach',
+  'yellow',
+  'green',
+  'teal',
+  'sky',
+  'sapphire',
+  'blue',
+  'lavender',
+] as const;
+export type Accent = (typeof ACCENTS)[number];
+
+export const DEFAULT_ACCENT: Accent = 'mauve';
+
+export function parseAccent(value: string | null): Accent {
+  return ACCENTS.find((accent) => accent === value) ?? DEFAULT_ACCENT;
+}
+
+/** The CSS value of an accent. It follows the active flavor. */
+export const accentColor = (accent: Accent) => `var(--catppuccin-color-${accent})`;
