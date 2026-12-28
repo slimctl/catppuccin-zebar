@@ -1,5 +1,5 @@
 import { createEffect, For } from 'solid-js';
-import { accent, flavor, setAccent, setFlavor } from '../preferences';
+import { accent, flavor, setAccent, setFlavor } from '../state/preferences';
 import { ACCENTS, accentColor, FLAVORS } from '../utils/theme';
 import { MenuOption } from './MenuOption';
 

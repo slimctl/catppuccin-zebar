@@ -1,7 +1,7 @@
 import Columns2 from '@lucide/solid/icons/columns-2';
 import Rows2 from '@lucide/solid/icons/rows-2';
 import { Show } from 'solid-js';
-import type { Output } from '../providers';
+import type { Output } from '../zebar/providers';
 
 export function TilingDirection(props: { glazewm: NonNullable<Output['glazewm']> }) {
   const size = 14;

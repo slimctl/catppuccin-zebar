@@ -8,9 +8,9 @@ import WifiOff from '@lucide/solid/icons/wifi-off';
 import WifiZero from '@lucide/solid/icons/wifi-zero';
 import { dynamic } from '@solidjs/web';
 import { Show } from 'solid-js';
-import { isVisible } from '../preferences';
-import { NETWORK_REFRESH_MS, type Output } from '../providers';
+import { isVisible } from '../state/preferences';
 import { formatRate } from '../utils/format';
+import { NETWORK_REFRESH_MS, type Output } from '../zebar/providers';
 import { HoverDetails } from './HoverDetails';
 
 export function Network(props: { network: NonNullable<Output['network']> }) {

@@ -6,8 +6,8 @@ import { TilingDirection } from './components/TilingDirection';
 import { Volume } from './components/Volume';
 import { Weather } from './components/Weather';
 import { Workspaces } from './components/Workspaces';
-import { isVisible } from './preferences';
-import { output } from './providers';
+import { isVisible } from './state/preferences';
+import { output } from './zebar/providers';
 
 export function App() {
   return (

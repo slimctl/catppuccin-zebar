@@ -1,8 +1,8 @@
 import Settings from '@lucide/solid/icons/settings';
 import { createSignal, For, onCleanup } from 'solid-js';
-import { isVisible, toggle } from '../preferences';
+import { isVisible, toggle } from '../state/preferences';
 import { TOGGLE_KEYS, TOGGLES } from '../utils/settings';
-import { expandWindow, restoreWindow } from '../window';
+import { expandWindow, restoreWindow } from '../zebar/window';
 import { MenuOption } from './MenuOption';
 import { ThemeOptions } from './ThemeOptions';
 

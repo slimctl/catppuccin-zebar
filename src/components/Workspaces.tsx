@@ -1,5 +1,5 @@
 import { For } from 'solid-js';
-import type { Output } from '../providers';
+import type { Output } from '../zebar/providers';
 
 export function Workspaces(props: { glazewm: NonNullable<Output['glazewm']> }) {
   return (

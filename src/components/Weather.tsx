@@ -8,7 +8,7 @@ import CloudSun from '@lucide/solid/icons/cloud-sun';
 import Moon from '@lucide/solid/icons/moon';
 import Sun from '@lucide/solid/icons/sun';
 import { dynamic } from '@solidjs/web';
-import type { Output } from '../providers';
+import type { Output } from '../zebar/providers';
 import { HoverDetails } from './HoverDetails';
 
 type WeatherOutput = NonNullable<Output['weather']>;

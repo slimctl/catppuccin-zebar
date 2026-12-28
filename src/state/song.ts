@@ -1,5 +1,5 @@
 import { createEffect, createSignal } from 'solid-js';
-import type { Output } from './providers';
+import type { Output } from '../zebar/providers';
 
 // Players briefly report no song while changing tracks.
 const HIDE_DELAY_MS = 10_000;
