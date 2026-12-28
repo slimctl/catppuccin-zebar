@@ -46,19 +46,20 @@ export function App() {
           {(media) => <NowPlaying media={media()} />}
         </Show>
       </div>
-      <div>
+      {/* What you glance at: date, time and weather. */}
+      <div class="pill gap-3 not-has-[*]:hidden">
         <Show when={isVisible('date') && output.date}>
           {(date) => <Clock formatted={date().formatted} />}
+        </Show>
+        <Show when={isVisible('weather') && output.weather}>
+          {(weather) => (
+            <Weather weather={weather()} city={city()?.name ?? output.ip?.approxCity} />
+          )}
         </Show>
       </div>
       <div class="flex gap-2 justify-self-end">
         {/* Controls. A group disappears when everything in it is hidden. */}
         <div class="pill gap-2.5 not-has-[*]:hidden">
-          <Show when={isVisible('weather') && output.weather}>
-            {(weather) => (
-              <Weather weather={weather()} city={city()?.name ?? output.ip?.approxCity} />
-            )}
-          </Show>
           <Show when={isVisible('keyboard') && output.keyboard}>
             {(keyboard) => <Keyboard layout={keyboard().layout} />}
           </Show>
