@@ -10,7 +10,7 @@ export function Clock(props: { formatted: string }) {
       <time class="pill">
         <Show when={isVisible('date.day')}>
           {/* Softer than the time, which is what you usually look for. */}
-          <span class="text-ctp-subtext0">{parts()[0]}</span>
+          <span class="text-ctp-subtext0 latte:text-ctp-subtext1">{parts()[0]}</span>
         </Show>
         <Show when={isVisible('date.time')}>
           <span>{parts()[1]}</span>

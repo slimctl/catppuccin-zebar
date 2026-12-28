@@ -61,7 +61,7 @@ export function Network(props: {
                     class={[
                       'flex items-center gap-1',
                       textColor(),
-                      { 'opacity-70': dimmed(traffic().received.bytes) },
+                      { 'opacity-70 latte:opacity-100': dimmed(traffic().received.bytes) },
                     ]}
                   >
                     <ArrowDown size={12} class="text-ctp-blue accent-icons:text-accent" />
@@ -73,7 +73,7 @@ export function Network(props: {
                     class={[
                       'flex items-center gap-1',
                       textColor(),
-                      { 'opacity-70': dimmed(traffic().transmitted.bytes) },
+                      { 'opacity-70 latte:opacity-100': dimmed(traffic().transmitted.bytes) },
                     ]}
                   >
                     <ArrowUp size={12} class="text-ctp-blue accent-icons:text-accent" />
