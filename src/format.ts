@@ -1,3 +1,13 @@
+/** Seconds as m:ss, or h:mm:ss from one hour. */
+export function formatTime(totalSeconds: number) {
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = String(totalSeconds % 60).padStart(2, '0');
+  return hours > 0
+    ? `${hours}:${String(minutes).padStart(2, '0')}:${seconds}`
+    : `${minutes}:${seconds}`;
+}
+
 /** Bytes per second in decimal units, such as 12 KB/s or 1.2 MB/s. */
 export function formatRate(bytesPerSecond: number) {
   const kilobytes = Math.round(bytesPerSecond / 1000);

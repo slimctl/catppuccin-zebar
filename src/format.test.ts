@@ -1,5 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { formatDuration, formatGigabytes, formatRate } from './format';
+import { formatDuration, formatGigabytes, formatRate, formatTime } from './format';
+
+describe('formatTime', () => {
+  it('shows minutes and padded seconds', () => {
+    expect(formatTime(5)).toBe('0:05');
+    expect(formatTime(225)).toBe('3:45');
+    expect(formatTime(3599)).toBe('59:59');
+  });
+
+  it('adds hours from one hour', () => {
+    expect(formatTime(3600)).toBe('1:00:00');
+    expect(formatTime(10805)).toBe('3:00:05');
+  });
+});
 
 describe('formatRate', () => {
   it('shows kilobytes below one megabyte', () => {
