@@ -6,7 +6,7 @@ import { TilingDirection } from './components/TilingDirection';
 import { Volume } from './components/Volume';
 import { Weather } from './components/Weather';
 import { Workspaces } from './components/Workspaces';
-import { background, isVisible } from './state/preferences';
+import { background, city, isVisible } from './state/preferences';
 import { output } from './zebar/providers';
 
 export function App() {
@@ -32,7 +32,9 @@ export function App() {
       <div class="pill gap-3 justify-self-end">
         <Show when={output.glazewm}>{(glazewm) => <TilingDirection glazewm={glazewm()} />}</Show>
         <Show when={isVisible('weather') && output.weather}>
-          {(weather) => <Weather weather={weather()} city={output.ip?.approxCity} />}
+          {(weather) => (
+            <Weather weather={weather()} city={city()?.name ?? output.ip?.approxCity} />
+          )}
         </Show>
         <Show when={isVisible('volume') && output.audio?.defaultPlaybackDevice}>
           {(device) => (

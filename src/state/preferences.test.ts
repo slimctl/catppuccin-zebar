@@ -62,6 +62,14 @@ describe('preferences', () => {
     expect(storage.get('hidden')).toBe('cpu');
   });
 
+  it('saves and loads the weather city', async () => {
+    const ghent = { name: 'Ghent', latitude: 51.05, longitude: 3.72 };
+    (await load()).setCity(ghent);
+    vi.resetModules();
+
+    expect((await load()).city()).toEqual(ghent);
+  });
+
   it('follows changes made by another monitor', async () => {
     const preferences = await load();
 

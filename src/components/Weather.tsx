@@ -51,9 +51,9 @@ export function Weather(props: { weather: WeatherOutput; city: string | undefine
       }
     >
       <Show when={props.city}>{(city) => <Detail label="City" value={city()} />}</Show>
+      <Detail label="Temperature" value={`${Math.round(props.weather.celsiusTemp)}°C`} />
       <Detail label="Sky" value={sky()} />
       <Detail label="Wind" value={`${Math.round(props.weather.windSpeed)} km/h`} />
-      <Detail label="Fahrenheit" value={`${Math.round(props.weather.fahrenheitTemp)}°F`} />
     </HoverPanel>
   );
 }
