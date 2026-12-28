@@ -3,9 +3,9 @@ import Play from '@lucide/solid/icons/play';
 import SkipBack from '@lucide/solid/icons/skip-back';
 import SkipForward from '@lucide/solid/icons/skip-forward';
 import { Show } from 'solid-js';
-import { formatTime } from '../format';
 import type { Output } from '../providers';
 import { createSong } from '../song';
+import { formatTime } from '../utils/format';
 
 export function NowPlaying(props: { media: NonNullable<Output['media']> }) {
   const { session, waiting, position, progress } = createSong(() => props.media.currentSession);

@@ -1,6 +1,6 @@
 import { createEffect, For } from 'solid-js';
 import { accent, flavor, setAccent, setFlavor } from '../preferences';
-import { ACCENTS, accentColor, FLAVORS } from '../theme';
+import { ACCENTS, accentColor, FLAVORS } from '../utils/theme';
 import { MenuOption } from './MenuOption';
 
 /** Flavor and accent choices. Also applies them, so keep it mounted while the bar runs. */

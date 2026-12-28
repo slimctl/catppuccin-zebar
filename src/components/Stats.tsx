@@ -4,9 +4,9 @@ import Cpu from '@lucide/solid/icons/cpu';
 import MemoryStick from '@lucide/solid/icons/memory-stick';
 import Plug from '@lucide/solid/icons/plug';
 import { Show } from 'solid-js';
-import { formatDuration, formatGigabytes } from '../format';
 import { isVisible } from '../preferences';
 import type { Output } from '../providers';
+import { formatDuration, formatGigabytes } from '../utils/format';
 import { HoverDetails } from './HoverDetails';
 import { Network } from './Network';
 
