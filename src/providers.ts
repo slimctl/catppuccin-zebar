@@ -11,6 +11,7 @@ const providers = zebar.createProviderGroup({
   memory: { type: 'memory' },
   battery: { type: 'battery' },
   network: { type: 'network', refreshInterval: NETWORK_REFRESH_MS },
+  audio: { type: 'audio' },
   weather: { type: 'weather' },
   ip: { type: 'ip' },
 });
