@@ -46,7 +46,7 @@ describe('preferences', () => {
 
     expect(preferences.flavor()).toBe('latte');
     expect(preferences.isVisible('cpu')).toBe(false);
-    expect(preferences.isVisible('speed')).toBe(true);
+    expect(preferences.isVisible('volume')).toBe(true);
   });
 
   it('updates and saves a new choice', async () => {

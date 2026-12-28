@@ -9,6 +9,7 @@ import Moon from '@lucide/solid/icons/moon';
 import Sun from '@lucide/solid/icons/sun';
 import { dynamic } from '@solidjs/web';
 import { Show } from 'solid-js';
+import { isVisible } from '../state/preferences';
 import type { Output } from '../zebar/providers';
 import { Detail, HoverPanel } from './HoverPanel';
 
@@ -46,7 +47,9 @@ export function Weather(props: { weather: WeatherOutput; city: string | undefine
       label={
         <>
           <Icon size={14} />
-          {Math.round(props.weather.celsiusTemp)}°C
+          <Show when={isVisible('weather.temperature')}>
+            {Math.round(props.weather.celsiusTemp)}°C
+          </Show>
         </>
       }
     >

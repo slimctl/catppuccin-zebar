@@ -19,18 +19,39 @@ export function App() {
       ]}
     >
       <div class="flex gap-2 justify-self-start">
-        <Show when={output.glazewm}>{(glazewm) => <Workspaces glazewm={glazewm()} />}</Show>
+        <Show when={isVisible('workspaces') && output.glazewm}>
+          {(glazewm) => <Workspaces glazewm={glazewm()} />}
+        </Show>
         <Show when={isVisible('media') && output.media}>
           {(media) => <NowPlaying media={media()} />}
         </Show>
       </div>
       <div>
-        <Show when={isVisible('date') && output.date}>
-          {(date) => <time class="pill">{date().formatted}</time>}
+        <Show
+          when={
+            isVisible('date') && (isVisible('date.day') || isVisible('date.time')) && output.date
+          }
+        >
+          {(date) => {
+            // The provider's format puts two spaces between the date and the time.
+            const parts = () => date().formatted.split('  ');
+            return (
+              <time class="pill">
+                <Show when={isVisible('date.day')}>
+                  <span>{parts()[0]}</span>
+                </Show>
+                <Show when={isVisible('date.time')}>
+                  <span>{parts()[1]}</span>
+                </Show>
+              </time>
+            );
+          }}
         </Show>
       </div>
       <div class="pill gap-3 justify-self-end">
-        <Show when={output.glazewm}>{(glazewm) => <TilingDirection glazewm={glazewm()} />}</Show>
+        <Show when={isVisible('tiling') && output.glazewm}>
+          {(glazewm) => <TilingDirection glazewm={glazewm()} />}
+        </Show>
         <Show when={isVisible('weather') && output.weather}>
           {(weather) => (
             <Weather weather={weather()} city={city()?.name ?? output.ip?.approxCity} />

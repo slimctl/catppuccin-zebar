@@ -1,18 +1,52 @@
-/** What the settings menu can hide, with the label it shows. */
-export const TOGGLES = {
-  date: 'Date',
-  media: 'Music',
-  volume: 'Volume',
-  weather: 'Weather',
-  network: 'Network',
-  speed: 'Speed',
-  cpu: 'CPU',
-  memory: 'RAM',
-  battery: 'Battery',
-} as const;
-export type Toggle = keyof typeof TOGGLES;
+type Widget = { label: string; parts?: Record<string, string> };
 
-export const TOGGLE_KEYS = Object.keys(TOGGLES) as Toggle[];
+/**
+ * What the settings menu can hide, with the labels it shows.
+ * A widget with `parts` can also hide each of those on its own.
+ */
+export const WIDGETS = {
+  workspaces: { label: 'Workspaces' },
+  media: {
+    label: 'Music',
+    parts: { title: 'Title', time: 'Time', progress: 'Progress bar', skip: 'Skip buttons' },
+  },
+  date: { label: 'Clock', parts: { day: 'Date', time: 'Time' } },
+  tiling: { label: 'Tiling direction' },
+  weather: { label: 'Weather', parts: { temperature: 'Temperature' } },
+  volume: { label: 'Volume', parts: { percent: 'Percentage' } },
+  network: {
+    label: 'Network',
+    parts: { name: 'Wi-Fi name', download: 'Download', upload: 'Upload' },
+  },
+  cpu: { label: 'CPU', parts: { percent: 'Percentage' } },
+  memory: { label: 'RAM', parts: { percent: 'Percentage' } },
+  battery: { label: 'Battery', parts: { percent: 'Percentage' } },
+} as const satisfies Record<string, Widget>;
+
+export type WidgetKey = keyof typeof WIDGETS;
+// 'media.title' | 'media.time' | ... for every widget that has parts.
+type PartKey = {
+  [K in WidgetKey]: (typeof WIDGETS)[K] extends { parts: infer P }
+    ? `${K}.${keyof P & string}`
+    : never;
+}[WidgetKey];
+export type Toggle = WidgetKey | PartKey;
+
+export const WIDGET_KEYS = Object.keys(WIDGETS) as WidgetKey[];
+
+/** The hideable parts of a widget with their labels. Empty when it has none. */
+export function partsOf(widget: WidgetKey) {
+  const { parts = {} }: Widget = WIDGETS[widget];
+  return Object.entries(parts).map(([part, label]) => ({
+    key: `${widget}.${part}` as Toggle,
+    label,
+  }));
+}
+
+const TOGGLE_KEYS = WIDGET_KEYS.flatMap((widget): Toggle[] => [
+  widget,
+  ...partsOf(widget).map((part) => part.key),
+]);
 
 /** Hidden items are stored as a comma-separated list. Unknown names are dropped. */
 export function parseHidden(value: string | null): Toggle[] {

@@ -25,7 +25,7 @@ function batteryStatus(battery: Battery) {
 export function Stats(props: { output: Output }) {
   return (
     <>
-      <Show when={(isVisible('network') || isVisible('speed')) && props.output.network}>
+      <Show when={isVisible('network') && props.output.network}>
         {(network) => <Network network={network()} publicIp={props.output.ip?.address} />}
       </Show>
       <Show when={isVisible('cpu') && props.output.cpu}>
@@ -36,7 +36,9 @@ export function Stats(props: { output: Output }) {
             label={
               <>
                 <Cpu size={14} />
-                <span class="min-w-[3ch] tabular-nums">{Math.round(cpu().usage)}%</span>
+                <Show when={isVisible('cpu.percent')}>
+                  <span class="min-w-[3ch] tabular-nums">{Math.round(cpu().usage)}%</span>
+                </Show>
               </>
             }
           >
@@ -58,7 +60,9 @@ export function Stats(props: { output: Output }) {
             label={
               <>
                 <MemoryStick size={14} />
-                <span class="min-w-[3ch] tabular-nums">{Math.round(memory().usage)}%</span>
+                <Show when={isVisible('memory.percent')}>
+                  <span class="min-w-[3ch] tabular-nums">{Math.round(memory().usage)}%</span>
+                </Show>
               </>
             }
           >
@@ -90,7 +94,11 @@ export function Stats(props: { output: Output }) {
                 >
                   <BatteryCharging size={14} />
                 </Show>
-                <span class="min-w-[3ch] tabular-nums">{Math.round(battery().chargePercent)}%</span>
+                <Show when={isVisible('battery.percent')}>
+                  <span class="min-w-[3ch] tabular-nums">
+                    {Math.round(battery().chargePercent)}%
+                  </span>
+                </Show>
               </>
             }
           >

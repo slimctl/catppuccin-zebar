@@ -2,6 +2,8 @@ import Volume1 from '@lucide/solid/icons/volume-1';
 import Volume2 from '@lucide/solid/icons/volume-2';
 import VolumeX from '@lucide/solid/icons/volume-x';
 import { dynamic } from '@solidjs/web';
+import { Show } from 'solid-js';
+import { isVisible } from '../state/preferences';
 import type { Output } from '../zebar/providers';
 import { HoverPanel } from './HoverPanel';
 
@@ -37,7 +39,9 @@ export function Volume(props: {
           onClick={() => props.audio.setMute(!props.device.isMuted)}
         >
           <Icon size={14} />
-          <span class="min-w-[3ch] tabular-nums">{Math.round(props.device.volume)}%</span>
+          <Show when={isVisible('volume.percent')}>
+            <span class="min-w-[3ch] tabular-nums">{Math.round(props.device.volume)}%</span>
+          </Show>
         </button>
       }
     >

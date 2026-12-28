@@ -41,21 +41,25 @@ export function Network(props: {
       class="text-ctp-sky"
       label={
         <>
-          <Show when={isVisible('network')}>
-            <Icon size={14} />
+          <Icon size={14} />
+          <Show when={isVisible('network.name')}>
             <span class="hidden 2xl:inline">{props.network.defaultGateway?.ssid}</span>
           </Show>
-          <Show when={isVisible('speed') && props.network.traffic}>
+          <Show when={props.network.traffic}>
             {(traffic) => (
               <span class="flex items-center gap-2 tabular-nums">
-                <span class="flex items-center gap-1 text-ctp-subtext1">
-                  <ArrowDown size={12} class="text-ctp-sapphire" />
-                  <span>{rate(traffic().received.bytes)}</span>
-                </span>
-                <span class="flex items-center gap-1 text-ctp-subtext1">
-                  <ArrowUp size={12} class="text-ctp-lavender" />
-                  <span>{rate(traffic().transmitted.bytes)}</span>
-                </span>
+                <Show when={isVisible('network.download')}>
+                  <span class="flex items-center gap-1 text-ctp-subtext1">
+                    <ArrowDown size={12} class="text-ctp-sapphire" />
+                    <span>{rate(traffic().received.bytes)}</span>
+                  </span>
+                </Show>
+                <Show when={isVisible('network.upload')}>
+                  <span class="flex items-center gap-1 text-ctp-subtext1">
+                    <ArrowUp size={12} class="text-ctp-lavender" />
+                    <span>{rate(traffic().transmitted.bytes)}</span>
+                  </span>
+                </Show>
               </span>
             )}
           </Show>
