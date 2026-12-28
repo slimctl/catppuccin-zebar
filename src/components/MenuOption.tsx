@@ -11,7 +11,6 @@ export function MenuOption(props: ParentProps<{ active: boolean; onClick: () => 
           ? 'bg-accent text-ctp-base'
           : 'bg-ctp-surface0 text-ctp-subtext0 hover:bg-ctp-surface1',
       ]}
-      aria-pressed={props.active ? 'true' : 'false'}
       onClick={() => props.onClick()}
     >
       {props.children}

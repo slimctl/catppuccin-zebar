@@ -49,8 +49,6 @@ export function ThemeOptions() {
                 ]}
                 style={{ 'background-color': accentColor(name) }}
                 title={name}
-                aria-label={`${name} accent`}
-                aria-pressed={accent() === name ? 'true' : 'false'}
                 onClick={() => setAccent(name)}
               />
             )}

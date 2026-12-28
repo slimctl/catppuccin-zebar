@@ -35,7 +35,6 @@ export function Volume(props: {
         <button
           type="button"
           class="flex cursor-pointer items-center gap-1 hover:text-accent"
-          aria-label="Mute or unmute"
           onClick={() => props.audio.setMute(!props.device.isMuted)}
         >
           <Icon size={14} />
@@ -54,7 +53,6 @@ export function Volume(props: {
         max="100"
         step={STEP}
         value={props.device.volume}
-        aria-label="Volume"
         onInput={(event) => props.audio.setVolume(event.currentTarget.valueAsNumber)}
       />
     </HoverPanel>

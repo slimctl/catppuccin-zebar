@@ -78,7 +78,6 @@ export function CitySearch() {
           ref={(element) => (input = element)}
           class="h-6 min-w-0 flex-1 rounded-full bg-ctp-surface0 px-3 outline-none focus:ring-1 focus:ring-accent"
           placeholder="Search a city"
-          aria-label="City"
           onInput={onInput}
         />
         <Show when={city()}>

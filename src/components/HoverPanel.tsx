@@ -39,11 +39,8 @@ export function HoverPanel(
   onCleanup(() => closePanel(id()));
 
   return (
-    // biome-ignore lint/a11y/useSemanticElements: a fieldset is for form fields, not a bar item.
     <span
       ref={(element) => (root = element)}
-      role="group"
-      aria-label={props.title}
       class={['flex items-center gap-1', props.class]}
       onMouseEnter={show}
       onMouseLeave={hide}

@@ -57,7 +57,6 @@ export function SettingsMenu() {
         type="button"
         class={['cursor-pointer hover:text-accent', { 'text-accent': open() }]}
         title="Settings"
-        aria-expanded={open() ? 'true' : 'false'}
         onClick={() => show(!open())}
       >
         <Settings size={14} />
@@ -74,17 +73,15 @@ export function SettingsMenu() {
           open() ? 'visible' : 'invisible',
         ]}
       >
-        <div class="flex gap-1 rounded-full bg-ctp-mantle p-1" role="tablist">
+        <div class="flex gap-1 rounded-full bg-ctp-mantle p-1">
           <For each={TAB_KEYS}>
             {(name) => (
               <button
                 type="button"
-                role="tab"
                 class={[
                   'h-6 flex-1 cursor-pointer rounded-full',
                   tab() === name ? 'bg-ctp-surface1' : 'text-ctp-subtext0 hover:text-accent',
                 ]}
-                aria-selected={tab() === name ? 'true' : 'false'}
                 onClick={() => setTab(name)}
               >
                 {TABS[name]}

@@ -46,9 +46,6 @@ export function WidgetSettings(props: ParentProps<{ widget: WidgetKey }>): JSX.E
       <div class="flex h-6 items-center">
         <button
           type="button"
-          role="switch"
-          aria-checked={isVisible(props.widget) ? 'true' : 'false'}
-          aria-label={`Show ${label()}`}
           class={[
             'flex h-4 w-8 cursor-pointer items-center rounded-full px-0.5',
             isVisible(props.widget) ? 'bg-accent' : 'bg-ctp-surface1',
