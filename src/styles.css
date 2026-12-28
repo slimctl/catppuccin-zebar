@@ -19,7 +19,7 @@
 }
 
 @utility pill {
-  @apply flex h-7 items-center gap-2 rounded-full bg-ctp-base/90 px-3;
+  @apply flex h-7 items-center gap-2 rounded-full border border-ctp-surface0 bg-ctp-base px-3 shadow-sm shadow-black/20;
 }
 
 /* The filled part of the track follows --level, which the component sets. */
