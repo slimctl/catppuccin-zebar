@@ -1,4 +1,4 @@
-import { createEffect, For } from 'solid-js';
+import { For } from 'solid-js';
 import {
   accent,
   background,
@@ -10,16 +10,8 @@ import {
 import { ACCENTS, accentColor, BACKGROUNDS, FLAVORS } from '../utils/theme';
 import { MenuOption } from './MenuOption';
 
-/** Flavor, accent and background choices. Also applies them, so keep it mounted while the bar runs. */
+/** Flavor, accent and background choices. */
 export function ThemeOptions() {
-  createEffect(flavor, (current) => {
-    document.documentElement.className = current;
-  });
-
-  createEffect(accent, (current) => {
-    document.documentElement.style.setProperty('--accent', accentColor(current));
-  });
-
   return (
     <>
       <section class="flex flex-col gap-2">

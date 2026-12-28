@@ -1,15 +1,22 @@
 import { Show } from 'solid-js';
+import { Battery } from './components/Battery';
+import { Clock } from './components/Clock';
+import { Cpu } from './components/Cpu';
+import { Memory } from './components/Memory';
+import { Network } from './components/Network';
 import { NowPlaying } from './components/NowPlaying';
 import { SettingsMenu } from './components/SettingsMenu';
-import { Stats } from './components/Stats';
 import { TilingDirection } from './components/TilingDirection';
 import { Volume } from './components/Volume';
 import { Weather } from './components/Weather';
 import { Workspaces } from './components/Workspaces';
+import { applyPreferences } from './state/apply';
 import { background, city, isVisible } from './state/preferences';
 import { output } from './zebar/providers';
 
 export function App() {
+  applyPreferences();
+
   return (
     <main
       class={[
@@ -27,25 +34,8 @@ export function App() {
         </Show>
       </div>
       <div>
-        <Show
-          when={
-            isVisible('date') && (isVisible('date.day') || isVisible('date.time')) && output.date
-          }
-        >
-          {(date) => {
-            // The provider's format puts two spaces between the date and the time.
-            const parts = () => date().formatted.split('  ');
-            return (
-              <time class="pill">
-                <Show when={isVisible('date.day')}>
-                  <span>{parts()[0]}</span>
-                </Show>
-                <Show when={isVisible('date.time')}>
-                  <span>{parts()[1]}</span>
-                </Show>
-              </time>
-            );
-          }}
+        <Show when={isVisible('date') && output.date}>
+          {(date) => <Clock formatted={date().formatted} />}
         </Show>
       </div>
       <div class="pill gap-3 justify-self-end">
@@ -64,7 +54,16 @@ export function App() {
             </Show>
           )}
         </Show>
-        <Stats output={output} />
+        <Show when={isVisible('network') && output.network}>
+          {(network) => <Network network={network()} publicIp={output.ip?.address} />}
+        </Show>
+        <Show when={isVisible('cpu') && output.cpu}>{(cpu) => <Cpu cpu={cpu()} />}</Show>
+        <Show when={isVisible('memory') && output.memory}>
+          {(memory) => <Memory memory={memory()} />}
+        </Show>
+        <Show when={isVisible('battery') && output.battery}>
+          {(battery) => <Battery battery={battery()} />}
+        </Show>
         <SettingsMenu />
       </div>
     </main>

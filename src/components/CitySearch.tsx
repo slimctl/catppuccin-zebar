@@ -1,21 +1,16 @@
-import { createEffect, createSignal, For, onCleanup, Show } from 'solid-js';
+import { createSignal, For, onCleanup, Show } from 'solid-js';
 import { city, setCity } from '../state/preferences';
 import { type City, searchUrl, toResults } from '../utils/location';
-import { setWeatherLocation } from '../zebar/providers';
 import { MenuOption } from './MenuOption';
 
 // How long typing has to pause before searching.
 const TYPING_PAUSE_MS = 500;
 
-/** Picks the city for the weather. Also applies it, so keep it mounted while the bar runs. */
+/** Picks the city for the weather. */
 export function CitySearch() {
   const [results, setResults] = createSignal<ReturnType<typeof toResults>>([]);
   const [message, setMessage] = createSignal('');
   let input: HTMLInputElement | undefined;
-
-  createEffect(city, (current) => {
-    setWeatherLocation(current);
-  });
 
   let timer: ReturnType<typeof setTimeout> | undefined;
   // Counts searches, so that a slow answer to an older one is ignored.

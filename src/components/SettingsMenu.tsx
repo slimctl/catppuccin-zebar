@@ -16,7 +16,7 @@ const TAB_KEYS = Object.keys(TABS) as Tab[];
 export function SettingsMenu() {
   const open = () => isOpen('settings');
   const [tab, setTab] = createSignal<Tab>('widgets');
-  // Every tab stays mounted, only one is shown: ThemeOptions and CitySearch apply saved choices.
+  // Every tab stays mounted and only one is shown, so switching keeps what you had open.
   const page = (name: Tab) => (tab() === name ? 'flex flex-col gap-3' : 'hidden');
   let root: HTMLDivElement | undefined;
   let panel: HTMLDivElement | undefined;
@@ -62,7 +62,7 @@ export function SettingsMenu() {
         <Settings size={14} />
       </button>
 
-      {/* Always mounted: it is measured before opening, and it applies the theme and the city. */}
+      {/* Always mounted, so that its height can be measured before opening. */}
       <div
         ref={(element) => {
           panel = element;
