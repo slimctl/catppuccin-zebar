@@ -26,7 +26,7 @@ export function Battery(props: { battery: NonNullable<Output['battery']> }) {
     const { chargePercent, isCharging, state } = props.battery;
     return batteryLevel(chargePercent, isCharging || state === 'full');
   };
-  const color = () => iconClass(level(), 'text-ctp-teal accent-icons:text-accent');
+  const color = () => iconClass(level(), 'text-ctp-flamingo accent-icons:text-accent');
 
   return (
     <HoverPanel

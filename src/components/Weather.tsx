@@ -45,7 +45,7 @@ export function Weather(props: { weather: WeatherOutput; city: string | undefine
       title="Weather"
       label={
         <>
-          <Icon size={14} class="text-ctp-blue accent-icons:text-accent" />
+          <Icon size={14} class="text-ctp-sky accent-icons:text-accent" />
           <Show when={isVisible('weather.temperature')}>
             {Math.round(props.weather.celsiusTemp)}°C
           </Show>

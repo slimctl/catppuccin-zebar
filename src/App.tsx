@@ -25,9 +25,16 @@ export function App() {
         { 'bg-ctp-crust': background() === 'filled' },
       ]}
     >
-      <div class="flex gap-2 justify-self-start">
+      <div class="flex gap-3 justify-self-start">
         <Show when={isVisible('workspaces') && output.glazewm}>
           {(glazewm) => <Workspaces glazewm={glazewm()} />}
+        </Show>
+        <Show when={isVisible('tiling') && output.glazewm}>
+          {(glazewm) => (
+            <div class="pill">
+              <TilingDirection glazewm={glazewm()} />
+            </div>
+          )}
         </Show>
         <Show when={isVisible('media') && output.media}>
           {(media) => <NowPlaying media={media()} />}
@@ -38,33 +45,38 @@ export function App() {
           {(date) => <Clock formatted={date().formatted} />}
         </Show>
       </div>
-      <div class="pill gap-3 justify-self-end">
-        <Show when={isVisible('tiling') && output.glazewm}>
-          {(glazewm) => <TilingDirection glazewm={glazewm()} />}
-        </Show>
-        <Show when={isVisible('weather') && output.weather}>
-          {(weather) => (
-            <Weather weather={weather()} city={city()?.name ?? output.ip?.approxCity} />
-          )}
-        </Show>
-        <Show when={isVisible('volume') && output.audio?.defaultPlaybackDevice}>
-          {(device) => (
-            <Show when={output.audio}>
-              {(audio) => <Volume audio={audio()} device={device()} />}
-            </Show>
-          )}
-        </Show>
-        <Show when={isVisible('network') && output.network}>
-          {(network) => <Network network={network()} publicIp={output.ip?.address} />}
-        </Show>
-        <Show when={isVisible('cpu') && output.cpu}>{(cpu) => <Cpu cpu={cpu()} />}</Show>
-        <Show when={isVisible('memory') && output.memory}>
-          {(memory) => <Memory memory={memory()} />}
-        </Show>
-        <Show when={isVisible('battery') && output.battery}>
-          {(battery) => <Battery battery={battery()} />}
-        </Show>
-        <SettingsMenu />
+      <div class="flex gap-3 justify-self-end">
+        {/* Controls. A group disappears when everything in it is hidden. */}
+        <div class="pill gap-2.5 not-has-[*]:hidden">
+          <Show when={isVisible('weather') && output.weather}>
+            {(weather) => (
+              <Weather weather={weather()} city={city()?.name ?? output.ip?.approxCity} />
+            )}
+          </Show>
+          <Show when={isVisible('volume') && output.audio?.defaultPlaybackDevice}>
+            {(device) => (
+              <Show when={output.audio}>
+                {(audio) => <Volume audio={audio()} device={device()} />}
+              </Show>
+            )}
+          </Show>
+        </div>
+        {/* System */}
+        <div class="pill gap-2.5 not-has-[*]:hidden">
+          <Show when={isVisible('network') && output.network}>
+            {(network) => <Network network={network()} publicIp={output.ip?.address} />}
+          </Show>
+          <Show when={isVisible('cpu') && output.cpu}>{(cpu) => <Cpu cpu={cpu()} />}</Show>
+          <Show when={isVisible('memory') && output.memory}>
+            {(memory) => <Memory memory={memory()} />}
+          </Show>
+          <Show when={isVisible('battery') && output.battery}>
+            {(battery) => <Battery battery={battery()} />}
+          </Show>
+        </div>
+        <div class="pill">
+          <SettingsMenu />
+        </div>
       </div>
     </main>
   );

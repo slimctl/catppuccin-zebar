@@ -15,6 +15,9 @@ import { iconClass, warningClass } from '../utils/warning';
 import { NETWORK_REFRESH_MS, type Output } from '../zebar/providers';
 import { Detail, HoverPanel } from './HoverPanel';
 
+// Slower than this is background chatter, so the speed is dimmed.
+const IDLE_BYTES_PER_SECOND = 10 * 1024;
+
 export function Network(props: {
   network: NonNullable<Output['network']>;
   publicIp: string | undefined;
@@ -36,7 +39,10 @@ export function Network(props: {
 
   // The speeds turn red along with the icon when there is no connection.
   const textColor = () => (connection() ? 'text-ctp-subtext1' : warningClass('critical'));
-  const rate = (bytes: number) => formatRate(bytes / (NETWORK_REFRESH_MS / 1000));
+  const perSecond = (bytes: number) => bytes / (NETWORK_REFRESH_MS / 1000);
+  const rate = (bytes: number) => formatRate(perSecond(bytes));
+  // Not while disconnected: the red warning has to stay bright.
+  const dimmed = (bytes: number) => !!connection() && perSecond(bytes) < IDLE_BYTES_PER_SECOND;
 
   return (
     <HoverPanel
@@ -47,7 +53,7 @@ export function Network(props: {
             size={14}
             class={iconClass(
               connection() ? null : 'critical',
-              'text-ctp-sky accent-icons:text-accent',
+              'text-ctp-blue accent-icons:text-accent',
             )}
           />
           <Show when={isVisible('network.name')}>
@@ -57,14 +63,26 @@ export function Network(props: {
             {(traffic) => (
               <span class="flex items-center gap-2 tabular-nums">
                 <Show when={isVisible('network.download')}>
-                  <span class={['flex items-center gap-1', textColor()]}>
-                    <ArrowDown size={12} class="text-ctp-sapphire accent-icons:text-accent" />
+                  <span
+                    class={[
+                      'flex items-center gap-1',
+                      textColor(),
+                      { 'opacity-70': dimmed(traffic().received.bytes) },
+                    ]}
+                  >
+                    <ArrowDown size={12} class="text-ctp-blue accent-icons:text-accent" />
                     <span>{rate(traffic().received.bytes)}</span>
                   </span>
                 </Show>
                 <Show when={isVisible('network.upload')}>
-                  <span class={['flex items-center gap-1', textColor()]}>
-                    <ArrowUp size={12} class="text-ctp-lavender accent-icons:text-accent" />
+                  <span
+                    class={[
+                      'flex items-center gap-1',
+                      textColor(),
+                      { 'opacity-70': dimmed(traffic().transmitted.bytes) },
+                    ]}
+                  >
+                    <ArrowUp size={12} class="text-ctp-blue accent-icons:text-accent" />
                     <span>{rate(traffic().transmitted.bytes)}</span>
                   </span>
                 </Show>

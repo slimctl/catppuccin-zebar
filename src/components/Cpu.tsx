@@ -15,7 +15,7 @@ export function Cpu(props: { cpu: NonNullable<Output['cpu']> }) {
             size={14}
             class={iconClass(
               usageLevel(props.cpu.usage),
-              'text-ctp-sapphire accent-icons:text-accent',
+              'text-ctp-mauve accent-icons:text-accent',
             )}
           />
           <Show when={isVisible('cpu.percent')}>

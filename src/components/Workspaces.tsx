@@ -14,6 +14,8 @@ export function Workspaces(props: { glazewm: NonNullable<Output['glazewm']> }) {
                 'bg-accent text-ctp-base': workspace.hasFocus,
                 'bg-ctp-surface1': !workspace.hasFocus && workspace.isDisplayed,
                 'hover:bg-ctp-surface0': !workspace.hasFocus,
+                // Dimmed when it has no windows.
+                'text-ctp-overlay1': !workspace.hasFocus && workspace.children.length === 0,
               },
             ]}
             onClick={() => props.glazewm.runCommand(`focus --workspace ${workspace.name}`)}
