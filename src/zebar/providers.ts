@@ -1,5 +1,6 @@
 import { createStore, reconcile } from 'solid-js';
 import * as zebar from 'zebar';
+import { activeVpn } from '../utils/network';
 
 /** Zebar reports network traffic per refresh, so speeds depend on this. */
 export const NETWORK_REFRESH_MS = 5000;
@@ -26,7 +27,18 @@ let weatherOutput: zebar.WeatherOutput | null = null;
 const [store, setStore] = createStore<Output>({ ...outputs, weather: null });
 const publish = () => setStore(reconcile({ ...outputs, weather: weatherOutput }, 'id'));
 
+// Zebar looks up the public IP only once an hour, so ask again when a VPN turns on or off.
+let vpn: string | null | undefined;
+function refreshIpOnVpnChange(network: Output['network']) {
+  if (!network) return;
+  const current = activeVpn(network.interfaces)?.name ?? null;
+  // Wait a moment, so that the new route is in place. Nothing to refresh at startup.
+  if (vpn !== undefined && current !== vpn) setTimeout(() => providers.raw.ip.restart(), 5000);
+  vpn = current;
+}
+
 providers.onOutput((next) => {
+  refreshIpOnVpnChange(next.network);
   outputs = next;
   publish();
 });

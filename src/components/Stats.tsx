@@ -26,7 +26,7 @@ export function Stats(props: { output: Output }) {
   return (
     <>
       <Show when={(isVisible('network') || isVisible('speed')) && props.output.network}>
-        {(network) => <Network network={network()} />}
+        {(network) => <Network network={network()} publicIp={props.output.ip?.address} />}
       </Show>
       <Show when={isVisible('cpu') && props.output.cpu}>
         {(cpu) => (

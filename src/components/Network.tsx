@@ -10,10 +10,14 @@ import { dynamic } from '@solidjs/web';
 import { Show } from 'solid-js';
 import { isVisible } from '../state/preferences';
 import { formatRate } from '../utils/format';
+import { activeVpn } from '../utils/network';
 import { NETWORK_REFRESH_MS, type Output } from '../zebar/providers';
 import { Detail, HoverPanel } from './HoverPanel';
 
-export function Network(props: { network: NonNullable<Output['network']> }) {
+export function Network(props: {
+  network: NonNullable<Output['network']>;
+  publicIp: string | undefined;
+}) {
   const Icon = dynamic(() => {
     const connection = props.network.defaultInterface;
     if (!connection) return WifiOff;
@@ -65,7 +69,21 @@ export function Network(props: { network: NonNullable<Output['network']> }) {
               {(ssid) => <Detail label="Wi-Fi" value={ssid()} />}
             </Show>
             <Detail label="Adapter" value={active().friendlyName ?? active().name} />
-            <Detail label="IP" value={active().ipv4Addresses[0] ?? 'None'} />
+            <Show
+              when={activeVpn(props.network.interfaces)}
+              fallback={<Detail label="VPN" value="Off" />}
+            >
+              {(vpn) => (
+                <>
+                  <Detail label="VPN" value={vpn().name} />
+                  <Detail label="VPN IP" value={vpn().address} />
+                </>
+              )}
+            </Show>
+            <Detail label="Local IP" value={active().ipv4Addresses[0] ?? 'None'} />
+            <Show when={props.publicIp}>
+              {(address) => <Detail label="Public IP" value={address()} />}
+            </Show>
             <Show when={signal() != null}>
               <Detail label="Signal" value={`${signal()}%`} />
             </Show>
