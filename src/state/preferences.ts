@@ -1,7 +1,7 @@
 // Saved choices. localStorage is shared by all monitors' bars, and its event keeps them in sync.
 import { createSignal } from 'solid-js';
 import { parseHidden, type Toggle, toggled } from '../utils/settings';
-import { parseAccent, parseFlavor } from '../utils/theme';
+import { parseAccent, parseBackground, parseFlavor } from '../utils/theme';
 
 const listeners = new AbortController();
 import.meta.hot?.dispose(() => listeners.abort());
@@ -27,6 +27,7 @@ function createPreference<T>(key: string, parse: (stored: string | null) => T) {
 
 export const [flavor, setFlavor] = createPreference('flavor', parseFlavor);
 export const [accent, setAccent] = createPreference('accent', parseAccent);
+export const [background, setBackground] = createPreference('background', parseBackground);
 const [hidden, setHidden] = createPreference('hidden', parseHidden);
 
 export const isVisible = (key: Toggle) => !hidden().includes(key);

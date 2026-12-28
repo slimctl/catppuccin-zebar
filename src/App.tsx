@@ -6,12 +6,18 @@ import { TilingDirection } from './components/TilingDirection';
 import { Volume } from './components/Volume';
 import { Weather } from './components/Weather';
 import { Workspaces } from './components/Workspaces';
-import { isVisible } from './state/preferences';
+import { background, isVisible } from './state/preferences';
 import { output } from './zebar/providers';
 
 export function App() {
   return (
-    <main class="grid h-(--bar-height,100%) grid-cols-[1fr_auto_1fr] items-center gap-2 bg-ctp-crust px-3 font-medium text-ctp-text text-xs">
+    <main
+      class={[
+        'grid h-(--bar-height,100%) grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 font-medium text-ctp-text text-xs',
+        // The window itself is transparent, so without this only the pills show.
+        { 'bg-ctp-crust': background() === 'filled' },
+      ]}
+    >
       <div class="flex gap-2 justify-self-start">
         <Show when={output.glazewm}>{(glazewm) => <Workspaces glazewm={glazewm()} />}</Show>
         <Show when={isVisible('media') && output.media}>

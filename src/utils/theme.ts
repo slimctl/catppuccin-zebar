@@ -33,3 +33,10 @@ export function parseAccent(value: string | null): Accent {
 
 /** The CSS value of an accent. It follows the active flavor. */
 export const accentColor = (accent: Accent) => `var(--catppuccin-color-${accent})`;
+
+export const BACKGROUNDS = ['filled', 'transparent'] as const;
+export type Background = (typeof BACKGROUNDS)[number];
+
+export function parseBackground(value: string | null): Background {
+  return BACKGROUNDS.find((background) => background === value) ?? 'filled';
+}

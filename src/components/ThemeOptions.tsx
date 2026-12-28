@@ -1,9 +1,16 @@
 import { createEffect, For } from 'solid-js';
-import { accent, flavor, setAccent, setFlavor } from '../state/preferences';
-import { ACCENTS, accentColor, FLAVORS } from '../utils/theme';
+import {
+  accent,
+  background,
+  flavor,
+  setAccent,
+  setBackground,
+  setFlavor,
+} from '../state/preferences';
+import { ACCENTS, accentColor, BACKGROUNDS, FLAVORS } from '../utils/theme';
 import { MenuOption } from './MenuOption';
 
-/** Flavor and accent choices. Also applies them, so keep it mounted while the bar runs. */
+/** Flavor, accent and background choices. Also applies them, so keep it mounted while the bar runs. */
 export function ThemeOptions() {
   createEffect(flavor, (current) => {
     document.documentElement.className = current;
@@ -46,6 +53,18 @@ export function ThemeOptions() {
                 aria-pressed={accent() === name ? 'true' : 'false'}
                 onClick={() => setAccent(name)}
               />
+            )}
+          </For>
+        </div>
+      </section>
+      <section class="flex flex-col gap-2">
+        <h2 class="text-ctp-subtext0">Background</h2>
+        <div class="flex gap-1">
+          <For each={BACKGROUNDS}>
+            {(name) => (
+              <MenuOption active={background() === name} onClick={() => setBackground(name)}>
+                <span class="capitalize">{name}</span>
+              </MenuOption>
             )}
           </For>
         </div>

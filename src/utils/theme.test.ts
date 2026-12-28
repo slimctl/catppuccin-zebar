@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_ACCENT, DEFAULT_FLAVOR, parseAccent, parseFlavor } from './theme';
+import { DEFAULT_ACCENT, DEFAULT_FLAVOR, parseAccent, parseBackground, parseFlavor } from './theme';
 
 describe('parseFlavor', () => {
   it('accepts a known flavor', () => {
@@ -16,5 +16,12 @@ describe('parseAccent', () => {
   it('accepts a known accent and falls back to the default', () => {
     expect(parseAccent('peach')).toBe('peach');
     expect(parseAccent('espresso')).toBe(DEFAULT_ACCENT);
+  });
+});
+
+describe('parseBackground', () => {
+  it('accepts transparent and is filled by default', () => {
+    expect(parseBackground('transparent')).toBe('transparent');
+    expect(parseBackground(null)).toBe('filled');
   });
 });
