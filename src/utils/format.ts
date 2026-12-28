@@ -27,3 +27,8 @@ export function formatDuration(milliseconds: number) {
 export function formatGigabytes(bytes: number) {
   return (bytes / 1024 ** 3).toFixed(1);
 }
+
+/** Removes the null characters that Windows can leave at the end of a string. */
+export function cleanText(text: string) {
+  return text.replaceAll('\0', '');
+}

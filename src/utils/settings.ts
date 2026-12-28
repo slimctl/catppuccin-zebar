@@ -13,6 +13,7 @@ export const WIDGETS = {
   date: { label: 'Clock', parts: { day: 'Date', time: 'Time' } },
   tiling: { label: 'Tiling direction' },
   weather: { label: 'Weather', parts: { temperature: 'Temperature' } },
+  keyboard: { label: 'Keyboard', parts: { layout: 'Layout name' } },
   volume: { label: 'Volume', parts: { percent: 'Percentage' } },
   network: {
     label: 'Network',

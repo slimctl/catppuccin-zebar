@@ -3,6 +3,7 @@ import { Battery } from './components/Battery';
 import { Clock } from './components/Clock';
 import { Cpu } from './components/Cpu';
 import { Disk } from './components/Disk';
+import { Keyboard } from './components/Keyboard';
 import { Memory } from './components/Memory';
 import { Network } from './components/Network';
 import { NowPlaying } from './components/NowPlaying';
@@ -57,6 +58,9 @@ export function App() {
             {(weather) => (
               <Weather weather={weather()} city={city()?.name ?? output.ip?.approxCity} />
             )}
+          </Show>
+          <Show when={isVisible('keyboard') && output.keyboard}>
+            {(keyboard) => <Keyboard layout={keyboard().layout} />}
           </Show>
           <Show when={isVisible('volume') && output.audio?.defaultPlaybackDevice}>
             {(device) => (

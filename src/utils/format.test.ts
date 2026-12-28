@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDuration, formatGigabytes, formatRate, formatTime } from './format';
+import { cleanText, formatDuration, formatGigabytes, formatRate, formatTime } from './format';
 
 describe('formatTime', () => {
   it('shows minutes and padded seconds', () => {
@@ -36,5 +36,13 @@ describe('formatDuration', () => {
 describe('formatGigabytes', () => {
   it('uses binary gigabytes with one decimal', () => {
     expect(formatGigabytes(16 * 1024 ** 3)).toBe('16.0');
+  });
+});
+
+describe('cleanText', () => {
+  // Windows ends some strings with a null character, which shows up as a box.
+  it('removes null characters', () => {
+    expect(cleanText('en-US\0')).toBe('en-US');
+    expect(cleanText('nl-BE')).toBe('nl-BE');
   });
 });

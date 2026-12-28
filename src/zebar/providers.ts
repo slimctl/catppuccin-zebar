@@ -7,6 +7,7 @@ const providers = zebar.createProviderGroup({
   date: { type: 'date', formatting: 'EEE d MMM  HH:mm' },
   cpu: { type: 'cpu' },
   memory: { type: 'memory' },
+  keyboard: { type: 'keyboard' },
   disk: { type: 'disk' },
   battery: { type: 'battery' },
   network: { type: 'network', refreshInterval: 5000 },
