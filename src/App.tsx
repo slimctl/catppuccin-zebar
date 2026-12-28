@@ -20,18 +20,18 @@ export function App() {
   return (
     <main
       class={[
-        'grid h-(--bar-height,100%) grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 whitespace-nowrap px-3 font-medium text-ctp-text text-xs',
+        'grid h-(--bar-height,100%) grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 whitespace-nowrap px-2 font-medium text-ctp-text text-xs',
         // The window itself is transparent, so without this only the pills show.
         { 'bg-ctp-crust': background() === 'filled' },
       ]}
     >
-      <div class="flex gap-3 justify-self-start">
+      <div class="flex gap-2 justify-self-start">
         <Show when={isVisible('workspaces') && output.glazewm}>
           {(glazewm) => <Workspaces glazewm={glazewm()} />}
         </Show>
         <Show when={isVisible('tiling') && output.glazewm}>
           {(glazewm) => (
-            <div class="pill">
+            <div class="pill w-7 justify-center px-0">
               <TilingDirection glazewm={glazewm()} />
             </div>
           )}
@@ -45,7 +45,7 @@ export function App() {
           {(date) => <Clock formatted={date().formatted} />}
         </Show>
       </div>
-      <div class="flex gap-3 justify-self-end">
+      <div class="flex gap-2 justify-self-end">
         {/* Controls. A group disappears when everything in it is hidden. */}
         <div class="pill gap-2.5 not-has-[*]:hidden">
           <Show when={isVisible('weather') && output.weather}>
@@ -74,7 +74,7 @@ export function App() {
             {(battery) => <Battery battery={battery()} />}
           </Show>
         </div>
-        <div class="pill">
+        <div class="pill w-7 justify-center px-0">
           <SettingsMenu />
         </div>
       </div>
