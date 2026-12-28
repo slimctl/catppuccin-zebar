@@ -23,6 +23,7 @@ let outputs = providers.outputMap;
 // Weather has its own provider, because it is replaced when the city changes.
 let weather: ReturnType<typeof createWeather> | undefined;
 let weatherOutput: zebar.WeatherOutput | null = null;
+let weatherPlace: string | undefined;
 
 const [store, setStore] = createStore<Output>({ ...outputs, weather: null });
 const publish = () => setStore(reconcile({ ...outputs, weather: weatherOutput }, 'id'));
@@ -53,6 +54,11 @@ function createWeather(location: { latitude: number; longitude: number } | null)
 }
 
 export function setWeatherLocation(location: { latitude: number; longitude: number } | null) {
+  // Zebar tells providers apart by their config: stopping one would also silence a new twin.
+  const place = `${location?.latitude},${location?.longitude}`;
+  if (place === weatherPlace) return;
+  weatherPlace = place;
+
   weather?.stop();
   weatherOutput = null;
   publish();
@@ -67,11 +73,9 @@ export function setWeatherLocation(location: { latitude: number; longitude: numb
   });
 }
 
-// Not tied to a component: hot reload remounts components, and stopped providers stay stopped.
-import.meta.hot?.dispose(() => {
-  providers.stopAll();
-  weather?.stop();
-});
+// Providers are not tied to a component, because hot reload remounts those. After a change to this
+// file, reload the page: stopping providers and starting identical ones would silence the new ones.
+import.meta.hot?.accept(() => window.location.reload());
 
 /** Reactive view of all provider outputs. A value is null until its provider emits. */
 export const output = store;
