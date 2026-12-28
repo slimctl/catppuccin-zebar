@@ -13,7 +13,7 @@ export function App() {
   return (
     <main
       class={[
-        'grid h-(--bar-height,100%) grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 font-medium text-ctp-text text-xs',
+        'grid h-(--bar-height,100%) grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 whitespace-nowrap px-3 font-medium text-ctp-text text-xs',
         // The window itself is transparent, so without this only the pills show.
         { 'bg-ctp-crust': background() === 'filled' },
       ]}

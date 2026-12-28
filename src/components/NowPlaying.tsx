@@ -31,10 +31,10 @@ export function NowPlaying(props: { media: NonNullable<Output['media']> }) {
           <Show when={session()?.isPlaying} fallback={<Play size={14} />}>
             <Pause size={14} />
           </Show>
-          <span class="truncate max-w-64">{session()?.title}</span>
+          <span class="max-w-32 truncate xl:max-w-48 2xl:max-w-64">{session()?.title}</span>
           <Show when={session()?.endTime}>
             {(endTime) => (
-              <span class="text-ctp-subtext0 tabular-nums">
+              <span class="hidden text-ctp-subtext0 tabular-nums xl:inline">
                 {formatTime(position())} / {formatTime(endTime())}
               </span>
             )}

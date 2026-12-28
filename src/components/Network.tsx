@@ -32,6 +32,7 @@ export function Network(props: { network: NonNullable<Output['network']> }) {
 
     const signal = props.network.defaultGateway?.signalStrength;
     return [
+      props.network.defaultGateway?.ssid,
       connection.friendlyName ?? connection.name,
       connection.ipv4Addresses[0],
       signal == null ? null : `Signal ${signal}%`,
@@ -46,17 +47,17 @@ export function Network(props: { network: NonNullable<Output['network']> }) {
     <span class="group flex items-center gap-1 text-ctp-sky">
       <HoverDetails text={details()} />
       <Icon size={14} />
-      {props.network.defaultGateway?.ssid}
+      <span class="hidden 2xl:inline">{props.network.defaultGateway?.ssid}</span>
       <Show when={isVisible('speed') && props.network.traffic}>
         {(traffic) => (
           <span class="flex items-center gap-2 tabular-nums">
             <span class="flex items-center gap-1 text-ctp-subtext1">
               <ArrowDown size={12} class="text-ctp-sapphire" />
-              {rate(traffic().received.bytes)}
+              <span class="min-w-[7ch]">{rate(traffic().received.bytes)}</span>
             </span>
             <span class="flex items-center gap-1 text-ctp-subtext1">
               <ArrowUp size={12} class="text-ctp-lavender" />
-              {rate(traffic().transmitted.bytes)}
+              <span class="min-w-[7ch]">{rate(traffic().transmitted.bytes)}</span>
             </span>
           </span>
         )}

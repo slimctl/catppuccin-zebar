@@ -33,7 +33,7 @@ export function Stats(props: { output: Output }) {
               text={`${(cpu().frequency / 1000).toFixed(1)} GHz · ${cpu().physicalCoreCount} cores · ${cpu().logicalCoreCount} threads`}
             />
             <Cpu size={14} />
-            {Math.round(cpu().usage)}%
+            <span class="min-w-[3ch] tabular-nums">{Math.round(cpu().usage)}%</span>
           </span>
         )}
       </Show>
@@ -44,7 +44,7 @@ export function Stats(props: { output: Output }) {
               text={`${formatGigabytes(memory().usedMemory)} of ${formatGigabytes(memory().totalMemory)} GB used`}
             />
             <MemoryStick size={14} />
-            {Math.round(memory().usage)}%
+            <span class="min-w-[3ch] tabular-nums">{Math.round(memory().usage)}%</span>
           </span>
         )}
       </Show>
@@ -62,7 +62,7 @@ export function Stats(props: { output: Output }) {
             >
               <BatteryCharging size={14} />
             </Show>
-            {Math.round(battery().chargePercent)}%
+            <span class="min-w-[3ch] tabular-nums">{Math.round(battery().chargePercent)}%</span>
           </span>
         )}
       </Show>

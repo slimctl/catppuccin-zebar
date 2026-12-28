@@ -4,7 +4,7 @@
  */
 export function HoverDetails(props: { text: string }) {
   return (
-    <span class="-mr-1 max-w-0 overflow-hidden whitespace-nowrap text-ctp-subtext0 opacity-0 transition-all duration-300 group-hover:mr-1 group-hover:max-w-80 group-hover:opacity-100">
+    <span class="-mr-1 max-w-0 truncate text-ctp-subtext0 opacity-0 transition-all duration-300 group-hover:mr-1 group-hover:max-w-48 2xl:group-hover:max-w-80 group-hover:opacity-100">
       {props.text}
     </span>
   );

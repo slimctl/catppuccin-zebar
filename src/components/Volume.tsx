@@ -33,7 +33,7 @@ export function Volume(props: {
     >
       {/* Comes first, so the pill grows leftwards. group-active keeps it open while dragging. */}
       <div class="-mr-1 flex max-w-0 items-center gap-2 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 group-hover:mr-1 group-hover:max-w-80 group-hover:opacity-100 group-active:mr-1 group-active:max-w-80 group-active:opacity-100">
-        <span class="max-w-40 truncate text-ctp-subtext0">{props.device.name}</span>
+        <span class="max-w-24 truncate text-ctp-subtext0 2xl:max-w-40">{props.device.name}</span>
         <input
           type="range"
           class="volume-slider w-24"
@@ -53,7 +53,7 @@ export function Volume(props: {
         onClick={() => props.audio.setMute(!props.device.isMuted)}
       >
         <Icon size={14} />
-        {Math.round(props.device.volume)}%
+        <span class="min-w-[3ch] tabular-nums">{Math.round(props.device.volume)}%</span>
       </button>
     </div>
   );
