@@ -1,5 +1,6 @@
 import { Show } from 'solid-js';
 import { Stats } from './components/Stats';
+import { TilingDirection } from './components/TilingDirection';
 import { Workspaces } from './components/Workspaces';
 import { output } from './providers';
 
@@ -13,6 +14,7 @@ export function App() {
         <Show when={output.date}>{(date) => <time class="pill">{date().formatted}</time>}</Show>
       </div>
       <div class="pill gap-3 justify-self-end">
+        <Show when={output.glazewm}>{(glazewm) => <TilingDirection glazewm={glazewm()} />}</Show>
         <Stats output={output} />
       </div>
     </main>
