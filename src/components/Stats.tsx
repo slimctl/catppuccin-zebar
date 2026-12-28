@@ -4,10 +4,12 @@ import Cpu from '@lucide/solid/icons/cpu';
 import MemoryStick from '@lucide/solid/icons/memory-stick';
 import { Show } from 'solid-js';
 import type { Output } from '../providers';
+import { Network } from './Network';
 
 export function Stats(props: { output: Output }) {
   return (
     <>
+      <Show when={props.output.network}>{(network) => <Network network={network()} />}</Show>
       <Show when={props.output.cpu}>
         {(cpu) => (
           <span class="flex items-center gap-1 text-ctp-peach">
