@@ -50,7 +50,10 @@ export function NowPlaying(props: { media: NonNullable<Output['media']> }) {
             <Show when={isVisible('media.time') && session()?.endTime}>
               {(endTime) => (
                 <span class="hidden text-ctp-subtext0 tabular-nums xl:inline">
-                  {formatTime(position())} / {formatTime(endTime())}
+                  {formatTime(position())}
+                  {/* A margin, because spaces are as wide as a digit in a monospace font. */}
+                  <span class="mx-0.5">/</span>
+                  {formatTime(endTime())}
                 </span>
               )}
             </Show>

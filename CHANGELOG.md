@@ -11,6 +11,7 @@ behavior can still change.
 ### Changed
 
 - With Stats set to Text, WSL also shows the distribution name on narrow screens.
+- The player's times sit closer around the slash.
 
 ## [0.1.0] - 2026-12-29
 
