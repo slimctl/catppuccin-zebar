@@ -55,13 +55,15 @@ export function SettingsMenu() {
       <button
         type="button"
         class={[
-          'hit-area cursor-pointer hover:text-accent',
+          'hit-area group cursor-pointer',
           open() ? 'text-accent' : 'text-ctp-lavender accent-icons:text-accent',
         ]}
         title="Settings"
         onClick={() => show(!open())}
       >
-        <Settings size={14} />
+        <span class="hover-circle">
+          <Settings size={14} />
+        </span>
       </button>
 
       {/* Always mounted, so that its height can be measured before opening. */}

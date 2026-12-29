@@ -29,6 +29,12 @@
   @apply relative after:absolute after:-inset-1.25;
 }
 
+/* Wraps the icon of a `group` button: a circle shows behind it on hover, so the icon keeps its
+   color. The negative margin keeps the padding from moving anything. */
+@utility hover-circle {
+  @apply -m-1 flex rounded-full p-1 transition-colors group-hover:bg-ctp-surface1;
+}
+
 /* The filled part of the track follows --level, which the component sets. */
 @utility volume-slider {
   @apply h-1.5 cursor-pointer appearance-none rounded-full;

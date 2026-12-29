@@ -18,33 +18,29 @@ export function NowPlaying(props: { media: NonNullable<Output['media']> }) {
         <Show when={isVisible('media.skip')}>
           <button
             type="button"
-            class="cursor-pointer text-ctp-mauve accent-icons:text-accent hover:text-accent"
+            class="group cursor-pointer text-ctp-mauve accent-icons:text-accent"
             title="Previous"
             onClick={() => props.media.previous()}
           >
-            <SkipBack size={14} />
+            <span class="hover-circle">
+              <SkipBack size={14} />
+            </span>
           </button>
         </Show>
         <button
           type="button"
-          class="group flex cursor-pointer items-center gap-2 hover:text-accent"
+          class="group flex cursor-pointer items-center gap-2"
           title="Play or pause"
           onClick={() => props.media.togglePlayPause()}
         >
-          <Show
-            when={session()?.isPlaying}
-            fallback={
-              <Play
-                size={14}
-                class="text-ctp-mauve accent-icons:text-accent group-hover:text-accent"
-              />
-            }
-          >
-            <Pause
-              size={14}
-              class="text-ctp-mauve accent-icons:text-accent group-hover:text-accent"
-            />
-          </Show>
+          <span class="hover-circle">
+            <Show
+              when={session()?.isPlaying}
+              fallback={<Play size={14} class="text-ctp-mauve accent-icons:text-accent" />}
+            >
+              <Pause size={14} class="text-ctp-mauve accent-icons:text-accent" />
+            </Show>
+          </span>
           <Show when={isVisible('media.title')}>
             <span class="max-w-32 truncate xl:max-w-48 2xl:max-w-64">{session()?.title}</span>
           </Show>
@@ -59,11 +55,13 @@ export function NowPlaying(props: { media: NonNullable<Output['media']> }) {
         <Show when={isVisible('media.skip')}>
           <button
             type="button"
-            class="cursor-pointer text-ctp-mauve accent-icons:text-accent hover:text-accent"
+            class="group cursor-pointer text-ctp-mauve accent-icons:text-accent"
             title="Next"
             onClick={() => props.media.next()}
           >
-            <SkipForward size={14} />
+            <span class="hover-circle">
+              <SkipForward size={14} />
+            </span>
           </button>
         </Show>
         <Show when={isVisible('media.progress')}>

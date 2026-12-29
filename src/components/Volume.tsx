@@ -33,15 +33,19 @@ export function Volume(props: {
       label={
         <button
           type="button"
-          class="hit-area flex cursor-pointer items-center gap-1 hover:text-accent"
+          class="hit-area group flex cursor-pointer items-center gap-1.5"
           onClick={() => props.audio.setMute(!props.device.isMuted)}
         >
-          <Icon
-            size={14}
-            class={
-              props.device.isMuted ? 'text-ctp-overlay1' : 'text-ctp-pink accent-icons:text-accent'
-            }
-          />
+          <span class="hover-circle">
+            <Icon
+              size={14}
+              class={
+                props.device.isMuted
+                  ? 'text-ctp-overlay1'
+                  : 'text-ctp-pink accent-icons:text-accent'
+              }
+            />
+          </span>
           <Show when={isVisible('volume.percent')}>
             <span class="min-w-[3ch] tabular-nums">{Math.round(props.device.volume)}%</span>
           </Show>
