@@ -1,12 +1,10 @@
-import * as zebar from 'zebar';
 import { parseFonts } from '../utils/fonts';
+import { runScript } from './powershell';
+import script from './scripts/fonts.ps1?raw';
 
-// Must match the pattern in zpack.json exactly.
-const COMMAND =
-  'Add-Type -AssemblyName PresentationCore; [Windows.Media.Fonts]::SystemFontFamilies.Source';
-
+/** The font families installed in Windows. */
 export async function listFonts(): Promise<string[]> {
-  const result = await zebar.shellExec('powershell.exe', ['-NoProfile', '-Command', COMMAND]);
+  const result = await runScript(script);
   if (result.code !== 0) throw new Error(`Cannot list fonts: ${result.stderr}`);
   return parseFonts(result.stdout);
 }

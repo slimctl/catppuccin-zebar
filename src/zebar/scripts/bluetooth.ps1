@@ -1,6 +1,5 @@
 # Prints one line for each connected Bluetooth device: name|battery percentage (empty if unknown).
-# No double quotes in this file: they do not survive being passed to PowerShell. ~ stands in for one.
-# zpack.json must allow this text word for word: bluetooth.test.ts shows the pattern after a change.
+# No double quotes: see powershell.ts. ~ stands in for one.
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 
 # Windows' own device functions, because Get-PnpDevice takes many seconds.
