@@ -1,10 +1,9 @@
 import type { JSX } from '@solidjs/web';
 import { onCleanup, type ParentProps } from 'solid-js';
 import { closePanel, closePanelSoon, isOpen, openPanel } from '../state/panel';
+import { panelRight } from '../utils/position';
 
 const GAP = 8;
-// Smallest distance to the right edge of the screen.
-const MARGIN = 12;
 
 export function HoverPanel(
   props: ParentProps<{
@@ -20,8 +19,8 @@ export function HoverPanel(
 
   const show = () => {
     if (!root || !panel) return;
-    const right = window.innerWidth - root.getBoundingClientRect().right;
-    panel.style.right = `${Math.max(right, MARGIN)}px`;
+    const item = root.getBoundingClientRect();
+    panel.style.right = `${panelRight(item.left, item.right, panel.offsetWidth, window.innerWidth)}px`;
     openPanel(id(), panel.offsetHeight + GAP);
     props.onOpen?.();
   };

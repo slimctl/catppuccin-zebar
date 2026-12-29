@@ -12,6 +12,10 @@ behavior can still change.
 
 - A forecast for the next four days when you hover the weather.
 
+### Fixed
+
+- Hover panels open centered under their item instead of hanging to its left.
+
 ### Changed
 
 - A widget's parts are switched on and off with switches instead of pill buttons, and are dimmed
