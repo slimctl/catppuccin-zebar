@@ -27,15 +27,23 @@ export function NowPlaying(props: { media: NonNullable<Output['media']> }) {
         </Show>
         <button
           type="button"
-          class="flex cursor-pointer items-center gap-2 hover:text-accent"
+          class="group flex cursor-pointer items-center gap-2 hover:text-accent"
           title="Play or pause"
           onClick={() => props.media.togglePlayPause()}
         >
           <Show
             when={session()?.isPlaying}
-            fallback={<Play size={14} class="text-ctp-mauve accent-icons:text-accent" />}
+            fallback={
+              <Play
+                size={14}
+                class="text-ctp-mauve accent-icons:text-accent group-hover:text-accent"
+              />
+            }
           >
-            <Pause size={14} class="text-ctp-mauve accent-icons:text-accent" />
+            <Pause
+              size={14}
+              class="text-ctp-mauve accent-icons:text-accent group-hover:text-accent"
+            />
           </Show>
           <Show when={isVisible('media.title')}>
             <span class="max-w-32 truncate xl:max-w-48 2xl:max-w-64">{session()?.title}</span>
@@ -60,7 +68,10 @@ export function NowPlaying(props: { media: NonNullable<Output['media']> }) {
         </Show>
         <Show when={isVisible('media.progress')}>
           <span class="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-ctp-surface1">
-            <span class="block h-full rounded-full bg-accent" style={{ width: `${progress()}%` }} />
+            <span
+              class="block h-full rounded-full bg-ctp-mauve accent-icons:bg-accent"
+              style={{ width: `${progress()}%` }}
+            />
           </span>
         </Show>
       </div>
