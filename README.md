@@ -1,8 +1,89 @@
 # catppuccin-zebar
 
 A [Catppuccin](https://catppuccin.com) top bar for [Zebar](https://github.com/glzr-io/zebar) and
-[GlazeWM](https://github.com/glzr-io/glazewm) on Windows, with media controls, system stats,
-weather and a built-in settings panel. This is a community project, not an official Catppuccin port.
+[GlazeWM](https://github.com/glzr-io/glazewm) on Windows. This is a community project, not an
+official Catppuccin port.
+
+## Features
+
+- **Window manager:** GlazeWM workspaces and tiling direction
+- **Media:** now playing with progress, play, pause and skip
+- **Time and weather:** clock with a calendar, weather for your location or a chosen city
+- **System:** network speed, Bluetooth devices, volume, keyboard layout, CPU, memory, disk and
+  battery, with details on hover
+- **WSL:** which distributions run, and their memory and disk use
+- **Settings:** show or hide each widget, all four flavors, accent color, colorful or accent icons,
+  filled or transparent background, and any installed font
+
+Hidden widgets don't collect data.
+
+## Requirements
+
+- Windows with [Zebar](https://github.com/glzr-io/zebar/releases) 3.x
+- [GlazeWM](https://github.com/glzr-io/glazewm/releases) for the workspaces and tiling direction
+- [Node.js](https://nodejs.org) 22.12 or newer to build the bar
+
+## Install
+
+```sh
+git clone https://github.com/slimctl/catppuccin-zebar.git
+cd catppuccin-zebar
+npm ci
+```
+
+**From WSL:** `npm run install:windows` builds the bar and copies it into your Zebar folder.
+
+**From Windows:** run `npm run build`, then copy `zpack.json` and the `dist` folder into
+`%USERPROFILE%\.glzr\zebar\catppuccin-zebar`.
+
+Restart Zebar. To open the bar every time Zebar starts, add it to
+`%USERPROFILE%\.glzr\zebar\settings.json`:
+
+```json
+{
+  "startupConfigs": [{ "pack": "catppuccin-zebar", "widget": "bar", "preset": "default" }]
+}
+```
+
+The bar is 40 pixels high. Set GlazeWM's `gaps.outer_gap.top` so windows don't cover it.
+
+## Development
+
+Development runs in WSL, with Zebar on the Windows host.
+
+```sh
+npm run dev     # live reload inside Zebar
+npm run check   # lint, type check, tests and build
+```
+
+Restart Zebar after changing `zpack.json`.
+
+## Permissions
+
+Zebar lets a widget run only the commands listed in [`zpack.json`](zpack.json), matched from start
+to end. These are all of them:
+
+| Program | What it does | When |
+| --- | --- | --- |
+| `powershell.exe` | Lists connected Bluetooth devices and their battery ([script](src/zebar/scripts/bluetooth.ps1)) | Hovering the Bluetooth icon |
+| `powershell.exe` | Adds up the memory used by Zebar ([script](src/zebar/scripts/footprint.ps1)) | Opening the About tab |
+| `powershell.exe` | Lists the installed fonts ([script](src/zebar/scripts/fonts.ps1)) | Searching for a font |
+| `wsl.exe` | Lists distributions and which are running | Every 30 seconds |
+| `wsl.exe` | Reads a running distribution's memory and disk use | Hovering the WSL item |
+| `rundll32.exe` | Opens Windows' Bluetooth or network settings | Clicking those icons |
+| `rundll32.exe` | Opens this repository or its new issue page | Star and Feedback buttons |
+| `taskkill.exe` | Force-closes Zebar, and nothing else | Exit Zebar button |
+
+Some security tools watch `powershell.exe` and `rundll32.exe`.
+
+## Privacy
+
+The bar has no tracking. It goes online for the weather and your public IP address (through Zebar),
+and for city names while you search for one (through [Open-Meteo](https://open-meteo.com)).
+
+## Feedback
+
+[Report a bug or suggest a feature](https://github.com/slimctl/catppuccin-zebar/issues/new/choose).
 
 ## License
 
