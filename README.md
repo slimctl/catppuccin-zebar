@@ -4,9 +4,21 @@ A [Catppuccin](https://catppuccin.com) top bar for [Zebar](https://github.com/gl
 [GlazeWM](https://github.com/glzr-io/glazewm) on Windows. This is a community project, not an
 official Catppuccin port.
 
-![The bar in Mocha](docs/mocha.png)
+**Latte**
 
 ![The bar in Latte](docs/latte.png)
+
+**Frappé**
+
+![The bar in Frappé](docs/frappe.png)
+
+**Macchiato**
+
+![The bar in Macchiato](docs/macchiato.png)
+
+**Mocha**
+
+![The bar in Mocha](docs/mocha.png)
 
 With accent colored icons, in blue, green, peach and pink (14 accents to choose from):
 
