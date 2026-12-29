@@ -8,6 +8,10 @@ behavior can still change.
 
 ## [Unreleased]
 
+### Added
+
+- A forecast for the next four days when you hover the weather.
+
 ### Changed
 
 - A widget's parts are switched on and off with switches instead of pill buttons, and are dimmed

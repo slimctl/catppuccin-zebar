@@ -51,7 +51,7 @@ Choose the theme, and which widgets and parts to show:
 
 - **Window manager:** GlazeWM workspaces and tiling direction
 - **Media:** now playing with progress, play, pause and skip
-- **Time and weather:** clock with a calendar, weather for your location or a chosen city
+- **Time and weather:** clock with a calendar, weather with a forecast, for your location or a chosen city
 - **System:** network speed, Bluetooth devices, volume, keyboard layout, CPU, memory, disk and
   battery, with details on hover
 - **WSL:** which distributions run, and their memory and disk use
@@ -118,7 +118,8 @@ Some security tools watch `powershell.exe` and `rundll32.exe`.
 ## Privacy
 
 The bar has no tracking. It goes online for the weather and your public IP address (through Zebar),
-and for city names while you search for one (through [Open-Meteo](https://open-meteo.com)).
+and through [Open-Meteo](https://open-meteo.com) for the forecast while you hover the weather, and
+for city names while you search for one.
 
 ## Feedback
 

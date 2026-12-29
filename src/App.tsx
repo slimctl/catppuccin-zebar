@@ -53,7 +53,17 @@ export function App() {
           </Show>
           <Show when={isVisible('weather') && output.weather}>
             {(weather) => (
-              <Weather weather={weather()} city={city()?.name ?? output.ip?.approxCity} />
+              <Weather
+                weather={weather()}
+                city={city()?.name ?? output.ip?.approxCity}
+                // Without a chosen city, the same estimate that Zebar makes from the IP address.
+                place={
+                  city() ??
+                  (output.ip
+                    ? { latitude: output.ip.approxLatitude, longitude: output.ip.approxLongitude }
+                    : undefined)
+                }
+              />
             )}
           </Show>
         </div>
