@@ -1,7 +1,13 @@
-import { For } from 'solid-js';
+import { For, Show } from 'solid-js';
+import { isVisible } from '../state/preferences';
+import { focusedWindow } from '../utils/workspace';
 import type { Output } from '../zebar/providers';
+import { FocusedApp } from './FocusedApp';
 
 export function Workspaces(props: { glazewm: NonNullable<Output['glazewm']> }) {
+  // Looked for in the workspace on this bar's monitor, so that other monitors' bars leave it out.
+  const focused = () => focusedWindow(props.glazewm.displayedWorkspace);
+
   return (
     <nav class="pill gap-1 px-0.5">
       <For each={props.glazewm.currentWorkspaces}>
@@ -24,6 +30,9 @@ export function Workspaces(props: { glazewm: NonNullable<Output['glazewm']> }) {
           </button>
         )}
       </For>
+      <Show when={isVisible('workspaces.app') && focused()}>
+        {(window) => <FocusedApp window={window()} glazewm={props.glazewm} />}
+      </Show>
     </nav>
   );
 }

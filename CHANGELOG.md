@@ -8,6 +8,11 @@ behavior can still change.
 
 ## [Unreleased]
 
+### Added
+
+- The focused app's name next to the workspace numbers. Click it to float, fullscreen,
+  minimize, close or move its window. Switch it off under Widgets, Workspaces.
+
 ### Changed
 
 - With Stats set to Text, WSL also shows the distribution name on narrow screens.

@@ -6,7 +6,7 @@ type Widget = { label: string; parts?: Record<string, string> };
  */
 export const WIDGETS = {
   // In the order they have on the bar.
-  workspaces: { label: 'Workspaces' },
+  workspaces: { label: 'Workspaces', parts: { app: 'Focused app' } },
   tiling: { label: 'Tiling direction' },
   media: {
     label: 'Now playing',
