@@ -51,7 +51,7 @@ Choose the theme, and which widgets and parts to show:
 
 - **Window manager:** GlazeWM workspaces and tiling direction
 - **Media:** now playing with progress, play, pause and skip
-- **Time and weather:** clock with a calendar, weather with a forecast, for your location or a chosen city
+- **Time and weather:** clock with a calendar and your own date and time format, weather with a forecast, for your location or a chosen city
 - **System:** network speed, Bluetooth devices, volume, keyboard layout, CPU, memory, disk and
   battery, with details on hover
 - **WSL:** which distributions run, and their memory and disk use

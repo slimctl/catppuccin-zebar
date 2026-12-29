@@ -12,7 +12,7 @@ export const WIDGETS = {
     label: 'Now playing',
     parts: { title: 'Title', time: 'Time', progress: 'Progress bar', skip: 'Skip buttons' },
   },
-  date: { label: 'Clock', parts: { day: 'Date', time: 'Time' } },
+  date: { label: 'Date and time', parts: { day: 'Date', time: 'Time' } },
   weather: { label: 'Weather', parts: { temperature: 'Temperature' } },
   wsl: { label: 'WSL', parts: { status: 'Status text' } },
   keyboard: { label: 'Keyboard', parts: { layout: 'Layout name' } },

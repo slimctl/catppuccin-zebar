@@ -1,5 +1,6 @@
 // Saved choices. localStorage is shared by all monitors' bars, and its event keeps them in sync.
 import { createSignal } from 'solid-js';
+import { DEFAULT_DATE_FORMAT, DEFAULT_TIME_FORMAT } from '../utils/clock';
 import { parseCity } from '../utils/location';
 import { parseHidden, type Toggle, toggled } from '../utils/settings';
 import { parseAccent, parseBackground, parseFlavor, parseIconColors } from '../utils/theme';
@@ -39,6 +40,15 @@ export const [background, setBackground] = createPreference('background', parseB
 export const [font, setFont] = createPreference('font', (stored) => stored ?? '');
 /** The weather city. Null means Zebar guesses it from the public IP address. */
 export const [city, setCity] = createPreference('city', parseCity, JSON.stringify);
+// An empty string is kept, so that the box in the settings can be cleared before typing.
+export const [dateFormat, setDateFormat] = createPreference(
+  'datePattern',
+  (stored) => stored ?? DEFAULT_DATE_FORMAT,
+);
+export const [timeFormat, setTimeFormat] = createPreference(
+  'timePattern',
+  (stored) => stored ?? DEFAULT_TIME_FORMAT,
+);
 const [hidden, setHidden] = createPreference('hidden', parseHidden);
 
 // A narrow screen has no Wi-Fi name or speeds, so the icon cannot be switched off there: the

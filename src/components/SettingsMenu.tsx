@@ -4,6 +4,7 @@ import { closePanel, isOpen, openPanel } from '../state/panel';
 import { WIDGET_KEYS } from '../utils/settings';
 import { About } from './About';
 import { CitySearch } from './CitySearch';
+import { ClockFormats } from './ClockFormats';
 import { ExitButton } from './ExitButton';
 import { FeedbackButton } from './FeedbackButton';
 import { ThemeOptions } from './ThemeOptions';
@@ -101,6 +102,9 @@ export function SettingsMenu() {
             <For each={WIDGET_KEYS}>
               {(widget) => (
                 <WidgetSettings widget={widget}>
+                  <Show when={widget === 'date'}>
+                    <ClockFormats />
+                  </Show>
                   <Show when={widget === 'weather'}>
                     <CitySearch />
                   </Show>

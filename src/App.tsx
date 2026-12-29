@@ -49,7 +49,7 @@ export function App() {
       <div>
         <div class="pill gap-3 empty:hidden">
           <Show when={isVisible('date') && output.date}>
-            {(date) => <Clock formatted={date().formatted} now={date().now} />}
+            {(date) => <Clock now={date().now} />}
           </Show>
           <Show when={isVisible('weather') && output.weather}>
             {(weather) => (

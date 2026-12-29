@@ -1,11 +1,10 @@
 import { Show } from 'solid-js';
-import { isVisible } from '../state/preferences';
+import { dateFormat, isVisible, timeFormat } from '../state/preferences';
+import { formatDate, formatTime } from '../utils/clock';
 import { Calendar } from './Calendar';
 import { HoverPanel } from './HoverPanel';
 
-export function Clock(props: { formatted: string; now: number }) {
-  // The provider's format puts two spaces between the date and the time.
-  const parts = () => props.formatted.split('  ');
+export function Clock(props: { now: number }) {
   const today = () => new Date(props.now);
   const month = () => today().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 
@@ -17,10 +16,12 @@ export function Clock(props: { formatted: string; now: number }) {
           <time class="flex items-center gap-2">
             <Show when={isVisible('date.day')}>
               {/* Softer than the time, which is what you usually look for. */}
-              <span class="text-ctp-subtext0 latte:text-ctp-subtext1">{parts()[0]}</span>
+              <span class="text-ctp-subtext0 latte:text-ctp-subtext1">
+                {formatDate(today(), dateFormat())}
+              </span>
             </Show>
             <Show when={isVisible('date.time')}>
-              <span>{parts()[1]}</span>
+              <span>{formatTime(today(), timeFormat())}</span>
             </Show>
           </time>
         }

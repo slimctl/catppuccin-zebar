@@ -21,7 +21,6 @@ export type Output = {
 };
 
 function configFor(name: SourceName, city: City | null): zebar.ProviderConfig {
-  if (name === 'date') return { type: 'date', formatting: 'EEE d MMM  HH:mm' };
   if (name === 'network') return { type: 'network', refreshInterval: 5000 };
   // Without coordinates, Zebar estimates them from the public IP address.
   if (name === 'weather') {
