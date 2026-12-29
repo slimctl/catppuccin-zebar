@@ -20,6 +20,10 @@
       "privileges": {
         "shellCommands": [
           {
+            "program": "rundll32.exe",
+            "argsRegex": "^url\\.dll,FileProtocolHandler https://github\\.com/slimctl/catppuccin-zebar/issues/new\\?template=bug_report\\.yml$"
+          },
+          {
             "program": "powershell.exe",
             "argsRegex": "^-NoProfile -Command Add-Type -AssemblyName PresentationCore; \\[Windows\\.Media\\.Fonts\\]::SystemFontFamilies\\.Source$"
           },

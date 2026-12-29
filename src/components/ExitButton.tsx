@@ -23,13 +23,13 @@ export function ExitButton() {
     <button
       type="button"
       class={[
-        'flex h-6 cursor-pointer items-center justify-center gap-2 rounded-full',
+        'flex h-6 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full',
         confirming() ? 'bg-ctp-red text-ctp-base' : 'bg-ctp-surface0 hover:text-ctp-red',
       ]}
       onClick={onClick}
     >
       <Power size={12} />
-      {confirming() ? 'Click again to exit' : 'Exit Zebar'}
+      {confirming() ? 'Click to confirm' : 'Exit Zebar'}
     </button>
   );
 }
