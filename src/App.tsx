@@ -75,7 +75,24 @@ export function App() {
             <Wsl />
           </Show>
         </div>
+        {/* System: how the computer is doing. */}
         <div class="pill gap-2.5 empty:hidden">
+          <Show when={isVisible('cpu') && output.cpu}>{(cpu) => <Cpu cpu={cpu()} />}</Show>
+          <Show when={isVisible('memory') && output.memory}>
+            {(memory) => <Memory memory={memory()} />}
+          </Show>
+          <Show when={isVisible('disk') && output.disk}>
+            {(disk) => <Disk disks={disk().disks} />}
+          </Show>
+        </div>
+        {/* Controls: things you connect or change. */}
+        <div class="pill gap-2.5 empty:hidden">
+          <Show when={isShown('network', isVisible) && output.network}>
+            {(network) => <Network network={network()} publicIp={output.ip?.address} />}
+          </Show>
+          <Show when={isVisible('bluetooth')}>
+            <Bluetooth />
+          </Show>
           <Show when={isVisible('keyboard') && output.keyboard}>
             {(keyboard) => <Keyboard layout={keyboard().layout} />}
           </Show>
@@ -85,21 +102,6 @@ export function App() {
                 {(audio) => <Volume audio={audio()} device={device()} />}
               </Show>
             )}
-          </Show>
-        </div>
-        <div class="pill gap-2.5 empty:hidden">
-          <Show when={isVisible('bluetooth')}>
-            <Bluetooth />
-          </Show>
-          <Show when={isShown('network', isVisible) && output.network}>
-            {(network) => <Network network={network()} publicIp={output.ip?.address} />}
-          </Show>
-          <Show when={isVisible('cpu') && output.cpu}>{(cpu) => <Cpu cpu={cpu()} />}</Show>
-          <Show when={isVisible('memory') && output.memory}>
-            {(memory) => <Memory memory={memory()} />}
-          </Show>
-          <Show when={isVisible('disk') && output.disk}>
-            {(disk) => <Disk disks={disk().disks} />}
           </Show>
           <Show when={isVisible('battery') && output.battery}>
             {(battery) => <Battery battery={battery()} />}

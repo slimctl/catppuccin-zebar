@@ -30,6 +30,9 @@ behavior can still change.
   to it. Network and Bluetooth settings and mute are buttons in their panels; icons no longer do
   something else when clicked.
 - Hovering or opening an item highlights all of it, not only its icon.
+- CPU, memory and disk have their own group. Network, Bluetooth, keyboard, volume and battery
+  follow it in the corner, as in the Windows and Mac system areas.
+- Network speeds keep a fixed width, so that nothing shifts when they change.
 - A widget's parts are switched on and off with switches instead of pill buttons, and are dimmed
   while their widget is hidden.
 - The widget list follows the order of the bar, and says "Now playing" and "Memory".

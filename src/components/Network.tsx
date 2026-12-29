@@ -31,7 +31,8 @@ function Speed(props: { icon: LucideIcon; bytes: number; connected: boolean }) {
       ]}
     >
       <Icon size={12} class="text-ctp-blue accent-icons:text-accent" />
-      <span>{value().text}</span>
+      {/* Room for the longest usual value, so that the items around it stay where they are. */}
+      <span class="min-w-[9ch] text-left">{value().text}</span>
     </span>
   );
 }

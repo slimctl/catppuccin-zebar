@@ -15,16 +15,16 @@ export const WIDGETS = {
   date: { label: 'Date and time', parts: { day: 'Date', time: 'Time' } },
   weather: { label: 'Weather', parts: { temperature: 'Temperature' } },
   wsl: { label: 'WSL', parts: { status: 'Status text' } },
-  keyboard: { label: 'Keyboard', parts: { layout: 'Layout name' } },
-  volume: { label: 'Volume', parts: { percent: 'Percentage' } },
-  bluetooth: { label: 'Bluetooth' },
+  cpu: { label: 'CPU', parts: { percent: 'Percentage' } },
+  memory: { label: 'Memory', parts: { percent: 'Percentage' } },
+  disk: { label: 'Disk', parts: { free: 'Free space' } },
   network: {
     label: 'Network',
     parts: { icon: 'Icon', name: 'Wi-Fi name', download: 'Download', upload: 'Upload' },
   },
-  cpu: { label: 'CPU', parts: { percent: 'Percentage' } },
-  memory: { label: 'Memory', parts: { percent: 'Percentage' } },
-  disk: { label: 'Disk', parts: { free: 'Free space' } },
+  bluetooth: { label: 'Bluetooth' },
+  keyboard: { label: 'Keyboard', parts: { layout: 'Layout name' } },
+  volume: { label: 'Volume', parts: { percent: 'Percentage' } },
   battery: { label: 'Battery', parts: { percent: 'Percentage' } },
 } as const satisfies Record<string, Widget>;
 
