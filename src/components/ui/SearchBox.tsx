@@ -1,7 +1,6 @@
 import { type Element, type ParentProps, Show } from 'solid-js';
-import { MenuOption } from '../MenuOption';
+import { MenuOption } from './MenuOption';
 import { Section } from './Section';
-import { TextInput } from './TextInput';
 
 export function SearchBox(
   props: ParentProps<{
@@ -24,7 +23,8 @@ export function SearchBox(
   return (
     <Section title={props.title}>
       <form class="flex gap-1" onSubmit={submit}>
-        <TextInput
+        <input
+          class="h-6 min-w-0 flex-1 rounded-full bg-ctp-surface0 px-3 outline-none focus:ring-1 focus:ring-accent"
           placeholder={props.placeholder}
           value={props.query}
           onFocus={() => props.onFocus?.()}

@@ -3,7 +3,7 @@ import type { JSX } from '@solidjs/web';
 import { For, type ParentProps, Show } from 'solid-js';
 import { isVisible, toggle } from '../state/preferences';
 import { partsOf, WIDGETS, type WidgetKey } from '../utils/settings';
-import { MenuOption } from './MenuOption';
+import { MenuOption } from './ui/MenuOption';
 
 /**
  * One widget in the settings panel: an on/off switch, and a section that opens with its options.

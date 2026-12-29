@@ -1,18 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as zebar from 'zebar';
-import pack from '../../zpack.json';
+import { allowed } from './allowed.test-helper';
 import { distroUsage, listDistros } from './wsl';
 
 vi.mock('zebar', () => ({ shellExec: vi.fn() }));
 
 const exec = vi.mocked(zebar.shellExec);
 const reply = (code: number, stdout: string) => ({ code, signal: null, stdout, stderr: '' });
-
-/** Whether zpack.json lets the widget run this, checked the way Zebar does. */
-const allowed = (program: string, args: string) =>
-  pack.widgets[0]?.privileges.shellCommands.some(
-    (rule) => rule.program === program && new RegExp(rule.argsRegex).test(args),
-  );
 
 beforeEach(() => exec.mockReset());
 

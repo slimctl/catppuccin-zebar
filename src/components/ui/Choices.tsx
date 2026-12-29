@@ -1,5 +1,5 @@
 import { For } from 'solid-js';
-import { MenuOption } from '../MenuOption';
+import { MenuOption } from './MenuOption';
 import { Section } from './Section';
 
 export function Choices<T extends string>(props: {

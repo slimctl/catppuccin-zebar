@@ -1,15 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import * as zebar from 'zebar';
-import pack from '../../zpack.json';
+import { allowed } from './allowed.test-helper';
 import { listFonts } from './fonts';
 
 vi.mock('zebar', () => ({ shellExec: vi.fn() }));
-
-/** Whether zpack.json lets the widget run this, checked the way Zebar does. */
-const allowed = (program: string, args: string) =>
-  pack.widgets[0]?.privileges.shellCommands.some(
-    (rule) => rule.program === program && new RegExp(rule.argsRegex).test(args),
-  );
 
 describe('listFonts', () => {
   it('runs a command that zpack.json allows, and nothing added to it', async () => {
