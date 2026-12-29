@@ -19,6 +19,7 @@
       "caching": { "defaultDuration": 604800, "rules": [] },
       "privileges": {
         "shellCommands": [
+          { "program": "taskkill.exe", "argsRegex": "^/IM zebar\\.exe /F$" },
           { "program": "wsl.exe", "argsRegex": "^--list --quiet$" },
           { "program": "wsl.exe", "argsRegex": "^--list --running --quiet$" },
           { "program": "wsl.exe", "argsRegex": "^-d [A-Za-z0-9._-]+ -e cat /proc/meminfo$" },

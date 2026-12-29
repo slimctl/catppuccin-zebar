@@ -3,6 +3,7 @@ import { createSignal, For, onCleanup, Show } from 'solid-js';
 import { closePanel, isOpen, openPanel } from '../state/panel';
 import { WIDGET_KEYS } from '../utils/settings';
 import { CitySearch } from './CitySearch';
+import { ExitButton } from './ExitButton';
 import { ThemeOptions } from './ThemeOptions';
 import { WidgetSettings } from './WidgetSettings';
 
@@ -110,6 +111,8 @@ export function SettingsMenu() {
         <div class={page('theme')}>
           <ThemeOptions />
         </div>
+
+        <ExitButton />
       </div>
     </div>
   );
