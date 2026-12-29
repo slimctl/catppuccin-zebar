@@ -76,8 +76,6 @@ Hidden widgets don't collect data.
 
 ## Install
 
-The bar is in beta.
-
 1. Download the zip from [Releases](https://github.com/slimctl/catppuccin-zebar/releases).
 2. Unzip it into `%USERPROFILE%\.glzr\zebar\catppuccin-zebar`.
 
