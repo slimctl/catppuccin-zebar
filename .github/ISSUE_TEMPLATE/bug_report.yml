@@ -1,0 +1,37 @@
+name: Bug report
+description: Something in the bar is broken or looks wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Remove IP addresses, network names and other personal details from logs and screenshots.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Also say what you expected, and how to make it happen again.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: Windows 11, Zebar 3.3.1, GlazeWM 3.x
+    validations:
+      required: true
+  - type: input
+    id: theme
+    attributes:
+      label: Flavor and icon setting
+      placeholder: Mocha, Colorful
+  - type: textarea
+    id: log
+    attributes:
+      label: Errors
+      description: Anything relevant from %USERPROFILE%\.glzr\zebar\errors.log
+      render: shell
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot

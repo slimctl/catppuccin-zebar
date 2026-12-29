@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest something new for the bar
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you missing?
+      description: The problem you want solved.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you tried
