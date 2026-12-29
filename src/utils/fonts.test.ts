@@ -25,6 +25,11 @@ describe('fontStack', () => {
     expect(fontStack('Hack Nerd Font')).toBe(
       '"Hack Nerd Font", ui-sans-serif, system-ui, sans-serif',
     );
-    expect(fontStack('')).toBe('');
+  });
+
+  it('uses JetBrains Mono when no font was chosen', () => {
+    expect(fontStack('')).toBe(
+      '"JetBrainsMono NF", "JetBrainsMono Nerd Font", ui-sans-serif, system-ui, sans-serif',
+    );
   });
 });

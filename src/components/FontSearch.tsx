@@ -39,7 +39,7 @@ export function FontSearch() {
     <SearchBox
       title={
         <>
-          Font: <span class="text-ctp-text">{font() || 'System'}</span>
+          Font: <span class="text-ctp-text">{font() || 'Default'}</span>
         </>
       }
       placeholder="Search a font"
@@ -47,7 +47,7 @@ export function FontSearch() {
       onQuery={setQuery}
       onFocus={load}
       onReset={font() ? () => choose('') : undefined}
-      resetLabel="System"
+      resetLabel="Default"
       message={message()}
     >
       <For each={results()}>

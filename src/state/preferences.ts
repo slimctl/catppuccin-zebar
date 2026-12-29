@@ -43,7 +43,7 @@ export const [accent, setAccent] = createPreference('accent', parseAccent);
 export const [iconColors, setIconColors] = createPreference('icons', parseIconColors);
 export const [statStyle, setStatStyle] = createPreference('stats', parseStatStyle);
 export const [background, setBackground] = createPreference('background', parseBackground);
-/** An installed font's name. Empty means the default font. */
+/** An installed font's name. Empty means the default, see `fontStack`. */
 export const [font, setFont] = createPreference('font', (stored) => stored ?? '');
 /** The weather city. Null means Zebar guesses it from the public IP address. */
 export const [city, setCity] = createPreference('city', parseCity, JSON.stringify);

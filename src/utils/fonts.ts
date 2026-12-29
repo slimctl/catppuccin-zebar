@@ -11,6 +11,11 @@ export function matchFonts(fonts: string[], query: string, limit = 6): string[] 
     .slice(0, limit);
 }
 
+// Used if installed, under either of the names Nerd Fonts has given it. Nothing is bundled.
+const DEFAULT_FONTS = ['JetBrainsMono NF', 'JetBrainsMono Nerd Font'];
+
+/** The CSS font list for a chosen font, or for the default when the name is empty. */
 export function fontStack(font: string): string {
-  return font ? `${JSON.stringify(font)}, ui-sans-serif, system-ui, sans-serif` : '';
+  const names = (font ? [font] : DEFAULT_FONTS).map((name) => JSON.stringify(name));
+  return [...names, 'ui-sans-serif', 'system-ui', 'sans-serif'].join(', ');
 }

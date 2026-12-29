@@ -65,7 +65,7 @@ Choose the theme, and which widgets and parts to show:
 - **WSL:** which distributions run, their memory and disk use, and a button to open a terminal
 - **Settings:** show or hide each widget, all four flavors, accent color, colorful or accent icons,
   icons or text for the stats, stacked network speeds, filled or transparent background, and any
-  installed font
+  installed font (JetBrains Mono Nerd Font by default, if you have it)
 
 Hidden widgets don't collect data.
 
