@@ -4,7 +4,7 @@ import { closePanel, isOpen, openPanel } from '../state/panel';
 import { WIDGET_KEYS } from '../utils/settings';
 import { CitySearch } from './CitySearch';
 import { ExitButton } from './ExitButton';
-import { ReportButton } from './ReportButton';
+import { FeedbackButton } from './FeedbackButton';
 import { ThemeOptions } from './ThemeOptions';
 import { WidgetSettings } from './WidgetSettings';
 
@@ -114,7 +114,7 @@ export function SettingsMenu() {
         </div>
 
         <div class="flex gap-2">
-          <ReportButton />
+          <FeedbackButton />
           <ExitButton />
         </div>
       </div>
