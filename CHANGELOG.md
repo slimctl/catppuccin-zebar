@@ -8,6 +8,13 @@ behavior can still change.
 
 ## [Unreleased]
 
+### Changed
+
+- A widget's parts are switched on and off with switches instead of pill buttons, and are dimmed
+  while their widget is hidden.
+- The widget list follows the order of the bar, and says "Now playing" and "Memory".
+- Larger click targets for the widget switches; widgets without parts also toggle by their name.
+
 ## [0.1.0-beta.1] - 2026-12-29
 
 First beta: a Catppuccin top bar for Zebar 3.x and GlazeWM on Windows.

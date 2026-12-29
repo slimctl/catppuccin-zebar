@@ -5,13 +5,14 @@ type Widget = { label: string; parts?: Record<string, string> };
  * A widget with `parts` can also hide each of those on its own.
  */
 export const WIDGETS = {
+  // In the order they have on the bar.
   workspaces: { label: 'Workspaces' },
+  tiling: { label: 'Tiling direction' },
   media: {
-    label: 'Music',
+    label: 'Now playing',
     parts: { title: 'Title', time: 'Time', progress: 'Progress bar', skip: 'Skip buttons' },
   },
   date: { label: 'Clock', parts: { day: 'Date', time: 'Time' } },
-  tiling: { label: 'Tiling direction' },
   weather: { label: 'Weather', parts: { temperature: 'Temperature' } },
   wsl: { label: 'WSL', parts: { status: 'Status text' } },
   keyboard: { label: 'Keyboard', parts: { layout: 'Layout name' } },
@@ -22,7 +23,7 @@ export const WIDGETS = {
     parts: { icon: 'Icon', name: 'Wi-Fi name', download: 'Download', upload: 'Upload' },
   },
   cpu: { label: 'CPU', parts: { percent: 'Percentage' } },
-  memory: { label: 'RAM', parts: { percent: 'Percentage' } },
+  memory: { label: 'Memory', parts: { percent: 'Percentage' } },
   disk: { label: 'Disk', parts: { free: 'Free space' } },
   battery: { label: 'Battery', parts: { percent: 'Percentage' } },
 } as const satisfies Record<string, Widget>;

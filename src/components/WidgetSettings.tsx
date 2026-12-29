@@ -3,7 +3,7 @@ import type { JSX } from '@solidjs/web';
 import { For, type ParentProps, Show } from 'solid-js';
 import { isVisible, toggle } from '../state/preferences';
 import { partsOf, WIDGETS, type WidgetKey } from '../utils/settings';
-import { MenuOption } from './ui/MenuOption';
+import { Switch } from './ui/Switch';
 
 /**
  * One widget in the settings panel: an on/off switch, and a section that opens with its options.
@@ -17,7 +17,15 @@ export function WidgetSettings(props: ParentProps<{ widget: WidgetKey }>): JSX.E
     <div class="flex items-start gap-2">
       <Show
         when={parts().length > 0}
-        fallback={<span class="flex h-6 flex-1 items-center pl-4">{label()}</span>}
+        fallback={
+          <button
+            type="button"
+            class="flex h-6 flex-1 cursor-pointer items-center pl-4 hover:text-accent"
+            onClick={() => toggle(props.widget)}
+          >
+            {label()}
+          </button>
+        }
       >
         {/* Sharing a name makes the browser keep only one section open. */}
         <details name="widget" class="group min-w-0 flex-1">
@@ -29,12 +37,19 @@ export function WidgetSettings(props: ParentProps<{ widget: WidgetKey }>): JSX.E
             </span>
           </summary>
           <div class="flex flex-col gap-2 py-2 pl-4">
-            <div class="flex flex-wrap gap-1">
+            {/* The margin reaches under the widget's own switch, so that all switches line up. */}
+            <div class="-mr-10 flex flex-col">
               <For each={parts()}>
                 {(part) => (
-                  <MenuOption active={isVisible(part.key)} onClick={() => toggle(part.key)}>
+                  <button
+                    type="button"
+                    class="flex h-6 items-center justify-between text-ctp-subtext0 enabled:cursor-pointer enabled:hover:text-accent disabled:opacity-40"
+                    disabled={!isVisible(props.widget)}
+                    onClick={() => toggle(part.key)}
+                  >
                     {part.label}
-                  </MenuOption>
+                    <Switch on={isVisible(part.key)} />
+                  </button>
                 )}
               </For>
             </div>
@@ -46,18 +61,10 @@ export function WidgetSettings(props: ParentProps<{ widget: WidgetKey }>): JSX.E
       <div class="flex h-6 items-center">
         <button
           type="button"
-          class={[
-            'flex h-4 w-8 cursor-pointer items-center rounded-full px-0.5',
-            isVisible(props.widget) ? 'bg-accent' : 'bg-ctp-surface1',
-          ]}
+          class="hit-area flex cursor-pointer"
           onClick={() => toggle(props.widget)}
         >
-          <span
-            class={[
-              'size-3 rounded-full transition-transform',
-              isVisible(props.widget) ? 'translate-x-4 bg-ctp-base' : 'bg-ctp-subtext0',
-            ]}
-          />
+          <Switch on={isVisible(props.widget)} />
         </button>
       </div>
     </div>
