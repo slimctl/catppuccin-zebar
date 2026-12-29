@@ -2,6 +2,7 @@ import Settings from '@lucide/solid/icons/settings';
 import { createSignal, For, onCleanup, Show } from 'solid-js';
 import { closePanel, isOpen, openPanel } from '../state/panel';
 import { WIDGET_KEYS } from '../utils/settings';
+import { About } from './About';
 import { CitySearch } from './CitySearch';
 import { ExitButton } from './ExitButton';
 import { FeedbackButton } from './FeedbackButton';
@@ -10,7 +11,7 @@ import { WidgetSettings } from './WidgetSettings';
 
 const GAP = 8;
 
-const TABS = { widgets: 'Widgets', theme: 'Theme' } as const;
+const TABS = { widgets: 'Widgets', theme: 'Theme', about: 'About' } as const;
 type Tab = keyof typeof TABS;
 const TAB_KEYS = Object.keys(TABS) as Tab[];
 
@@ -111,6 +112,10 @@ export function SettingsMenu() {
 
         <div class={page('theme')}>
           <ThemeOptions />
+        </div>
+
+        <div class={page('about')}>
+          <About />
         </div>
 
         <div class="flex gap-2">

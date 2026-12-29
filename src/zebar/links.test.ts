@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import * as zebar from 'zebar';
 import { allowed } from './allowed.test-helper';
-import { openFeedback } from './links';
+import { openFeedback, openRepository } from './links';
 
 vi.mock('zebar', () => ({ shellExec: vi.fn() }));
 
@@ -9,10 +9,11 @@ const HANDLER = 'url.dll,FileProtocolHandler';
 
 describe('links', () => {
   it('runs commands that zpack.json allows', () => {
+    openRepository();
     openFeedback();
 
     const calls = vi.mocked(zebar.shellExec).mock.calls;
-    expect(calls).toHaveLength(1);
+    expect(calls).toHaveLength(2);
     for (const [program, args] of calls) {
       expect(allowed(program, [args].flat().join(' '))).toBe(true);
     }
