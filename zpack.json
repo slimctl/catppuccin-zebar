@@ -16,7 +16,10 @@
       "resizable": false,
       "transparent": true,
       "includeFiles": ["dist/**"],
-      "caching": { "defaultDuration": 604800, "rules": [] },
+      "caching": {
+        "defaultDuration": 604800,
+        "rules": [{ "urlRegex": "^https://api\\.open-meteo\\.com/v1/forecast", "duration": 3600 }]
+      },
       "privileges": {
         "shellCommands": [
           {

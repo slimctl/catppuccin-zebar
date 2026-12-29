@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import pack from '../../zpack.json';
 import { forecastUrl, toForecast, weekday } from './forecast';
 
 const response = {
@@ -18,6 +19,17 @@ describe('forecastUrl', () => {
     expect(url.searchParams.get('longitude')).toBe('4.89');
     // Today and the four days after it.
     expect(url.searchParams.get('forecast_days')).toBe('5');
+  });
+});
+
+describe('caching', () => {
+  // Zebar reuses responses from other sites, for seven days unless a rule says otherwise.
+  it('keeps a forecast for an hour at most', () => {
+    const url = forecastUrl(52.37, 4.89);
+    const rules: { urlRegex: string; duration: number }[] = pack.widgets[0]?.caching.rules ?? [];
+    const rule = rules.find(({ urlRegex }) => new RegExp(urlRegex).test(url));
+
+    expect(rule?.duration).toBe(60 * 60);
   });
 });
 

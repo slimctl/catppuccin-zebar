@@ -34,8 +34,6 @@ const LOOKS: Record<WeatherOutput['status'], { icon: typeof Cloud; color: string
 // For a status we do not know.
 const UNKNOWN = { icon: Cloud, color: 'text-ctp-sky' };
 
-const FORECAST_MAX_AGE_MS = 60 * 60 * 1000;
-
 function Day(props: { day: ReturnType<typeof toForecast>[number] }) {
   const Icon = dynamic(() => LOOKS[props.day.status].icon);
 
@@ -55,19 +53,15 @@ export function Weather(props: {
   place: { latitude: number; longitude: number } | undefined;
 }) {
   const [forecast, setForecast] = createSignal<ReturnType<typeof toForecast>>([]);
-  let fetched = { url: '', at: 0 };
-
-  // Only asked when the panel opens, and then at most once an hour for the same place.
+  // Only asked when the panel opens. Zebar answers from its cache for an hour (zpack.json).
   const loadForecast = async () => {
     if (!props.place) return;
     const url = forecastUrl(props.place.latitude, props.place.longitude);
-    if (url === fetched.url && Date.now() - fetched.at < FORECAST_MAX_AGE_MS) return;
 
     try {
       const response = await fetch(url);
       if (!response.ok) throw new Error(`Forecast failed: ${response.status}`);
       setForecast(toForecast(await response.json()));
-      fetched = { url, at: Date.now() };
     } catch (error) {
       console.warn(error);
       // Better no forecast than the one for another place.
