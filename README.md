@@ -34,6 +34,10 @@ CPU, memory, disk and WSL can be named with text instead of icons:
 
 ![The bar with text stats](docs/stats-text.png)
 
+Network speeds can be stacked, download above upload:
+
+![The bar with stacked network speeds](docs/stacked-speeds.png)
+
 Click an item for its details:
 
 <p align="center">
