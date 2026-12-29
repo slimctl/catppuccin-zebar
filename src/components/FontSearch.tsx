@@ -3,6 +3,9 @@ import { font, setFont } from '../state/preferences';
 import { fontStack, matchFonts } from '../utils/fonts';
 import { listFonts } from '../zebar/fonts';
 import { MenuOption } from './MenuOption';
+import { ResultButton } from './ui/ResultButton';
+import { Section } from './ui/Section';
+import { TextInput } from './ui/TextInput';
 
 /** Picks one of the fonts installed in Windows. */
 export function FontSearch() {
@@ -39,14 +42,16 @@ export function FontSearch() {
   };
 
   return (
-    <section class="flex flex-col gap-2">
-      <h2 class="text-ctp-subtext0">
-        Font: <span class="text-ctp-text">{font() || 'System'}</span>
-      </h2>
+    <Section
+      title={
+        <>
+          Font: <span class="text-ctp-text">{font() || 'System'}</span>
+        </>
+      }
+    >
       <div class="flex gap-1">
-        <input
+        <TextInput
           ref={(element) => (input = element)}
-          class="h-6 min-w-0 flex-1 rounded-full bg-ctp-surface0 px-3 outline-none focus:ring-1 focus:ring-accent"
           placeholder="Search a font"
           onFocus={load}
           onInput={(event) => setQuery(event.currentTarget.value)}
@@ -59,19 +64,14 @@ export function FontSearch() {
       </div>
       <For each={results()}>
         {(name) => (
-          <button
-            type="button"
-            class="cursor-pointer truncate text-left hover:text-accent"
-            style={{ 'font-family': fontStack(name) }}
-            onClick={() => choose(name)}
-          >
+          <ResultButton style={{ 'font-family': fontStack(name) }} onClick={() => choose(name)}>
             {name}
-          </button>
+          </ResultButton>
         )}
       </For>
       <Show when={message()}>
         <p class="text-ctp-subtext0">{message()}</p>
       </Show>
-    </section>
+    </Section>
   );
 }

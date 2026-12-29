@@ -12,13 +12,13 @@ import {
 import { ACCENTS, accentColor, BACKGROUNDS, FLAVORS, ICON_COLORS } from '../utils/theme';
 import { FontSearch } from './FontSearch';
 import { MenuOption } from './MenuOption';
+import { Section } from './ui/Section';
 
 /** Flavor, accent, icon color and background choices. */
 export function ThemeOptions() {
   return (
     <>
-      <section class="flex flex-col gap-2">
-        <h2 class="text-ctp-subtext0">Flavor</h2>
+      <Section title="Flavor">
         <div class="flex flex-wrap gap-1">
           <For each={FLAVORS}>
             {(name) => (
@@ -28,11 +28,14 @@ export function ThemeOptions() {
             )}
           </For>
         </div>
-      </section>
-      <section class="flex flex-col gap-2">
-        <h2 class="text-ctp-subtext0">
-          Accent: <span class="text-ctp-text capitalize">{accent()}</span>
-        </h2>
+      </Section>
+      <Section
+        title={
+          <>
+            Accent: <span class="text-ctp-text capitalize">{accent()}</span>
+          </>
+        }
+      >
         <div class="grid grid-cols-7 justify-items-center gap-2">
           <For each={ACCENTS}>
             {(name) => (
@@ -49,9 +52,8 @@ export function ThemeOptions() {
             )}
           </For>
         </div>
-      </section>
-      <section class="flex flex-col gap-2">
-        <h2 class="text-ctp-subtext0">Icons</h2>
+      </Section>
+      <Section title="Icons">
         <div class="flex gap-1">
           <For each={ICON_COLORS}>
             {(name) => (
@@ -61,9 +63,8 @@ export function ThemeOptions() {
             )}
           </For>
         </div>
-      </section>
-      <section class="flex flex-col gap-2">
-        <h2 class="text-ctp-subtext0">Background</h2>
+      </Section>
+      <Section title="Background">
         <div class="flex gap-1">
           <For each={BACKGROUNDS}>
             {(name) => (
@@ -73,7 +74,7 @@ export function ThemeOptions() {
             )}
           </For>
         </div>
-      </section>
+      </Section>
       <FontSearch />
     </>
   );

@@ -2,6 +2,9 @@ import { createSignal, For, onCleanup, Show } from 'solid-js';
 import { city, setCity } from '../state/preferences';
 import { type City, searchUrl, toResults } from '../utils/location';
 import { MenuOption } from './MenuOption';
+import { ResultButton } from './ui/ResultButton';
+import { Section } from './ui/Section';
+import { TextInput } from './ui/TextInput';
 
 // How long typing has to pause before searching.
 const TYPING_PAUSE_MS = 500;
@@ -64,14 +67,16 @@ export function CitySearch() {
   };
 
   return (
-    <section class="flex flex-col gap-2">
-      <h2 class="text-ctp-subtext0">
-        Weather city: <span class="text-ctp-text">{city()?.name ?? 'Automatic'}</span>
-      </h2>
+    <Section
+      title={
+        <>
+          Weather city: <span class="text-ctp-text">{city()?.name ?? 'Automatic'}</span>
+        </>
+      }
+    >
       <form class="flex gap-1" onSubmit={onSubmit}>
-        <input
+        <TextInput
           ref={(element) => (input = element)}
-          class="h-6 min-w-0 flex-1 rounded-full bg-ctp-surface0 px-3 outline-none focus:ring-1 focus:ring-accent"
           placeholder="Search a city"
           onInput={onInput}
         />
@@ -83,18 +88,12 @@ export function CitySearch() {
       </form>
       <For each={results()}>
         {(result) => (
-          <button
-            type="button"
-            class="cursor-pointer truncate text-left hover:text-accent"
-            onClick={() => choose(result.city)}
-          >
-            {result.label}
-          </button>
+          <ResultButton onClick={() => choose(result.city)}>{result.label}</ResultButton>
         )}
       </For>
       <Show when={message()}>
         <p class="text-ctp-subtext0">{message()}</p>
       </Show>
-    </section>
+    </Section>
   );
 }
