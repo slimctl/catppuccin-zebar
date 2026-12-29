@@ -3,13 +3,13 @@ import type { Output } from '../zebar/providers';
 
 export function Workspaces(props: { glazewm: NonNullable<Output['glazewm']> }) {
   return (
-    <nav class="pill gap-1 px-1">
+    <nav class="pill gap-1 px-0.5">
       <For each={props.glazewm.currentWorkspaces}>
         {(workspace) => (
           <button
             type="button"
             class={[
-              'h-5 min-w-5 cursor-pointer rounded-full px-2',
+              'h-5.5 min-w-5.5 cursor-pointer rounded-full px-2',
               {
                 'bg-accent text-ctp-base': workspace.hasFocus,
                 'bg-ctp-surface1': !workspace.hasFocus && workspace.isDisplayed,

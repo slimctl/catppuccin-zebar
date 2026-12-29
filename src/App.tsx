@@ -71,13 +71,13 @@ export function App() {
       </div>
       <div class="flex gap-2 justify-self-end">
         {/* A circle on narrow screens, where only the icon shows. */}
-        <div class="pill empty:hidden max-2xl:w-7 max-2xl:justify-center max-2xl:px-0">
+        <div class="pill empty:hidden max-2xl:w-7 max-2xl:justify-center max-2xl:px-0 max-2xl:[&_button]:px-1">
           <Show when={isVisible('wsl')}>
             <Wsl />
           </Show>
         </div>
         {/* System: how the computer is doing. */}
-        <div class="pill gap-2.5 empty:hidden">
+        <div class="pill gap-3 empty:hidden">
           <Show when={isVisible('cpu') && output.cpu}>{(cpu) => <Cpu cpu={cpu()} />}</Show>
           <Show when={isVisible('memory') && output.memory}>
             {(memory) => <Memory memory={memory()} />}
@@ -87,7 +87,7 @@ export function App() {
           </Show>
         </div>
         {/* Controls: things you connect or change. */}
-        <div class="pill gap-2.5 empty:hidden">
+        <div class="pill gap-3 empty:hidden">
           <Show when={isShown('network', isVisible) && output.network}>
             {(network) => <Network network={network()} publicIp={output.ip?.address} />}
           </Show>

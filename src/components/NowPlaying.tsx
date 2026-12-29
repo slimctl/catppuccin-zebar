@@ -14,7 +14,7 @@ export function NowPlaying(props: { media: NonNullable<Output['media']> }) {
   return (
     <Show when={session()}>
       {/* A div, because a button cannot contain other buttons. */}
-      <div class={['pill relative transition-opacity', { 'opacity-50': waiting() }]}>
+      <div class={['pill relative px-1.5 transition-opacity', { 'opacity-50': waiting() }]}>
         <Show when={isVisible('media.skip')}>
           <button
             type="button"

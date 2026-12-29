@@ -57,14 +57,14 @@ export function Panel(
     <span
       ref={(element) => (root = element)}
       // The margin gives the highlight room without moving anything.
-      class="-mx-1.5 flex items-center"
+      class="-mx-2 flex items-center"
       onMouseEnter={onMouseEnter}
       onWheel={(event) => props.onWheel?.(event)}
     >
       <button
         type="button"
         class={[
-          'hit-area flex h-6 cursor-pointer items-center gap-1 rounded-full px-1.5 transition-colors',
+          'hit-area flex h-5.5 cursor-pointer items-center gap-1 rounded-full px-2 transition-colors',
           isOpen(props.title) ? 'bg-ctp-surface1' : 'hover:bg-ctp-surface0',
         ]}
         onClick={onClick}

@@ -24,8 +24,9 @@
   }
 }
 
+/* Highlights inside a pill are h-5.5 and keep the same 2px from its edge on every side. */
 @utility pill {
-  @apply flex h-7 items-center gap-2 rounded-full border border-ctp-surface0 bg-ctp-base px-3 shadow-sm shadow-black/20;
+  @apply flex h-7 items-center gap-2 rounded-full border border-ctp-surface0 bg-ctp-base px-2.5 shadow-sm shadow-black/20;
 }
 
 /* Makes a small button easier to click without moving anything: 5px more on every side.

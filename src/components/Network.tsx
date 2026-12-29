@@ -31,8 +31,9 @@ function Speed(props: { icon: LucideIcon; bytes: number; connected: boolean }) {
       ]}
     >
       <Icon size={stackedSpeeds() ? 10 : 12} class="text-ctp-blue accent-icons:text-accent" />
-      {/* Room for the longest usual value, so that the items around it stay where they are. */}
-      <span class="min-w-[9ch] text-left">{value().text}</span>
+      {/* Room for most values, so that the items around it stay where they are. More would leave
+          a visible gap after a short one. */}
+      <span class="min-w-[8ch] text-left">{value().text}</span>
     </span>
   );
 }

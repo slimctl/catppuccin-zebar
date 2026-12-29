@@ -17,6 +17,7 @@ behavior can still change.
 - Each panel shows its item's icon next to the title.
 - The ring around a button reached with the keyboard is the accent color instead of white.
 - The filled background has a thin line along the bottom, so that it stands out from windows.
+- Highlights keep the same small distance from the edge of their pill on every side.
 - The memory panel shows the three apps that use the most memory.
 - An "Open terminal" button in the WSL panel. Below 1536 pixels the bar shows the WSL icon without
   the name.

@@ -50,7 +50,7 @@ export function SettingsMenu() {
       <button
         type="button"
         class={[
-          'hit-area flex size-6 cursor-pointer items-center justify-center rounded-full transition-colors',
+          'hit-area flex size-5.5 cursor-pointer items-center justify-center rounded-full transition-colors',
           open()
             ? 'bg-ctp-surface1 text-accent'
             : 'text-ctp-lavender accent-icons:text-accent hover:bg-ctp-surface0',
