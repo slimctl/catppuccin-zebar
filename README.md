@@ -107,6 +107,7 @@ to end. These are all of them:
 | `powershell.exe` | Lists connected Bluetooth devices and their battery ([script](src/zebar/scripts/bluetooth.ps1)) | Hovering the Bluetooth icon |
 | `powershell.exe` | Adds up the memory used by Zebar ([script](src/zebar/scripts/footprint.ps1))                    | Opening the About tab       |
 | `powershell.exe` | Lists the installed fonts ([script](src/zebar/scripts/fonts.ps1))                               | Searching for a font        |
+| `powershell.exe` | Lists the apps that use the most memory ([script](src/zebar/scripts/memory.ps1))                | Hovering the memory item    |
 | `wsl.exe`        | Lists distributions and which are running                                                       | Every 30 seconds            |
 | `wsl.exe`        | Reads a running distribution's memory and disk use                                              | Hovering the WSL item       |
 | `rundll32.exe`   | Opens Windows' Bluetooth or network settings                                                    | Clicking those icons        |

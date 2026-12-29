@@ -1,15 +1,32 @@
 import MemoryStick from '@lucide/solid/icons/memory-stick';
+import { createSignal, For, Show } from 'solid-js';
 import { isVisible } from '../state/preferences';
 import { formatGigabytes } from '../utils/format';
 import { usageLevel } from '../utils/warning';
+import { topApps } from '../zebar/memory';
 import type { Output } from '../zebar/providers';
 import { Detail, HoverPanel } from './HoverPanel';
 import { Stat } from './ui/Stat';
 
 export function Memory(props: { memory: NonNullable<Output['memory']> }) {
+  const [apps, setApps] = createSignal<Awaited<ReturnType<typeof topApps>>>([]);
+  const [status, setStatus] = createSignal('Loading…');
+
+  // Only asked when the panel opens, so nothing runs in the background.
+  const load = async () => {
+    try {
+      setApps(await topApps());
+      setStatus('');
+    } catch (error) {
+      console.warn(error);
+      setStatus('Cannot list apps');
+    }
+  };
+
   return (
     <HoverPanel
       title="Memory"
+      onOpen={load}
       label={
         <Stat
           icon={MemoryStick}
@@ -27,6 +44,17 @@ export function Memory(props: { memory: NonNullable<Output['memory']> }) {
         label="Swap"
         value={`${formatGigabytes(props.memory.usedSwap)} / ${formatGigabytes(props.memory.totalSwap)} GB`}
       />
+      <Show when={apps().length}>
+        <div class="flex flex-col gap-2 border-ctp-surface0 border-t pt-2">
+          <h3 class="text-ctp-subtext0">Top apps</h3>
+          <For each={apps()}>
+            {(app) => <Detail label={app.name} value={`${formatGigabytes(app.bytes)} GB`} />}
+          </For>
+        </div>
+      </Show>
+      <Show when={status()}>
+        <span class="text-ctp-subtext0">{status()}</span>
+      </Show>
     </HoverPanel>
   );
 }
