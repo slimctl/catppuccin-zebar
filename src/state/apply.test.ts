@@ -1,10 +1,10 @@
 import { createRoot, flush } from 'solid-js';
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { setWeatherLocation } from '../zebar/providers';
+import { useSources } from '../zebar/providers';
 import { applyPreferences } from './apply';
-import { setAccent, setCity, setFlavor, setFont, setIconColors } from './preferences';
+import { setAccent, setCity, setFlavor, setFont, setIconColors, toggle } from './preferences';
 
-vi.mock('../zebar/providers', () => ({ setWeatherLocation: vi.fn() }));
+vi.mock('../zebar/providers', () => ({ useSources: vi.fn() }));
 
 const html = vi.hoisted(() => {
   const element = {
@@ -30,13 +30,14 @@ describe('applyPreferences', () => {
     flush();
 
     expect(html.className).toBe('mocha');
-    expect(setWeatherLocation).toHaveBeenLastCalledWith(null);
+    expect(useSources).toHaveBeenLastCalledWith(expect.arrayContaining(['cpu']), null);
 
     setFlavor('latte');
     setAccent('peach');
     setCity(ghent);
     setIconColors('accent');
     setFont('Cascadia Code');
+    toggle('cpu');
     flush();
 
     expect(html.className).toBe('latte');
@@ -46,7 +47,7 @@ describe('applyPreferences', () => {
       '--accent',
       expect.stringContaining('peach'),
     );
-    expect(setWeatherLocation).toHaveBeenLastCalledWith(ghent);
+    expect(useSources).toHaveBeenLastCalledWith(expect.not.arrayContaining(['cpu']), ghent);
     dispose();
   });
 });

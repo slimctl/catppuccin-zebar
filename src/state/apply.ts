@@ -1,8 +1,9 @@
 import { createEffect } from 'solid-js';
 import { fontStack } from '../utils/fonts';
+import { neededSources } from '../utils/sources';
 import { accentColor } from '../utils/theme';
-import { setWeatherLocation } from '../zebar/providers';
-import { accent, city, flavor, font, iconColors } from './preferences';
+import { useSources } from '../zebar/providers';
+import { accent, city, flavor, font, iconColors, isVisible } from './preferences';
 
 /** Puts the saved choices into effect and follows later changes. Call once, from App. */
 export function applyPreferences() {
@@ -22,7 +23,8 @@ export function applyPreferences() {
     document.documentElement.style.fontFamily = fontStack(current);
   });
 
-  createEffect(city, (current) => {
-    setWeatherLocation(current);
-  });
+  createEffect(
+    () => ({ names: neededSources(isVisible), city: city() }),
+    (current) => useSources(current.names, current.city),
+  );
 }
