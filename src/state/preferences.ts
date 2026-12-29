@@ -34,6 +34,8 @@ export const [flavor, setFlavor] = createPreference('flavor', parseFlavor);
 export const [accent, setAccent] = createPreference('accent', parseAccent);
 export const [iconColors, setIconColors] = createPreference('icons', parseIconColors);
 export const [background, setBackground] = createPreference('background', parseBackground);
+/** An installed font's name. Empty means the default font. */
+export const [font, setFont] = createPreference('font', (stored) => stored ?? '');
 /** The weather city. Null means Zebar guesses it from the public IP address. */
 export const [city, setCity] = createPreference('city', parseCity, JSON.stringify);
 const [hidden, setHidden] = createPreference('hidden', parseHidden);

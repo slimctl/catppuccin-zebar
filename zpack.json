@@ -19,6 +19,10 @@
       "caching": { "defaultDuration": 604800, "rules": [] },
       "privileges": {
         "shellCommands": [
+          {
+            "program": "powershell.exe",
+            "argsRegex": "^-NoProfile -Command Add-Type -AssemblyName PresentationCore; \\[Windows\\.Media\\.Fonts\\]::SystemFontFamilies\\.Source$"
+          },
           { "program": "taskkill.exe", "argsRegex": "^/IM zebar\\.exe /F$" },
           { "program": "wsl.exe", "argsRegex": "^--list --quiet$" },
           { "program": "wsl.exe", "argsRegex": "^--list --running --quiet$" },

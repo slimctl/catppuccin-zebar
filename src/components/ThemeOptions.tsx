@@ -10,6 +10,7 @@ import {
   setIconColors,
 } from '../state/preferences';
 import { ACCENTS, accentColor, BACKGROUNDS, FLAVORS, ICON_COLORS } from '../utils/theme';
+import { FontSearch } from './FontSearch';
 import { MenuOption } from './MenuOption';
 
 /** Flavor, accent, icon color and background choices. */
@@ -73,6 +74,7 @@ export function ThemeOptions() {
           </For>
         </div>
       </section>
+      <FontSearch />
     </>
   );
 }

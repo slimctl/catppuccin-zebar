@@ -2,7 +2,7 @@ import { createRoot, flush } from 'solid-js';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { setWeatherLocation } from '../zebar/providers';
 import { applyPreferences } from './apply';
-import { setAccent, setCity, setFlavor, setIconColors } from './preferences';
+import { setAccent, setCity, setFlavor, setFont, setIconColors } from './preferences';
 
 vi.mock('../zebar/providers', () => ({ setWeatherLocation: vi.fn() }));
 
@@ -10,7 +10,7 @@ const html = vi.hoisted(() => {
   const element = {
     className: '',
     dataset: {} as Record<string, string>,
-    style: { setProperty: vi.fn() },
+    style: { setProperty: vi.fn(), fontFamily: '' },
   };
   vi.stubGlobal('document', { documentElement: element });
   vi.stubGlobal('window', new EventTarget());
@@ -36,10 +36,12 @@ describe('applyPreferences', () => {
     setAccent('peach');
     setCity(ghent);
     setIconColors('accent');
+    setFont('Cascadia Code');
     flush();
 
     expect(html.className).toBe('latte');
     expect(html.dataset.icons).toBe('accent');
+    expect(html.style.fontFamily).toContain('"Cascadia Code"');
     expect(html.style.setProperty).toHaveBeenLastCalledWith(
       '--accent',
       expect.stringContaining('peach'),
