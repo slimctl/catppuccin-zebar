@@ -75,7 +75,7 @@ export function SettingsMenu() {
           resizeObserver.observe(element);
         }}
         class={[
-          'fixed top-(--bar-height,100vh) right-3 flex w-80 flex-col gap-3 rounded-2xl border border-ctp-surface0 bg-ctp-base p-4 text-ctp-text',
+          'fixed top-(--bar-height,100vh) right-3 flex w-80 select-text flex-col gap-3 rounded-2xl border border-ctp-surface0 bg-ctp-base p-4 text-ctp-text',
           open() ? 'visible' : 'invisible',
         ]}
       >

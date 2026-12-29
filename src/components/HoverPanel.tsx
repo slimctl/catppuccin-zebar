@@ -50,7 +50,7 @@ export function HoverPanel(
       <div
         ref={(element) => (panel = element)}
         class={[
-          'fixed top-(--bar-height,100vh) flex w-60 flex-col gap-2 rounded-2xl border border-ctp-surface0 bg-ctp-base p-3 text-ctp-text',
+          'fixed top-(--bar-height,100vh) flex w-60 select-text flex-col gap-2 rounded-2xl border border-ctp-surface0 bg-ctp-base p-3 text-ctp-text',
           isOpen(props.title) ? 'visible' : 'invisible',
         ]}
       >
