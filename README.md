@@ -4,6 +4,26 @@ A [Catppuccin](https://catppuccin.com) top bar for [Zebar](https://github.com/gl
 [GlazeWM](https://github.com/glzr-io/glazewm) on Windows. This is a community project, not an
 official Catppuccin port.
 
+![The bar in Mocha](docs/mocha.png)
+
+![The bar in Latte](docs/latte.png)
+
+With accent colored icons, in blue, green, peach and pink (14 accents to choose from):
+
+![Blue accent](docs/accent-blue.png)
+
+![Green accent](docs/accent-green.png)
+
+![Peach accent](docs/accent-peach.png)
+
+![Pink accent](docs/accent-pink.png)
+
+<p align="center">
+  <img src="docs/settings.png" alt="The settings panel" width="600">
+</p>
+
+<sub>Screenshots use demo data.</sub>
+
 ## Features
 
 - **Window manager:** GlazeWM workspaces and tiling direction
