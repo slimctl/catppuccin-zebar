@@ -11,6 +11,7 @@ behavior can still change.
 ### Added
 
 - A forecast for the next four days when you hover the weather.
+- Below 1536 pixels, the keyboard shows its icon only, with the layout in a hover panel.
 
 ### Fixed
 
