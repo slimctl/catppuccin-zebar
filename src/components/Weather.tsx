@@ -15,24 +15,27 @@ import { Detail, HoverPanel } from './HoverPanel';
 
 type WeatherOutput = NonNullable<Output['weather']>;
 
-const ICONS: Record<WeatherOutput['status'], typeof Cloud> = {
-  clear_day: Sun,
-  clear_night: Moon,
-  cloudy_day: CloudSun,
-  cloudy_night: CloudMoon,
-  light_rain_day: CloudDrizzle,
-  light_rain_night: CloudDrizzle,
-  heavy_rain_day: CloudRain,
-  heavy_rain_night: CloudRain,
-  snow_day: CloudSnow,
-  snow_night: CloudSnow,
-  thunder_day: CloudLightning,
-  thunder_night: CloudLightning,
+// Yellow and red are left out: they mean a warning elsewhere in the bar.
+const LOOKS: Record<WeatherOutput['status'], { icon: typeof Cloud; color: string }> = {
+  clear_day: { icon: Sun, color: 'text-ctp-peach' },
+  clear_night: { icon: Moon, color: 'text-ctp-lavender' },
+  cloudy_day: { icon: CloudSun, color: 'text-ctp-sky' },
+  cloudy_night: { icon: CloudMoon, color: 'text-ctp-sky' },
+  light_rain_day: { icon: CloudDrizzle, color: 'text-ctp-sapphire' },
+  light_rain_night: { icon: CloudDrizzle, color: 'text-ctp-sapphire' },
+  heavy_rain_day: { icon: CloudRain, color: 'text-ctp-blue' },
+  heavy_rain_night: { icon: CloudRain, color: 'text-ctp-blue' },
+  snow_day: { icon: CloudSnow, color: 'text-ctp-teal' },
+  snow_night: { icon: CloudSnow, color: 'text-ctp-teal' },
+  thunder_day: { icon: CloudLightning, color: 'text-ctp-mauve' },
+  thunder_night: { icon: CloudLightning, color: 'text-ctp-mauve' },
 };
+// For a status we do not know.
+const UNKNOWN = { icon: Cloud, color: 'text-ctp-sky' };
 
 export function Weather(props: { weather: WeatherOutput; city: string | undefined }) {
-  // Swaps the component when the status changes. Cloud covers a status we do not know.
-  const Icon = dynamic(() => ICONS[props.weather.status] ?? Cloud);
+  const look = () => LOOKS[props.weather.status] ?? UNKNOWN;
+  const Icon = dynamic(() => look().icon);
 
   // 'light_rain_night' reads as 'Light rain'.
   const sky = () => {
@@ -45,7 +48,7 @@ export function Weather(props: { weather: WeatherOutput; city: string | undefine
       title="Weather"
       label={
         <>
-          <Icon size={14} class="text-ctp-sky accent-icons:text-accent" />
+          <Icon size={14} class={`${look().color} accent-icons:text-accent`} />
           <Show when={isVisible('weather.temperature')}>
             {Math.round(props.weather.celsiusTemp)}°C
           </Show>
