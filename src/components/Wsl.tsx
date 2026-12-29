@@ -64,8 +64,11 @@ export function Wsl() {
   const BarIcon = () => <Terminal size={14} class={color()} />;
   const Status = () => (
     <Show when={isVisible('wsl.status')}>
-      {/* A narrow screen has no room for the name, which the panel shows too. */}
-      <span class="hidden max-w-24 truncate 2xl:inline">{status()}</span>
+      {/* Next to the icon, a narrow screen has no room for the name, which the panel shows too.
+          Under the text label it takes no room of its own. */}
+      <span class={['max-w-24 truncate', { 'hidden 2xl:inline': statStyle() === 'icons' }]}>
+        {status()}
+      </span>
     </Show>
   );
 

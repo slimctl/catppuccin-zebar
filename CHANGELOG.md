@@ -8,6 +8,10 @@ behavior can still change.
 
 ## [Unreleased]
 
+### Changed
+
+- With Stats set to Text, WSL also shows the distribution name on narrow screens.
+
 ## [0.1.0] - 2026-12-29
 
 The first release outside beta: the same bar as 0.1.0-beta.2.

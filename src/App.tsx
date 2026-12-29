@@ -15,7 +15,7 @@ import { Weather } from './components/Weather';
 import { Workspaces } from './components/Workspaces';
 import { Wsl } from './components/Wsl';
 import { applyPreferences } from './state/apply';
-import { background, city, isVisible } from './state/preferences';
+import { background, city, isVisible, statStyle } from './state/preferences';
 import { isShown } from './utils/sources';
 import { output } from './zebar/providers';
 
@@ -70,8 +70,16 @@ export function App() {
         </div>
       </div>
       <div class="flex gap-2 justify-self-end">
-        {/* A circle on narrow screens, where only the icon shows. */}
-        <div class="pill empty:hidden max-2xl:w-7 max-2xl:justify-center max-2xl:px-0 max-2xl:[&_button]:px-1">
+        {/* A circle on narrow screens when only the icon or the text label shows. */}
+        <div
+          class={[
+            'pill empty:hidden',
+            {
+              'max-2xl:w-7 max-2xl:justify-center max-2xl:px-0 max-2xl:[&_button]:px-1':
+                statStyle() === 'icons' || !isVisible('wsl.status'),
+            },
+          ]}
+        >
           <Show when={isVisible('wsl')}>
             <Wsl />
           </Show>
