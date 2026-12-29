@@ -6,6 +6,8 @@ import { openBluetoothSettings } from '../zebar/links';
 import { Detail, Panel } from './Panel';
 import { ActionButton } from './ui/ActionButton';
 
+const BarIcon = () => <BluetoothIcon size={14} class="text-ctp-blue accent-icons:text-accent" />;
+
 export function Bluetooth() {
   const [devices, setDevices] = createSignal<BluetoothDevice[]>([]);
   const [status, setStatus] = createSignal('Loading…');
@@ -23,11 +25,7 @@ export function Bluetooth() {
   };
 
   return (
-    <Panel
-      title="Bluetooth"
-      onOpen={load}
-      label={<BluetoothIcon size={14} class="text-ctp-blue accent-icons:text-accent" />}
-    >
+    <Panel title="Bluetooth" onOpen={load} icon={<BarIcon />} label={<BarIcon />}>
       <For each={devices()}>
         {(device) => (
           <Detail

@@ -73,6 +73,7 @@ export function Wsl() {
     <Show when={distros().length > 0}>
       <Panel
         title="WSL"
+        icon={<BarIcon />}
         onOpen={loadUsage}
         label={
           <Show

@@ -1,3 +1,4 @@
+import CalendarDays from '@lucide/solid/icons/calendar-days';
 import { Show } from 'solid-js';
 import { dateFormat, isVisible, timeFormat } from '../state/preferences';
 import { formatDate, formatTime } from '../utils/clock';
@@ -12,6 +13,7 @@ export function Clock(props: { now: number }) {
     <Show when={isVisible('date.day') || isVisible('date.time')}>
       <Panel
         title={month()}
+        icon={<CalendarDays size={14} class="text-ctp-lavender accent-icons:text-accent" />}
         label={
           <time class="flex items-center gap-2">
             <Show when={isVisible('date.day')}>

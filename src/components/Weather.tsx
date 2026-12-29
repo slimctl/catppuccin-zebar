@@ -72,6 +72,8 @@ export function Weather(props: {
   const look = () => LOOKS[props.weather.status] ?? UNKNOWN;
   const Icon = dynamic(() => look().icon);
 
+  const BarIcon = () => <Icon size={14} class={`${look().color} accent-icons:text-accent`} />;
+
   // 'light_rain_night' reads as 'Light rain'.
   const sky = () => {
     const words = props.weather.status.replace(/_(day|night)$/, '').replaceAll('_', ' ');
@@ -81,10 +83,11 @@ export function Weather(props: {
   return (
     <Panel
       title="Weather"
+      icon={<BarIcon />}
       onOpen={loadForecast}
       label={
         <>
-          <Icon size={14} class={`${look().color} accent-icons:text-accent`} />
+          <BarIcon />
           <Show when={isVisible('weather.temperature')}>
             {Math.round(props.weather.celsiusTemp)}°C
           </Show>

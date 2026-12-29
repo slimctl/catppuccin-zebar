@@ -19,7 +19,7 @@ export function Keyboard(props: { layout: string }) {
         </span>
       }
     >
-      <Panel title="Keyboard" label={<Icon />}>
+      <Panel title="Keyboard" icon={<Icon />} label={<Icon />}>
         <Detail label="Layout" value={cleanText(props.layout)} />
       </Panel>
     </Show>

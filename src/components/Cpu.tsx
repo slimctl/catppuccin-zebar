@@ -4,12 +4,13 @@ import { isVisible } from '../state/preferences';
 import { usageLevel } from '../utils/warning';
 import type { Output } from '../zebar/providers';
 import { Detail, Panel } from './Panel';
-import { Stat } from './ui/Stat';
+import { Stat, StatIcon } from './ui/Stat';
 
 export function Cpu(props: { cpu: NonNullable<Output['cpu']> }) {
   return (
     <Panel
       title="CPU"
+      icon={<StatIcon icon={CpuIcon} color="text-ctp-mauve" level={usageLevel(props.cpu.usage)} />}
       label={
         <Stat
           icon={CpuIcon}

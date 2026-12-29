@@ -6,7 +6,7 @@ import { formatGigabytes } from '../utils/format';
 import { diskLevel } from '../utils/warning';
 import type { Output } from '../zebar/providers';
 import { Detail, Panel } from './Panel';
-import { Stat } from './ui/Stat';
+import { Stat, StatIcon } from './ui/Stat';
 
 type Drive = NonNullable<Output['disk']>['disks'][number];
 
@@ -19,6 +19,7 @@ export function Disk(props: { disks: Drive[] }) {
       {(main) => (
         <Panel
           title="Disk space"
+          icon={<StatIcon icon={HardDrive} color="text-ctp-teal" level={level(main())} />}
           label={
             <Stat
               icon={HardDrive}

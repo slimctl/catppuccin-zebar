@@ -21,6 +21,13 @@ export function Volume(props: {
     return props.device.volume < 50 ? Volume1 : Volume2;
   });
 
+  const BarIcon = () => (
+    <Icon
+      size={14}
+      class={props.device.isMuted ? 'text-ctp-overlay1' : 'text-ctp-pink accent-icons:text-accent'}
+    />
+  );
+
   // Scrolling up raises the volume.
   const onWheel = (event: WheelEvent) => {
     const next = props.device.volume - Math.sign(event.deltaY) * STEP;
@@ -30,15 +37,11 @@ export function Volume(props: {
   return (
     <Panel
       title="Volume"
+      icon={<BarIcon />}
       onWheel={onWheel}
       label={
         <span class="flex items-center gap-1.5">
-          <Icon
-            size={14}
-            class={
-              props.device.isMuted ? 'text-ctp-overlay1' : 'text-ctp-pink accent-icons:text-accent'
-            }
-          />
+          <BarIcon />
           <Show when={isVisible('volume.percent')}>
             <span class="min-w-[3ch] tabular-nums">{Math.round(props.device.volume)}%</span>
           </Show>

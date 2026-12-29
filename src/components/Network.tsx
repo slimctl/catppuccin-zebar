@@ -54,21 +54,22 @@ export function Network(props: {
   });
 
   const connection = () => props.network.defaultInterface;
+  const BarIcon = () => (
+    <Icon
+      size={14}
+      class={iconClass(connection() ? null : 'critical', 'text-ctp-blue accent-icons:text-accent')}
+    />
+  );
   const signal = () => props.network.defaultGateway?.signalStrength;
 
   return (
     <Panel
       title="Network"
+      icon={<BarIcon />}
       label={
         <>
           <Show when={isVisible('network.icon')}>
-            <Icon
-              size={14}
-              class={iconClass(
-                connection() ? null : 'critical',
-                'text-ctp-blue accent-icons:text-accent',
-              )}
-            />
+            <BarIcon />
           </Show>
           <Show when={isVisible('network.name')}>
             <span class="hidden 2xl:inline">{props.network.defaultGateway?.ssid}</span>

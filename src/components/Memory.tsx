@@ -6,7 +6,7 @@ import { usageLevel } from '../utils/warning';
 import { topApps } from '../zebar/memory';
 import type { Output } from '../zebar/providers';
 import { Detail, Panel } from './Panel';
-import { Stat } from './ui/Stat';
+import { Stat, StatIcon } from './ui/Stat';
 
 export function Memory(props: { memory: NonNullable<Output['memory']> }) {
   const [apps, setApps] = createSignal<Awaited<ReturnType<typeof topApps>>>([]);
@@ -27,6 +27,13 @@ export function Memory(props: { memory: NonNullable<Output['memory']> }) {
     <Panel
       title="Memory"
       onOpen={load}
+      icon={
+        <StatIcon
+          icon={MemoryStick}
+          color="text-ctp-green"
+          level={usageLevel(props.memory.usage)}
+        />
+      }
       label={
         <Stat
           icon={MemoryStick}

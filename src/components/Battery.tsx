@@ -6,7 +6,7 @@ import { formatDuration } from '../utils/format';
 import { batteryLevel } from '../utils/warning';
 import type { Output } from '../zebar/providers';
 import { Detail, Panel } from './Panel';
-import { Stat } from './ui/Stat';
+import { Stat, StatIcon } from './ui/Stat';
 
 type Status = NonNullable<Output['battery']>;
 
@@ -34,6 +34,7 @@ export function Battery(props: { battery: NonNullable<Output['battery']> }) {
   return (
     <Panel
       title="Battery"
+      icon={<StatIcon icon={icon()} color="text-ctp-flamingo" level={level()} />}
       label={
         <Stat
           icon={icon()}

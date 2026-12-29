@@ -4,6 +4,15 @@ import { type ParentProps, Show } from 'solid-js';
 import { statStyle } from '../../state/preferences';
 import { iconClass, type Level, warningClass } from '../../utils/warning';
 
+/** A stat's icon, in its own color or the warning color. */
+export function StatIcon(props: { icon: LucideIcon; color: string; level: Level }) {
+  const Icon = dynamic(() => props.icon);
+
+  return (
+    <Icon size={14} class={iconClass(props.level, `${props.color} accent-icons:text-accent`)} />
+  );
+}
+
 /** A small name above its value, used in place of an icon. */
 export function Named(props: ParentProps<{ name: string | undefined; color: string }>) {
   return (
@@ -22,7 +31,6 @@ export function Stat(props: {
   /** A short name that can replace the icon, above the value. */
   name?: string;
 }) {
-  const Icon = dynamic(() => props.icon);
   const named = () => statStyle() === 'text' && props.name;
   // The name takes over the icon's color, so that warnings and the Icons setting still work.
   const color = () => iconClass(props.level, `${props.color} accent-icons:text-accent`);
@@ -37,7 +45,7 @@ export function Stat(props: {
       when={named()}
       fallback={
         <>
-          <Icon size={14} class={color()} />
+          <StatIcon icon={props.icon} color={props.color} level={props.level} />
           {value()}
         </>
       }

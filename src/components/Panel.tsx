@@ -10,6 +10,8 @@ const GAP = 8;
 export function Panel(
   props: ParentProps<{
     title: string;
+    /** Shown across from the title. */
+    icon: JSX.Element;
     label: JSX.Element;
     onWheel?: (event: WheelEvent) => void;
     onOpen?: () => void;
@@ -80,7 +82,10 @@ export function Panel(
           isOpen(props.title) ? 'visible' : 'invisible',
         ]}
       >
-        <h2 class="text-ctp-subtext0">{props.title}</h2>
+        <h2 class="flex items-center justify-between text-ctp-subtext0">
+          {props.title}
+          {props.icon}
+        </h2>
         {props.children}
       </div>
     </span>
