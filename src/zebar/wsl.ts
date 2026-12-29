@@ -26,3 +26,7 @@ export async function distroUsage(name: string) {
   ]);
   return { memory: parseMemory(meminfo.stdout), diskUsed: parseDiskUsed(df.stdout) };
 }
+
+/** Opens a Windows Terminal window in the distribution's home folder. This starts a stopped one. */
+export const openTerminal = (name: string) =>
+  zebar.shellExec('wt.exe', ['wsl.exe', '-d', name, '--cd', '~']);

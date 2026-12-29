@@ -47,6 +47,7 @@
             "argsRegex": "^-NoProfile -Command Get-Process \\|\n  Where-Object ProcessName -notin 'Memory Compression', 'svchost' \\|\n  Group-Object ProcessName \\|\n  ForEach-Object \\{\n    \\[pscustomobject\\]@\\{ Name = \\$_\\.Name; Bytes = \\(\\$_\\.Group \\| Measure-Object WorkingSet64 -Sum\\)\\.Sum \\}\n  \\} \\|\n  Sort-Object Bytes -Descending \\|\n  Select-Object -First 3 \\|\n  ForEach-Object \\{ \\$_\\.Name \\+ '\\|' \\+ \\$_\\.Bytes \\}$"
           },
           { "program": "taskkill.exe", "argsRegex": "^/IM zebar\\.exe /F$" },
+          { "program": "wt.exe", "argsRegex": "^wsl\\.exe -d [A-Za-z0-9._-]+ --cd ~$" },
           { "program": "wsl.exe", "argsRegex": "^--list --quiet$" },
           { "program": "wsl.exe", "argsRegex": "^--list --running --quiet$" },
           { "program": "wsl.exe", "argsRegex": "^-d [A-Za-z0-9._-]+ -e cat /proc/meminfo$" },

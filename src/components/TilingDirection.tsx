@@ -9,15 +9,13 @@ export function TilingDirection(props: { glazewm: NonNullable<Output['glazewm']>
   return (
     <button
       type="button"
-      class="hit-area group cursor-pointer text-ctp-teal accent-icons:text-accent"
+      class="hit-area flex size-6 cursor-pointer items-center justify-center rounded-full text-ctp-teal transition-colors accent-icons:text-accent hover:bg-ctp-surface0"
       title={`Tiling: ${glazewm().tilingDirection}`}
       onClick={() => glazewm().runCommand('toggle-tiling-direction')}
     >
-      <span class="hover-circle">
-        <Show when={glazewm().tilingDirection === 'horizontal'} fallback={<Rows2 size={size} />}>
-          <Columns2 size={size} />
-        </Show>
-      </span>
+      <Show when={glazewm().tilingDirection === 'horizontal'} fallback={<Rows2 size={size} />}>
+        <Columns2 size={size} />
+      </Show>
     </button>
   );
 }

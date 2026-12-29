@@ -5,7 +5,7 @@ import { formatGigabytes } from '../utils/format';
 import { usageLevel } from '../utils/warning';
 import { topApps } from '../zebar/memory';
 import type { Output } from '../zebar/providers';
-import { Detail, HoverPanel } from './HoverPanel';
+import { Detail, Panel } from './Panel';
 import { Stat } from './ui/Stat';
 
 export function Memory(props: { memory: NonNullable<Output['memory']> }) {
@@ -24,7 +24,7 @@ export function Memory(props: { memory: NonNullable<Output['memory']> }) {
   };
 
   return (
-    <HoverPanel
+    <Panel
       title="Memory"
       onOpen={load}
       label={
@@ -55,6 +55,6 @@ export function Memory(props: { memory: NonNullable<Output['memory']> }) {
       <Show when={status()}>
         <span class="text-ctp-subtext0">{status()}</span>
       </Show>
-    </HoverPanel>
+    </Panel>
   );
 }

@@ -8,6 +8,7 @@ import { ClockFormats } from './ClockFormats';
 import { ExitButton } from './ExitButton';
 import { FeedbackButton } from './FeedbackButton';
 import { ThemeOptions } from './ThemeOptions';
+import { closeOnOutside } from './ui/dismiss';
 import { WidgetSettings } from './WidgetSettings';
 
 const GAP = 8;
@@ -34,21 +35,11 @@ export function SettingsMenu() {
     if (open()) show(true);
   });
 
-  const onPointerDown = (event: PointerEvent) => {
-    if (!root?.contains(event.target as Node)) show(false);
-  };
-  const onKeyDown = (event: KeyboardEvent) => {
-    if (event.key === 'Escape') show(false);
-  };
-  const onBlur = () => show(false);
-
-  document.addEventListener('pointerdown', onPointerDown);
-  document.addEventListener('keydown', onKeyDown);
-  window.addEventListener('blur', onBlur);
+  closeOnOutside(
+    () => root,
+    () => show(false),
+  );
   onCleanup(() => {
-    document.removeEventListener('pointerdown', onPointerDown);
-    document.removeEventListener('keydown', onKeyDown);
-    window.removeEventListener('blur', onBlur);
     resizeObserver.disconnect();
     closePanel('settings');
   });
@@ -58,15 +49,15 @@ export function SettingsMenu() {
       <button
         type="button"
         class={[
-          'hit-area group cursor-pointer',
-          open() ? 'text-accent' : 'text-ctp-lavender accent-icons:text-accent',
+          'hit-area flex size-6 cursor-pointer items-center justify-center rounded-full transition-colors',
+          open()
+            ? 'bg-ctp-surface1 text-accent'
+            : 'text-ctp-lavender accent-icons:text-accent hover:bg-ctp-surface0',
         ]}
         title="Settings"
         onClick={() => show(!open())}
       >
-        <span class="hover-circle">
-          <Settings size={14} />
-        </span>
+        <Settings size={14} />
       </button>
 
       {/* Always mounted, so that its height can be measured before opening. */}

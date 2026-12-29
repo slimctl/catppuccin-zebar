@@ -3,7 +3,8 @@ import { createSignal, For, Show } from 'solid-js';
 import type { BluetoothDevice } from '../utils/bluetooth';
 import { listDevices } from '../zebar/bluetooth';
 import { openBluetoothSettings } from '../zebar/links';
-import { Detail, HoverPanel } from './HoverPanel';
+import { Detail, Panel } from './Panel';
+import { ActionButton } from './ui/ActionButton';
 
 export function Bluetooth() {
   const [devices, setDevices] = createSignal<BluetoothDevice[]>([]);
@@ -22,22 +23,10 @@ export function Bluetooth() {
   };
 
   return (
-    <HoverPanel
+    <Panel
       title="Bluetooth"
       onOpen={load}
-      label={
-        <button
-          type="button"
-          class="hit-area group flex cursor-pointer"
-          onClick={() =>
-            openBluetoothSettings().catch((error) => console.error('Cannot open settings:', error))
-          }
-        >
-          <span class="hover-circle">
-            <BluetoothIcon size={14} class="text-ctp-blue accent-icons:text-accent" />
-          </span>
-        </button>
-      }
+      label={<BluetoothIcon size={14} class="text-ctp-blue accent-icons:text-accent" />}
     >
       <For each={devices()}>
         {(device) => (
@@ -50,6 +39,13 @@ export function Bluetooth() {
       <Show when={status()}>
         <span class="text-ctp-subtext0">{status()}</span>
       </Show>
-    </HoverPanel>
+      <ActionButton
+        onClick={() =>
+          openBluetoothSettings().catch((error) => console.error('Cannot open settings:', error))
+        }
+      >
+        Bluetooth settings
+      </ActionButton>
+    </Panel>
   );
 }

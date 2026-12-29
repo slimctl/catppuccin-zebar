@@ -2,8 +2,9 @@ import Terminal from '@lucide/solid/icons/terminal';
 import { createSignal, For, onCleanup, Show } from 'solid-js';
 import { isVisible } from '../state/preferences';
 import { formatGigabytes } from '../utils/format';
-import { distroUsage, listDistros } from '../zebar/wsl';
-import { Detail, HoverPanel } from './HoverPanel';
+import { distroUsage, listDistros, openTerminal } from '../zebar/wsl';
+import { Detail, Panel } from './Panel';
+import { ActionButton } from './ui/ActionButton';
 
 const REFRESH_MS = 30_000;
 
@@ -45,6 +46,9 @@ export function Wsl() {
     return others.length ? `${others.length + 1} running` : first.name;
   };
 
+  const open = (name: string) =>
+    openTerminal(name).catch((error) => console.error('Cannot open a terminal:', error));
+
   const memory = (name: string) => {
     const value = usage()[name]?.memory;
     return value ? `${formatGigabytes(value.used)} / ${formatGigabytes(value.total)} GB` : '…';
@@ -56,7 +60,7 @@ export function Wsl() {
 
   return (
     <Show when={distros().length > 0}>
-      <HoverPanel
+      <Panel
         title="WSL"
         onOpen={loadUsage}
         label={
@@ -70,7 +74,8 @@ export function Wsl() {
               }
             />
             <Show when={isVisible('wsl.status')}>
-              <span class="max-w-24 truncate">{status()}</span>
+              {/* A narrow screen has no room for the name, which the panel shows too. */}
+              <span class="hidden max-w-24 truncate 2xl:inline">{status()}</span>
             </Show>
           </>
         }
@@ -83,10 +88,12 @@ export function Wsl() {
                 <Detail label="Memory" value={memory(distro.name)} />
                 <Detail label="Disk used" value={disk(distro.name)} />
               </Show>
+              {/* Opening a stopped distribution starts it. */}
+              <ActionButton onClick={() => open(distro.name)}>Open terminal</ActionButton>
             </>
           )}
         </For>
-      </HoverPanel>
+      </Panel>
     </Show>
   );
 }

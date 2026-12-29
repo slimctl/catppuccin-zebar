@@ -3,7 +3,7 @@ import { createEffect, createSignal } from 'solid-js';
 import pack from '../../zpack.json';
 import { memoryFootprint } from '../zebar/footprint';
 import { openRepository } from '../zebar/links';
-import { Detail } from './HoverPanel';
+import { Detail } from './Panel';
 
 export function About(props: { shown: boolean }) {
   const [memory, setMemory] = createSignal('…');

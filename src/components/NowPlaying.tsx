@@ -27,33 +27,35 @@ export function NowPlaying(props: { media: NonNullable<Output['media']> }) {
             </span>
           </button>
         </Show>
-        <button
-          type="button"
-          class="group flex cursor-pointer items-center gap-2"
-          title="Play or pause"
-          onClick={() => props.media.togglePlayPause()}
-        >
-          <span class="hover-circle">
+        {/* The title and time belong to this button, so they light up with the icon. The margin
+            gives the highlight room without moving anything. */}
+        <span class="-mx-1.5 flex">
+          <button
+            type="button"
+            class="flex h-5.5 cursor-pointer items-center gap-2 rounded-full px-1.5 transition-colors hover:bg-ctp-surface0"
+            title="Play or pause"
+            onClick={() => props.media.togglePlayPause()}
+          >
             <Show
               when={session()?.isPlaying}
               fallback={<Play size={14} class="text-ctp-mauve accent-icons:text-accent" />}
             >
               <Pause size={14} class="text-ctp-mauve accent-icons:text-accent" />
             </Show>
-          </span>
-          <Show when={isVisible('media.title')}>
-            <span class="max-w-32 truncate min-[1360px]:max-w-48 2xl:max-w-64">
-              {session()?.title}
-            </span>
-          </Show>
-          <Show when={isVisible('media.time') && session()?.endTime}>
-            {(endTime) => (
-              <span class="hidden text-ctp-subtext0 tabular-nums xl:inline">
-                {formatTime(position())} / {formatTime(endTime())}
+            <Show when={isVisible('media.title')}>
+              <span class="max-w-32 truncate min-[1360px]:max-w-48 2xl:max-w-64">
+                {session()?.title}
               </span>
-            )}
-          </Show>
-        </button>
+            </Show>
+            <Show when={isVisible('media.time') && session()?.endTime}>
+              {(endTime) => (
+                <span class="hidden text-ctp-subtext0 tabular-nums xl:inline">
+                  {formatTime(position())} / {formatTime(endTime())}
+                </span>
+              )}
+            </Show>
+          </button>
+        </span>
         <Show when={isVisible('media.skip')}>
           <button
             type="button"

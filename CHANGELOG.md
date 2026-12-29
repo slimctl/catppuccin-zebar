@@ -12,18 +12,24 @@ behavior can still change.
 
 - A forecast for the next four days when you hover the weather.
 - The memory panel shows the three apps that use the most memory.
+- An "Open terminal" button in the WSL panel. Below 1536 pixels the bar shows the WSL icon without
+  the name.
 - Your own date and time format, under Widgets, Date and time (before: Clock).
-- Below 1536 pixels, the keyboard shows its icon only, with the layout in a hover panel.
+- Below 1536 pixels, the keyboard shows its icon only, with the layout in a panel.
 
 ### Fixed
 
-- Hover panels open centered under their item instead of hanging to its left.
+- Panels open centered under their item instead of hanging to its left.
 - The right side no longer covers the clock on narrower screens: the middle moves over, and
-  network speeds show only in the hover panel below 1536 pixels. Long song titles are cut sooner
+  network speeds show only in the panel below 1536 pixels. Long song titles are cut sooner
   below 1360 pixels, and below 1536 the network icon can't be switched off.
 
 ### Changed
 
+- Panels open on click instead of hover, and while one is open, pointing at another item switches
+  to it. Network and Bluetooth settings and mute are buttons in their panels; icons no longer do
+  something else when clicked.
+- Hovering or opening an item highlights all of it, not only its icon.
 - A widget's parts are switched on and off with switches instead of pill buttons, and are dimmed
   while their widget is hidden.
 - The widget list follows the order of the bar, and says "Now playing" and "Memory".

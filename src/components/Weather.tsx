@@ -12,7 +12,7 @@ import { createSignal, For, Show } from 'solid-js';
 import { isVisible } from '../state/preferences';
 import { forecastUrl, toForecast, weekday } from '../utils/forecast';
 import type { Output } from '../zebar/providers';
-import { Detail, HoverPanel } from './HoverPanel';
+import { Detail, Panel } from './Panel';
 
 type WeatherOutput = NonNullable<Output['weather']>;
 
@@ -79,7 +79,7 @@ export function Weather(props: {
   };
 
   return (
-    <HoverPanel
+    <Panel
       title="Weather"
       onOpen={loadForecast}
       label={
@@ -100,6 +100,6 @@ export function Weather(props: {
           <For each={forecast()}>{(day) => <Day day={day} />}</For>
         </div>
       </Show>
-    </HoverPanel>
+    </Panel>
   );
 }

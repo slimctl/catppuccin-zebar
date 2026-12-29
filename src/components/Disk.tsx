@@ -5,7 +5,7 @@ import { mainDisk } from '../utils/disk';
 import { formatGigabytes } from '../utils/format';
 import { diskLevel } from '../utils/warning';
 import type { Output } from '../zebar/providers';
-import { Detail, HoverPanel } from './HoverPanel';
+import { Detail, Panel } from './Panel';
 import { Stat } from './ui/Stat';
 
 type Drive = NonNullable<Output['disk']>['disks'][number];
@@ -17,7 +17,7 @@ export function Disk(props: { disks: Drive[] }) {
   return (
     <Show when={mainDisk(props.disks)}>
       {(main) => (
-        <HoverPanel
+        <Panel
           title="Disk space"
           label={
             <Stat
@@ -36,7 +36,7 @@ export function Disk(props: { disks: Drive[] }) {
               />
             )}
           </For>
-        </HoverPanel>
+        </Panel>
       )}
     </Show>
   );

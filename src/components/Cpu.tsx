@@ -3,12 +3,12 @@ import { Show } from 'solid-js';
 import { isVisible } from '../state/preferences';
 import { usageLevel } from '../utils/warning';
 import type { Output } from '../zebar/providers';
-import { Detail, HoverPanel } from './HoverPanel';
+import { Detail, Panel } from './Panel';
 import { Stat } from './ui/Stat';
 
 export function Cpu(props: { cpu: NonNullable<Output['cpu']> }) {
   return (
-    <HoverPanel
+    <Panel
       title="CPU"
       label={
         <Stat
@@ -26,6 +26,6 @@ export function Cpu(props: { cpu: NonNullable<Output['cpu']> }) {
       </Show>
       <Detail label="Cores" value={String(props.cpu.physicalCoreCount)} />
       <Detail label="Threads" value={String(props.cpu.logicalCoreCount)} />
-    </HoverPanel>
+    </Panel>
   );
 }

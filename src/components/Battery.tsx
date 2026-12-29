@@ -5,7 +5,7 @@ import { isVisible } from '../state/preferences';
 import { formatDuration } from '../utils/format';
 import { batteryLevel } from '../utils/warning';
 import type { Output } from '../zebar/providers';
-import { Detail, HoverPanel } from './HoverPanel';
+import { Detail, Panel } from './Panel';
 import { Stat } from './ui/Stat';
 
 type Status = NonNullable<Output['battery']>;
@@ -32,7 +32,7 @@ export function Battery(props: { battery: NonNullable<Output['battery']> }) {
   };
 
   return (
-    <HoverPanel
+    <Panel
       title="Battery"
       label={
         <Stat
@@ -45,6 +45,6 @@ export function Battery(props: { battery: NonNullable<Output['battery']> }) {
     >
       <Detail label="Status" value={batteryStatus(props.battery)} />
       <Detail label="Health" value={`${Math.round(props.battery.healthPercent)}%`} />
-    </HoverPanel>
+    </Panel>
   );
 }

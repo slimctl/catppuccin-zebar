@@ -3,7 +3,7 @@ import { Show } from 'solid-js';
 import { isVisible } from '../state/preferences';
 import { isNarrow } from '../state/screen';
 import { cleanText } from '../utils/format';
-import { Detail, HoverPanel } from './HoverPanel';
+import { Detail, Panel } from './Panel';
 
 const Icon = () => <KeyboardIcon size={14} class="text-ctp-lavender accent-icons:text-accent" />;
 
@@ -19,9 +19,9 @@ export function Keyboard(props: { layout: string }) {
         </span>
       }
     >
-      <HoverPanel title="Keyboard" label={<Icon />}>
+      <Panel title="Keyboard" label={<Icon />}>
         <Detail label="Layout" value={cleanText(props.layout)} />
-      </HoverPanel>
+      </Panel>
     </Show>
   );
 }

@@ -2,7 +2,7 @@ import { Show } from 'solid-js';
 import { dateFormat, isVisible, timeFormat } from '../state/preferences';
 import { formatDate, formatTime } from '../utils/clock';
 import { Calendar } from './Calendar';
-import { HoverPanel } from './HoverPanel';
+import { Panel } from './Panel';
 
 export function Clock(props: { now: number }) {
   const today = () => new Date(props.now);
@@ -10,7 +10,7 @@ export function Clock(props: { now: number }) {
 
   return (
     <Show when={isVisible('date.day') || isVisible('date.time')}>
-      <HoverPanel
+      <Panel
         title={month()}
         label={
           <time class="flex items-center gap-2">
@@ -27,7 +27,7 @@ export function Clock(props: { now: number }) {
         }
       >
         <Calendar today={today()} />
-      </HoverPanel>
+      </Panel>
     </Show>
   );
 }

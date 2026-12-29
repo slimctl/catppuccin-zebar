@@ -14,7 +14,8 @@ import { activeVpn, speed } from '../utils/network';
 import { iconClass, warningClass } from '../utils/warning';
 import { openNetworkSettings } from '../zebar/links';
 import type { Output } from '../zebar/providers';
-import { Detail, HoverPanel } from './HoverPanel';
+import { Detail, Panel } from './Panel';
+import { ActionButton } from './ui/ActionButton';
 
 function Speed(props: { icon: LucideIcon; bytes: number; connected: boolean }) {
   const Icon = dynamic(() => props.icon);
@@ -55,30 +56,18 @@ export function Network(props: {
   const signal = () => props.network.defaultGateway?.signalStrength;
 
   return (
-    <HoverPanel
+    <Panel
       title="Network"
       label={
         <>
           <Show when={isVisible('network.icon')}>
-            <button
-              type="button"
-              class="hit-area group flex cursor-pointer"
-              onClick={() =>
-                openNetworkSettings(connection()?.type === 'ethernet').catch((error) =>
-                  console.error('Cannot open settings:', error),
-                )
-              }
-            >
-              <span class="hover-circle">
-                <Icon
-                  size={14}
-                  class={iconClass(
-                    connection() ? null : 'critical',
-                    'text-ctp-blue accent-icons:text-accent',
-                  )}
-                />
-              </span>
-            </button>
+            <Icon
+              size={14}
+              class={iconClass(
+                connection() ? null : 'critical',
+                'text-ctp-blue accent-icons:text-accent',
+              )}
+            />
           </Show>
           <Show when={isVisible('network.name')}>
             <span class="hidden 2xl:inline">{props.network.defaultGateway?.ssid}</span>
@@ -143,6 +132,15 @@ export function Network(props: {
           </>
         )}
       </Show>
-    </HoverPanel>
+      <ActionButton
+        onClick={() =>
+          openNetworkSettings(connection()?.type === 'ethernet').catch((error) =>
+            console.error('Cannot open settings:', error),
+          )
+        }
+      >
+        Network settings
+      </ActionButton>
+    </Panel>
   );
 }

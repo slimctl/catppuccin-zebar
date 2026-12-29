@@ -5,7 +5,8 @@ import { dynamic } from '@solidjs/web';
 import { Show } from 'solid-js';
 import { isVisible } from '../state/preferences';
 import type { Output } from '../zebar/providers';
-import { HoverPanel } from './HoverPanel';
+import { Panel } from './Panel';
+import { ActionButton } from './ui/ActionButton';
 
 const STEP = 2;
 
@@ -27,29 +28,21 @@ export function Volume(props: {
   };
 
   return (
-    <HoverPanel
+    <Panel
       title="Volume"
       onWheel={onWheel}
       label={
-        <button
-          type="button"
-          class="hit-area group flex cursor-pointer items-center gap-1.5"
-          onClick={() => props.audio.setMute(!props.device.isMuted)}
-        >
-          <span class="hover-circle">
-            <Icon
-              size={14}
-              class={
-                props.device.isMuted
-                  ? 'text-ctp-overlay1'
-                  : 'text-ctp-pink accent-icons:text-accent'
-              }
-            />
-          </span>
+        <span class="flex items-center gap-1.5">
+          <Icon
+            size={14}
+            class={
+              props.device.isMuted ? 'text-ctp-overlay1' : 'text-ctp-pink accent-icons:text-accent'
+            }
+          />
           <Show when={isVisible('volume.percent')}>
             <span class="min-w-[3ch] tabular-nums">{Math.round(props.device.volume)}%</span>
           </Show>
-        </button>
+        </span>
       }
     >
       <span class="truncate">{props.device.name}</span>
@@ -63,6 +56,9 @@ export function Volume(props: {
         value={props.device.volume}
         onInput={(event) => props.audio.setVolume(event.currentTarget.valueAsNumber)}
       />
-    </HoverPanel>
+      <ActionButton onClick={() => props.audio.setMute(!props.device.isMuted)}>
+        {props.device.isMuted ? 'Unmute' : 'Mute'}
+      </ActionButton>
+    </Panel>
   );
 }

@@ -69,7 +69,8 @@ export function App() {
         </div>
       </div>
       <div class="flex gap-2 justify-self-end">
-        <div class="pill empty:hidden">
+        {/* A circle on narrow screens, where only the icon shows. */}
+        <div class="pill empty:hidden max-2xl:w-7 max-2xl:justify-center max-2xl:px-0">
           <Show when={isVisible('wsl')}>
             <Wsl />
           </Show>

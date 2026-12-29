@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as zebar from 'zebar';
 import { allowed } from './allowed.test-helper';
-import { distroUsage, listDistros } from './wsl';
+import { distroUsage, listDistros, openTerminal } from './wsl';
 
 vi.mock('zebar', () => ({ shellExec: vi.fn() }));
 
@@ -34,11 +34,12 @@ describe('permissions', () => {
     exec.mockResolvedValue(reply(0, ''));
     await listDistros();
     await distroUsage('Ubuntu-26.04');
+    await openTerminal('Ubuntu-26.04');
 
     for (const [program, args] of exec.mock.calls) {
       expect(allowed(program, [args].flat().join(' '))).toBe(true);
     }
-    expect(exec).toHaveBeenCalledTimes(4);
+    expect(exec).toHaveBeenCalledTimes(5);
   });
 
   it('allow nothing else', () => {
@@ -46,5 +47,7 @@ describe('permissions', () => {
     expect(allowed('wsl.exe', '-d Ubuntu -e cat /proc/meminfo /etc/shadow')).toBe(false);
     expect(allowed('wsl.exe', '--shutdown')).toBe(false);
     expect(allowed('powershell.exe', '--list --quiet')).toBe(false);
+    expect(allowed('wt.exe', 'cmd.exe /c calc')).toBe(false);
+    expect(allowed('wt.exe', 'wsl.exe -d Ubuntu --cd ~ ; cmd.exe')).toBe(false);
   });
 });
