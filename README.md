@@ -30,6 +30,10 @@ With accent colored icons, in blue, green, peach and pink (14 accents to choose 
 
 ![Pink accent](docs/accent-pink.png)
 
+CPU, memory, disk and WSL can be named with text instead of icons:
+
+![The bar with text stats](docs/stats-text.png)
+
 Click an item for its details:
 
 <p align="center">
@@ -56,7 +60,8 @@ Choose the theme, and which widgets and parts to show:
   battery, with details on click
 - **WSL:** which distributions run, their memory and disk use, and a button to open a terminal
 - **Settings:** show or hide each widget, all four flavors, accent color, colorful or accent icons,
-  filled or transparent background, and any installed font
+  icons or text for the stats, stacked network speeds, filled or transparent background, and any
+  installed font
 
 Hidden widgets don't collect data.
 
