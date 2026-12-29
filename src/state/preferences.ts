@@ -49,6 +49,11 @@ export const [timeFormat, setTimeFormat] = createPreference(
   'timePattern',
   (stored) => stored ?? DEFAULT_TIME_FORMAT,
 );
+/** Download above upload, which is narrow enough to show on any screen. */
+export const [stackedSpeeds, setStackedSpeeds] = createPreference(
+  'stackedSpeeds',
+  (stored) => stored === 'true',
+);
 const [hidden, setHidden] = createPreference('hidden', parseHidden);
 
 // A narrow screen has no Wi-Fi name or speeds, so the icon cannot be switched off there: the

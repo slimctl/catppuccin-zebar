@@ -9,7 +9,7 @@ import WifiOff from '@lucide/solid/icons/wifi-off';
 import WifiZero from '@lucide/solid/icons/wifi-zero';
 import { dynamic } from '@solidjs/web';
 import { Show } from 'solid-js';
-import { isVisible } from '../state/preferences';
+import { isVisible, stackedSpeeds } from '../state/preferences';
 import { activeVpn, speed } from '../utils/network';
 import { iconClass, warningClass } from '../utils/warning';
 import { openNetworkSettings } from '../zebar/links';
@@ -30,7 +30,7 @@ function Speed(props: { icon: LucideIcon; bytes: number; connected: boolean }) {
         { 'opacity-70 latte:opacity-100': props.connected && value().idle },
       ]}
     >
-      <Icon size={12} class="text-ctp-blue accent-icons:text-accent" />
+      <Icon size={stackedSpeeds() ? 10 : 12} class="text-ctp-blue accent-icons:text-accent" />
       {/* Room for the longest usual value, so that the items around it stay where they are. */}
       <span class="min-w-[9ch] text-left">{value().text}</span>
     </span>
@@ -75,7 +75,15 @@ export function Network(props: {
           </Show>
           <Show when={props.network.traffic}>
             {(traffic) => (
-              <span class="hidden items-center gap-2 tabular-nums 2xl:flex">
+              // Side by side they only fit on a wide screen.
+              <span
+                class={[
+                  'tabular-nums',
+                  stackedSpeeds()
+                    ? 'flex flex-col text-[10px] leading-[11px]'
+                    : 'hidden items-center gap-2 2xl:flex',
+                ]}
+              >
                 <Show when={isVisible('network.download')}>
                   <Speed
                     icon={ArrowDown}
@@ -103,7 +111,7 @@ export function Network(props: {
               {(ssid) => <Detail label="Wi-Fi" value={ssid()} />}
             </Show>
             <Detail label="Adapter" value={active().friendlyName ?? active().name} />
-            {/* The bar itself leaves the speeds out on narrow screens. */}
+            {/* The bar leaves the speeds out on narrow screens, unless they are stacked. */}
             <Show when={props.network.traffic}>
               {(traffic) => (
                 <>

@@ -7,6 +7,7 @@ import { CitySearch } from './CitySearch';
 import { ClockFormats } from './ClockFormats';
 import { ExitButton } from './ExitButton';
 import { FeedbackButton } from './FeedbackButton';
+import { SpeedLayout } from './SpeedLayout';
 import { ThemeOptions } from './ThemeOptions';
 import { closeOnOutside } from './ui/dismiss';
 import { WidgetSettings } from './WidgetSettings';
@@ -95,6 +96,9 @@ export function SettingsMenu() {
                 <WidgetSettings widget={widget}>
                   <Show when={widget === 'date'}>
                     <ClockFormats />
+                  </Show>
+                  <Show when={widget === 'network'}>
+                    <SpeedLayout />
                   </Show>
                   <Show when={widget === 'weather'}>
                     <CitySearch />
