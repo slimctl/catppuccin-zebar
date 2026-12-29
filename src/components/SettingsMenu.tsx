@@ -115,7 +115,7 @@ export function SettingsMenu() {
         </div>
 
         <div class={page('about')}>
-          <About />
+          <About shown={open() && tab() === 'about'} />
         </div>
 
         <div class="flex gap-2">

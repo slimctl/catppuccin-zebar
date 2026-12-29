@@ -20,6 +20,10 @@
       "privileges": {
         "shellCommands": [
           {
+            "program": "powershell.exe",
+            "argsRegex": "^-NoProfile -Command \\$all = Get-CimInstance Win32_Process; \\$ids = @\\(\\$all \\| Where-Object Name -eq 'zebar\\.exe' \\| ForEach-Object ProcessId\\); do \\{ \\$new = @\\(\\$all \\| Where-Object \\{ \\$ids -contains \\$_\\.ParentProcessId -and \\$ids -notcontains \\$_\\.ProcessId -and \\$_\\.ProcessId -ne \\$PID \\} \\| ForEach-Object ProcessId\\); \\$ids \\+= \\$new \\} while \\(\\$new\\); \\(\\$all \\| Where-Object \\{ \\$ids -contains \\$_\\.ProcessId \\} \\| Measure-Object PrivatePageCount -Sum\\)\\.Sum$"
+          },
+          {
             "program": "rundll32.exe",
             "argsRegex": "^url\\.dll,FileProtocolHandler https://github\\.com/slimctl/catppuccin-zebar(/issues/new/choose)?$"
           },
