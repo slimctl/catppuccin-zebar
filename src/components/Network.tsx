@@ -12,6 +12,7 @@ import { Show } from 'solid-js';
 import { isVisible } from '../state/preferences';
 import { activeVpn, speed } from '../utils/network';
 import { iconClass, warningClass } from '../utils/warning';
+import { openNetworkSettings } from '../zebar/links';
 import type { Output } from '../zebar/providers';
 import { Detail, HoverPanel } from './HoverPanel';
 
@@ -59,13 +60,25 @@ export function Network(props: {
       label={
         <>
           <Show when={isVisible('network.icon')}>
-            <Icon
-              size={14}
-              class={iconClass(
-                connection() ? null : 'critical',
-                'text-ctp-blue accent-icons:text-accent',
-              )}
-            />
+            <button
+              type="button"
+              class="hit-area group flex cursor-pointer"
+              onClick={() =>
+                openNetworkSettings(connection()?.type === 'ethernet').catch((error) =>
+                  console.error('Cannot open settings:', error),
+                )
+              }
+            >
+              <span class="hover-circle">
+                <Icon
+                  size={14}
+                  class={iconClass(
+                    connection() ? null : 'critical',
+                    'text-ctp-blue accent-icons:text-accent',
+                  )}
+                />
+              </span>
+            </button>
           </Show>
           <Show when={isVisible('network.name')}>
             <span class="hidden 2xl:inline">{props.network.defaultGateway?.ssid}</span>

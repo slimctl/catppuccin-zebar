@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import * as zebar from 'zebar';
 import { allowed } from './allowed.test-helper';
-import { openBluetoothSettings, openFeedback, openRepository } from './links';
+import { openBluetoothSettings, openFeedback, openNetworkSettings, openRepository } from './links';
 
 vi.mock('zebar', () => ({ shellExec: vi.fn() }));
 
@@ -12,9 +12,11 @@ describe('links', () => {
     openRepository();
     openFeedback();
     openBluetoothSettings();
+    openNetworkSettings(true);
+    openNetworkSettings(false);
 
     const calls = vi.mocked(zebar.shellExec).mock.calls;
-    expect(calls).toHaveLength(3);
+    expect(calls).toHaveLength(5);
     for (const [program, args] of calls) {
       expect(allowed(program, [args].flat().join(' '))).toBe(true);
     }

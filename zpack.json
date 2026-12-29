@@ -21,7 +21,7 @@
         "shellCommands": [
           {
             "program": "rundll32.exe",
-            "argsRegex": "^url\\.dll,FileProtocolHandler ms-settings:bluetooth$"
+            "argsRegex": "^url\\.dll,FileProtocolHandler ms-settings:(bluetooth|network-wifi|network-status)$"
           },
           {
             "program": "powershell.exe",
