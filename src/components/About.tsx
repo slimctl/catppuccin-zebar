@@ -1,5 +1,5 @@
 import Star from '@lucide/solid/icons/star';
-import { createEffect, createSignal } from 'solid-js';
+import { createEffect, createSignal, Show } from 'solid-js';
 import pack from '../../zpack.json';
 import { memoryFootprint } from '../zebar/footprint';
 import { openRepository } from '../zebar/links';
@@ -19,11 +19,12 @@ export function About(props: { shown: boolean }) {
     }
   };
 
-  // Only measured when you look, as it starts PowerShell.
+  // A number for developing the bar, so installed packs leave it out. Only measured when you look,
+  // as it starts PowerShell.
   createEffect(
     () => props.shown,
     (shown) => {
-      if (shown) measure();
+      if (shown && import.meta.env.DEV) measure();
     },
   );
 
@@ -32,7 +33,9 @@ export function About(props: { shown: boolean }) {
       <p class="whitespace-normal text-ctp-subtext0">{pack.description}</p>
       <div class="flex flex-col gap-1">
         <Detail label="Version" value={pack.version} />
-        <Detail label="Memory used" value={memory()} />
+        <Show when={import.meta.env.DEV}>
+          <Detail label="Memory used" value={memory()} />
+        </Show>
         <Detail label="Author" value="slimctl" />
         <Detail label="License" value="GPL-3.0" />
         <Detail label="Built with" value="Zebar, Solid, Lucide" />

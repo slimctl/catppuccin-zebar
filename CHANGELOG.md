@@ -33,6 +33,7 @@ behavior can still change.
 
 ### Changed
 
+- The About tab shows the bar's memory use only while developing it, in `npm run dev`.
 - Panels open on click instead of hover, and while one is open, pointing at another item switches
   to it. Network and Bluetooth settings and mute are buttons in their panels; icons no longer do
   something else when clicked.

@@ -114,7 +114,7 @@ to end. These are all of them:
 | Program          | What it does                                                                                    | When                           |
 | ---------------- | ----------------------------------------------------------------------------------------------- | ------------------------------ |
 | `powershell.exe` | Lists connected Bluetooth devices and their battery ([script](src/zebar/scripts/bluetooth.ps1)) | Opening the Bluetooth panel    |
-| `powershell.exe` | Adds up the memory used by Zebar ([script](src/zebar/scripts/footprint.ps1))                    | Opening the About tab          |
+| `powershell.exe` | Adds up the memory used by Zebar ([script](src/zebar/scripts/footprint.ps1))                    | About tab, in `npm run dev`    |
 | `powershell.exe` | Lists the installed fonts ([script](src/zebar/scripts/fonts.ps1))                               | Searching for a font           |
 | `wt.exe`         | Opens a Windows Terminal window in a WSL distribution                                           | Open terminal button           |
 | `powershell.exe` | Lists the apps that use the most memory ([script](src/zebar/scripts/memory.ps1))                | Opening the memory panel       |
