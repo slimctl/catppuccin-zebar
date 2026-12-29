@@ -1,10 +1,8 @@
-import { createSignal, For, onCleanup, Show } from 'solid-js';
+import { createSignal, For, onCleanup } from 'solid-js';
 import { city, setCity } from '../state/preferences';
 import { type City, searchUrl, toResults } from '../utils/location';
-import { MenuOption } from './MenuOption';
 import { ResultButton } from './ui/ResultButton';
-import { Section } from './ui/Section';
-import { TextInput } from './ui/TextInput';
+import { SearchBox } from './ui/SearchBox';
 
 // How long typing has to pause before searching.
 const TYPING_PAUSE_MS = 500;
@@ -13,7 +11,7 @@ const TYPING_PAUSE_MS = 500;
 export function CitySearch() {
   const [results, setResults] = createSignal<ReturnType<typeof toResults>>([]);
   const [message, setMessage] = createSignal('');
-  let input: HTMLInputElement | undefined;
+  const [query, setQuery] = createSignal('');
 
   let timer: ReturnType<typeof setTimeout> | undefined;
   // Counts searches, so that a slow answer to an older one is ignored.
@@ -30,14 +28,14 @@ export function CitySearch() {
 
   const search = async () => {
     reset();
-    const query = input?.value.trim() ?? '';
+    const name = query().trim();
     // Open-Meteo finds nothing for a single letter.
-    if (query.length < 2) return;
+    if (name.length < 2) return;
 
     const id = latest;
     setMessage('Searching…');
     try {
-      const response = await fetch(searchUrl(query));
+      const response = await fetch(searchUrl(name));
       if (!response.ok) throw new Error(`City search failed: ${response.status}`);
       const found = toResults(await response.json());
       if (id !== latest) return;
@@ -49,51 +47,39 @@ export function CitySearch() {
     }
   };
 
-  const onInput = () => {
+  const onQuery = (next: string) => {
+    setQuery(next);
     reset();
     timer = setTimeout(search, TYPING_PAUSE_MS);
-  };
-
-  // Enter searches without waiting.
-  const onSubmit = (event: SubmitEvent) => {
-    event.preventDefault();
-    search();
   };
 
   const choose = (next: City | null) => {
     setCity(next);
     reset();
-    if (input) input.value = '';
+    setQuery('');
   };
 
   return (
-    <Section
+    <SearchBox
       title={
         <>
           Weather city: <span class="text-ctp-text">{city()?.name ?? 'Automatic'}</span>
         </>
       }
+      placeholder="Search a city"
+      query={query()}
+      onQuery={onQuery}
+      // Enter searches without waiting.
+      onSubmit={search}
+      onReset={city() ? () => choose(null) : undefined}
+      resetLabel="Automatic"
+      message={message()}
     >
-      <form class="flex gap-1" onSubmit={onSubmit}>
-        <TextInput
-          ref={(element) => (input = element)}
-          placeholder="Search a city"
-          onInput={onInput}
-        />
-        <Show when={city()}>
-          <MenuOption active={false} onClick={() => choose(null)}>
-            Automatic
-          </MenuOption>
-        </Show>
-      </form>
       <For each={results()}>
         {(result) => (
           <ResultButton onClick={() => choose(result.city)}>{result.label}</ResultButton>
         )}
       </For>
-      <Show when={message()}>
-        <p class="text-ctp-subtext0">{message()}</p>
-      </Show>
-    </Section>
+    </SearchBox>
   );
 }

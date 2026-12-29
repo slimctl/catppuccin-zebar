@@ -11,24 +11,14 @@ import {
 } from '../state/preferences';
 import { ACCENTS, accentColor, BACKGROUNDS, FLAVORS, ICON_COLORS } from '../utils/theme';
 import { FontSearch } from './FontSearch';
-import { MenuOption } from './MenuOption';
+import { Choices } from './ui/Choices';
 import { Section } from './ui/Section';
 
-/** Flavor, accent, icon color and background choices. */
+/** Flavor, accent, icon color, background and font choices. */
 export function ThemeOptions() {
   return (
     <>
-      <Section title="Flavor">
-        <div class="flex flex-wrap gap-1">
-          <For each={FLAVORS}>
-            {(name) => (
-              <MenuOption active={flavor() === name} onClick={() => setFlavor(name)}>
-                <span class="capitalize">{name}</span>
-              </MenuOption>
-            )}
-          </For>
-        </div>
-      </Section>
+      <Choices title="Flavor" options={FLAVORS} value={flavor()} onChoose={setFlavor} />
       <Section
         title={
           <>
@@ -53,28 +43,13 @@ export function ThemeOptions() {
           </For>
         </div>
       </Section>
-      <Section title="Icons">
-        <div class="flex gap-1">
-          <For each={ICON_COLORS}>
-            {(name) => (
-              <MenuOption active={iconColors() === name} onClick={() => setIconColors(name)}>
-                <span class="capitalize">{name}</span>
-              </MenuOption>
-            )}
-          </For>
-        </div>
-      </Section>
-      <Section title="Background">
-        <div class="flex gap-1">
-          <For each={BACKGROUNDS}>
-            {(name) => (
-              <MenuOption active={background() === name} onClick={() => setBackground(name)}>
-                <span class="capitalize">{name}</span>
-              </MenuOption>
-            )}
-          </For>
-        </div>
-      </Section>
+      <Choices title="Icons" options={ICON_COLORS} value={iconColors()} onChoose={setIconColors} />
+      <Choices
+        title="Background"
+        options={BACKGROUNDS}
+        value={background()}
+        onChoose={setBackground}
+      />
       <FontSearch />
     </>
   );

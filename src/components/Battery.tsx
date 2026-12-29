@@ -1,12 +1,12 @@
 import BatteryCharging from '@lucide/solid/icons/battery-charging';
 import BatteryMedium from '@lucide/solid/icons/battery-medium';
 import Plug from '@lucide/solid/icons/plug';
-import { Show } from 'solid-js';
 import { isVisible } from '../state/preferences';
 import { formatDuration } from '../utils/format';
-import { batteryLevel, iconClass, warningClass } from '../utils/warning';
+import { batteryLevel } from '../utils/warning';
 import type { Output } from '../zebar/providers';
 import { Detail, HoverPanel } from './HoverPanel';
+import { Stat } from './ui/Stat';
 
 type Status = NonNullable<Output['battery']>;
 
@@ -26,32 +26,21 @@ export function Battery(props: { battery: NonNullable<Output['battery']> }) {
     const { chargePercent, isCharging, state } = props.battery;
     return batteryLevel(chargePercent, isCharging || state === 'full');
   };
-  const color = () => iconClass(level(), 'text-ctp-flamingo accent-icons:text-accent');
+  const icon = () => {
+    if (props.battery.isCharging) return BatteryCharging;
+    return props.battery.state === 'full' ? Plug : BatteryMedium;
+  };
 
   return (
     <HoverPanel
       title="Battery"
       label={
-        <>
-          <Show
-            when={props.battery.isCharging}
-            fallback={
-              <Show
-                when={props.battery.state === 'full'}
-                fallback={<BatteryMedium size={14} class={color()} />}
-              >
-                <Plug size={14} class={color()} />
-              </Show>
-            }
-          >
-            <BatteryCharging size={14} class={color()} />
-          </Show>
-          <Show when={isVisible('battery.percent')}>
-            <span class={['min-w-[3ch] tabular-nums', warningClass(level())]}>
-              {Math.round(props.battery.chargePercent)}%
-            </span>
-          </Show>
-        </>
+        <Stat
+          icon={icon()}
+          color="text-ctp-flamingo"
+          level={level()}
+          value={isVisible('battery.percent') && `${Math.round(props.battery.chargePercent)}%`}
+        />
       }
     >
       <Detail label="Status" value={batteryStatus(props.battery)} />

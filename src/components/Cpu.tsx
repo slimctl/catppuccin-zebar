@@ -1,29 +1,22 @@
 import CpuIcon from '@lucide/solid/icons/cpu';
 import { Show } from 'solid-js';
 import { isVisible } from '../state/preferences';
-import { iconClass, usageLevel, warningClass } from '../utils/warning';
+import { usageLevel } from '../utils/warning';
 import type { Output } from '../zebar/providers';
 import { Detail, HoverPanel } from './HoverPanel';
+import { Stat } from './ui/Stat';
 
 export function Cpu(props: { cpu: NonNullable<Output['cpu']> }) {
   return (
     <HoverPanel
       title="CPU"
       label={
-        <>
-          <CpuIcon
-            size={14}
-            class={iconClass(
-              usageLevel(props.cpu.usage),
-              'text-ctp-mauve accent-icons:text-accent',
-            )}
-          />
-          <Show when={isVisible('cpu.percent')}>
-            <span class={['min-w-[3ch] tabular-nums', warningClass(usageLevel(props.cpu.usage))]}>
-              {Math.round(props.cpu.usage)}%
-            </span>
-          </Show>
-        </>
+        <Stat
+          icon={CpuIcon}
+          color="text-ctp-mauve"
+          level={usageLevel(props.cpu.usage)}
+          value={isVisible('cpu.percent') && `${Math.round(props.cpu.usage)}%`}
+        />
       }
     >
       <Detail label="Usage" value={`${Math.round(props.cpu.usage)}%`} />

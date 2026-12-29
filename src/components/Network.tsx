@@ -1,3 +1,4 @@
+import type { LucideIcon } from '@lucide/solid';
 import ArrowDown from '@lucide/solid/icons/arrow-down';
 import ArrowUp from '@lucide/solid/icons/arrow-up';
 import Cable from '@lucide/solid/icons/network';
@@ -13,6 +14,27 @@ import { activeVpn, speed } from '../utils/network';
 import { iconClass, warningClass } from '../utils/warning';
 import type { Output } from '../zebar/providers';
 import { Detail, HoverPanel } from './HoverPanel';
+
+/** A download or upload speed. */
+function Speed(props: { icon: LucideIcon; bytes: number; connected: boolean }) {
+  const Icon = dynamic(() => props.icon);
+  const value = () => speed(props.bytes);
+
+  return (
+    <span
+      class={[
+        'flex items-center gap-1',
+        // Red along with the network icon when there is no connection.
+        props.connected ? 'text-ctp-subtext1' : warningClass('critical'),
+        // Idle speeds are dimmed, but not while disconnected: the warning has to stay bright.
+        { 'opacity-70 latte:opacity-100': props.connected && value().idle },
+      ]}
+    >
+      <Icon size={12} class="text-ctp-blue accent-icons:text-accent" />
+      <span>{value().text}</span>
+    </span>
+  );
+}
 
 export function Network(props: {
   network: NonNullable<Output['network']>;
@@ -32,11 +54,6 @@ export function Network(props: {
 
   const connection = () => props.network.defaultInterface;
   const signal = () => props.network.defaultGateway?.signalStrength;
-
-  // The speeds turn red along with the icon when there is no connection.
-  const textColor = () => (connection() ? 'text-ctp-subtext1' : warningClass('critical'));
-  // Idle speeds are dimmed, but not while disconnected: the red warning has to stay bright.
-  const dimmed = (bytes: number) => !!connection() && speed(bytes).idle;
 
   return (
     <HoverPanel
@@ -59,28 +76,18 @@ export function Network(props: {
             {(traffic) => (
               <span class="flex items-center gap-2 tabular-nums">
                 <Show when={isVisible('network.download')}>
-                  <span
-                    class={[
-                      'flex items-center gap-1',
-                      textColor(),
-                      { 'opacity-70 latte:opacity-100': dimmed(traffic().received.bytes) },
-                    ]}
-                  >
-                    <ArrowDown size={12} class="text-ctp-blue accent-icons:text-accent" />
-                    <span>{speed(traffic().received.bytes).text}</span>
-                  </span>
+                  <Speed
+                    icon={ArrowDown}
+                    bytes={traffic().received.bytes}
+                    connected={!!connection()}
+                  />
                 </Show>
                 <Show when={isVisible('network.upload')}>
-                  <span
-                    class={[
-                      'flex items-center gap-1',
-                      textColor(),
-                      { 'opacity-70 latte:opacity-100': dimmed(traffic().transmitted.bytes) },
-                    ]}
-                  >
-                    <ArrowUp size={12} class="text-ctp-blue accent-icons:text-accent" />
-                    <span>{speed(traffic().transmitted.bytes).text}</span>
-                  </span>
+                  <Speed
+                    icon={ArrowUp}
+                    bytes={traffic().transmitted.bytes}
+                    connected={!!connection()}
+                  />
                 </Show>
               </span>
             )}

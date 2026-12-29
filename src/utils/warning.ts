@@ -1,5 +1,5 @@
 // When an icon and its number change color to get attention. Warm colors are kept for this.
-type Level = 'warning' | 'critical' | null;
+export type Level = 'warning' | 'critical' | null;
 
 /** For CPU and memory use. */
 export const usageLevel = (percent: number): Level => (percent > 90 ? 'warning' : null);

@@ -3,9 +3,10 @@ import { For, Show } from 'solid-js';
 import { isVisible } from '../state/preferences';
 import { mainDisk } from '../utils/disk';
 import { formatGigabytes } from '../utils/format';
-import { diskLevel, iconClass, warningClass } from '../utils/warning';
+import { diskLevel } from '../utils/warning';
 import type { Output } from '../zebar/providers';
 import { Detail, HoverPanel } from './HoverPanel';
+import { Stat } from './ui/Stat';
 
 type Drive = NonNullable<Output['disk']>['disks'][number];
 
@@ -19,15 +20,12 @@ export function Disk(props: { disks: Drive[] }) {
         <HoverPanel
           title="Disk space"
           label={
-            <>
-              <HardDrive
-                size={14}
-                class={iconClass(level(main()), 'text-ctp-teal accent-icons:text-accent')}
-              />
-              <Show when={isVisible('disk.free')}>
-                <span class={['tabular-nums', warningClass(level(main()))]}>{free(main())}</span>
-              </Show>
-            </>
+            <Stat
+              icon={HardDrive}
+              color="text-ctp-teal"
+              level={level(main())}
+              value={isVisible('disk.free') && free(main())}
+            />
           }
         >
           <For each={props.disks}>
