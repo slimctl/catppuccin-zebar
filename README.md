@@ -21,20 +21,13 @@ Hidden widgets don't collect data.
 
 - Windows with [Zebar](https://github.com/glzr-io/zebar/releases) 3.x
 - [GlazeWM](https://github.com/glzr-io/glazewm/releases) for the workspaces and tiling direction
-- [Node.js](https://nodejs.org) 22.12 or newer to build the bar
 
 ## Install
 
-```sh
-git clone https://github.com/slimctl/catppuccin-zebar.git
-cd catppuccin-zebar
-npm ci
-```
+The bar is in beta.
 
-**From WSL:** `npm run install:windows` builds the bar and copies it into your Zebar folder.
-
-**From Windows:** run `npm run build`, then copy `zpack.json` and the `dist` folder into
-`%USERPROFILE%\.glzr\zebar\catppuccin-zebar`.
+1. Download the zip from [Releases](https://github.com/slimctl/catppuccin-zebar/releases).
+2. Unzip it into `%USERPROFILE%\.glzr\zebar\catppuccin-zebar`.
 
 Restart Zebar. To open the bar every time Zebar starts, add it to
 `%USERPROFILE%\.glzr\zebar\settings.json`:
@@ -49,11 +42,14 @@ The bar is 40 pixels high. Set GlazeWM's `gaps.outer_gap.top` so windows don't c
 
 ## Development
 
-Development runs in WSL, with Zebar on the Windows host.
+Development runs in WSL, with Zebar on the Windows host, and needs
+[Node.js](https://nodejs.org) 22.12 or newer.
 
 ```sh
-npm run dev     # live reload inside Zebar
-npm run check   # lint, type check, tests and build
+npm ci
+npm run dev               # live reload inside Zebar
+npm run check             # lint, type check, tests and build
+npm run install:windows   # build and copy into your Zebar folder
 ```
 
 Restart Zebar after changing `zpack.json`.
@@ -63,16 +59,16 @@ Restart Zebar after changing `zpack.json`.
 Zebar lets a widget run only the commands listed in [`zpack.json`](zpack.json), matched from start
 to end. These are all of them:
 
-| Program | What it does | When |
-| --- | --- | --- |
+| Program          | What it does                                                                                    | When                        |
+| ---------------- | ----------------------------------------------------------------------------------------------- | --------------------------- |
 | `powershell.exe` | Lists connected Bluetooth devices and their battery ([script](src/zebar/scripts/bluetooth.ps1)) | Hovering the Bluetooth icon |
-| `powershell.exe` | Adds up the memory used by Zebar ([script](src/zebar/scripts/footprint.ps1)) | Opening the About tab |
-| `powershell.exe` | Lists the installed fonts ([script](src/zebar/scripts/fonts.ps1)) | Searching for a font |
-| `wsl.exe` | Lists distributions and which are running | Every 30 seconds |
-| `wsl.exe` | Reads a running distribution's memory and disk use | Hovering the WSL item |
-| `rundll32.exe` | Opens Windows' Bluetooth or network settings | Clicking those icons |
-| `rundll32.exe` | Opens this repository or its new issue page | Star and Feedback buttons |
-| `taskkill.exe` | Force-closes Zebar, and nothing else | Exit Zebar button |
+| `powershell.exe` | Adds up the memory used by Zebar ([script](src/zebar/scripts/footprint.ps1))                    | Opening the About tab       |
+| `powershell.exe` | Lists the installed fonts ([script](src/zebar/scripts/fonts.ps1))                               | Searching for a font        |
+| `wsl.exe`        | Lists distributions and which are running                                                       | Every 30 seconds            |
+| `wsl.exe`        | Reads a running distribution's memory and disk use                                              | Hovering the WSL item       |
+| `rundll32.exe`   | Opens Windows' Bluetooth or network settings                                                    | Clicking those icons        |
+| `rundll32.exe`   | Opens this repository or its new issue page                                                     | Star and Feedback buttons   |
+| `taskkill.exe`   | Force-closes Zebar, and nothing else                                                            | Exit Zebar button           |
 
 Some security tools watch `powershell.exe` and `rundll32.exe`.
 
