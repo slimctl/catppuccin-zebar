@@ -13,6 +13,7 @@ export function HoverPanel(
     title: string;
     label: JSX.Element;
     onWheel?: (event: WheelEvent) => void;
+    onOpen?: () => void;
   }>,
 ) {
   let root: HTMLSpanElement | undefined;
@@ -24,6 +25,7 @@ export function HoverPanel(
     const right = window.innerWidth - root.getBoundingClientRect().right;
     panel.style.right = `${Math.max(right, MARGIN)}px`;
     openPanel(id(), panel.offsetHeight + GAP);
+    props.onOpen?.();
   };
 
   const hide = (event: MouseEvent) => {

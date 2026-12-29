@@ -12,6 +12,7 @@ import { TilingDirection } from './components/TilingDirection';
 import { Volume } from './components/Volume';
 import { Weather } from './components/Weather';
 import { Workspaces } from './components/Workspaces';
+import { Wsl } from './components/Wsl';
 import { applyPreferences } from './state/apply';
 import { background, city, isVisible } from './state/preferences';
 import { partsOf } from './utils/settings';
@@ -61,6 +62,11 @@ export function App() {
         </div>
       </div>
       <div class="flex gap-2 justify-self-end">
+        <div class="pill empty:hidden">
+          <Show when={isVisible('wsl')}>
+            <Wsl />
+          </Show>
+        </div>
         {/* Controls. A group disappears when everything in it is hidden. */}
         <div class="pill gap-2.5 empty:hidden">
           <Show when={isVisible('keyboard') && output.keyboard}>
