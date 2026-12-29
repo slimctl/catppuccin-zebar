@@ -18,7 +18,7 @@ export function NowPlaying(props: { media: NonNullable<Output['media']> }) {
         <Show when={isVisible('media.skip')}>
           <button
             type="button"
-            class="group cursor-pointer text-ctp-mauve accent-icons:text-accent"
+            class="group cursor-pointer rounded-full text-ctp-mauve outline-offset-4 accent-icons:text-accent"
             title="Previous"
             onClick={() => props.media.previous()}
           >
@@ -59,7 +59,7 @@ export function NowPlaying(props: { media: NonNullable<Output['media']> }) {
         <Show when={isVisible('media.skip')}>
           <button
             type="button"
-            class="group cursor-pointer text-ctp-mauve accent-icons:text-accent"
+            class="group cursor-pointer rounded-full text-ctp-mauve outline-offset-4 accent-icons:text-accent"
             title="Next"
             onClick={() => props.media.next()}
           >

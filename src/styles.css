@@ -17,6 +17,11 @@
     background: transparent;
     user-select: none;
   }
+
+  /* The ring shown around what the keyboard is on, instead of the browser's white one. */
+  :focus-visible {
+    @apply outline-2 outline-accent;
+  }
 }
 
 @utility pill {

@@ -15,6 +15,7 @@ behavior can still change.
   shows them on narrow screens.
 - A **Stats** choice under Theme names CPU, memory, disk and WSL with small text instead of icons.
 - Each panel shows its item's icon next to the title.
+- The ring around a button reached with the keyboard is the accent color instead of white.
 - The memory panel shows the three apps that use the most memory.
 - An "Open terminal" button in the WSL panel. Below 1536 pixels the bar shows the WSL icon without
   the name.
