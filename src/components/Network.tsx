@@ -85,7 +85,7 @@ export function Network(props: {
           </Show>
           <Show when={props.network.traffic}>
             {(traffic) => (
-              <span class="flex items-center gap-2 tabular-nums">
+              <span class="hidden items-center gap-2 tabular-nums 2xl:flex">
                 <Show when={isVisible('network.download')}>
                   <Speed
                     icon={ArrowDown}
@@ -113,6 +113,15 @@ export function Network(props: {
               {(ssid) => <Detail label="Wi-Fi" value={ssid()} />}
             </Show>
             <Detail label="Adapter" value={active().friendlyName ?? active().name} />
+            {/* The bar itself leaves the speeds out on narrow screens. */}
+            <Show when={props.network.traffic}>
+              {(traffic) => (
+                <>
+                  <Detail label="Download" value={speed(traffic().received.bytes).text} />
+                  <Detail label="Upload" value={speed(traffic().transmitted.bytes).text} />
+                </>
+              )}
+            </Show>
             <Show
               when={activeVpn(props.network.interfaces)}
               fallback={<Detail label="VPN" value="Off" />}

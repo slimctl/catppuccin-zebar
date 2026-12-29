@@ -15,6 +15,9 @@ behavior can still change.
 ### Fixed
 
 - Hover panels open centered under their item instead of hanging to its left.
+- The right side no longer covers the clock on narrower screens: the middle moves over, and
+  network speeds show only in the hover panel below 1536 pixels. Long song titles are cut sooner
+  below 1360 pixels, and below 1536 the network icon can't be switched off.
 
 ### Changed
 

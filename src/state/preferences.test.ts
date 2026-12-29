@@ -70,6 +70,18 @@ describe('preferences', () => {
     expect((await load()).city()).toEqual(ghent);
   });
 
+  it('keeps the network icon on a narrow screen, where it is all the network shows', async () => {
+    storage.set('hidden', 'network.icon,network.name,network.download,network.upload');
+    Object.assign(browser, {
+      matchMedia: () => ({ matches: true, addEventListener: () => {} }),
+    });
+    const preferences = await load();
+    const { isShown } = await import('../utils/sources');
+
+    expect(preferences.isVisible('network.icon')).toBe(true);
+    expect(isShown('network', preferences.isVisible)).toBe(true);
+  });
+
   it('follows changes made by another monitor', async () => {
     const preferences = await load();
 

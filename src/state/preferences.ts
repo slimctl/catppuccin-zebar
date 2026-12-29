@@ -3,6 +3,7 @@ import { createSignal } from 'solid-js';
 import { parseCity } from '../utils/location';
 import { parseHidden, type Toggle, toggled } from '../utils/settings';
 import { parseAccent, parseBackground, parseFlavor, parseIconColors } from '../utils/theme';
+import { isNarrow } from './screen';
 
 const listeners = new AbortController();
 import.meta.hot?.dispose(() => listeners.abort());
@@ -40,5 +41,8 @@ export const [font, setFont] = createPreference('font', (stored) => stored ?? ''
 export const [city, setCity] = createPreference('city', parseCity, JSON.stringify);
 const [hidden, setHidden] = createPreference('hidden', parseHidden);
 
-export const isVisible = (key: Toggle) => !hidden().includes(key);
+// A narrow screen has no Wi-Fi name or speeds, so the icon cannot be switched off there: the
+// network panel could not be opened.
+export const isLocked = (key: Toggle) => key === 'network.icon' && isNarrow();
+export const isVisible = (key: Toggle) => isLocked(key) || !hidden().includes(key);
 export const toggle = (key: Toggle) => setHidden(toggled(hidden(), key));

@@ -42,7 +42,9 @@ export function NowPlaying(props: { media: NonNullable<Output['media']> }) {
             </Show>
           </span>
           <Show when={isVisible('media.title')}>
-            <span class="max-w-32 truncate xl:max-w-48 2xl:max-w-64">{session()?.title}</span>
+            <span class="max-w-32 truncate min-[1360px]:max-w-48 2xl:max-w-64">
+              {session()?.title}
+            </span>
           </Show>
           <Show when={isVisible('media.time') && session()?.endTime}>
             {(endTime) => (

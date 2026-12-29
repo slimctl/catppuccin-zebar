@@ -1,7 +1,7 @@
 import ChevronRight from '@lucide/solid/icons/chevron-right';
 import type { JSX } from '@solidjs/web';
 import { For, type ParentProps, Show } from 'solid-js';
-import { isVisible, toggle } from '../state/preferences';
+import { isLocked, isVisible, toggle } from '../state/preferences';
 import { partsOf, WIDGETS, type WidgetKey } from '../utils/settings';
 import { Switch } from './ui/Switch';
 
@@ -44,10 +44,10 @@ export function WidgetSettings(props: ParentProps<{ widget: WidgetKey }>): JSX.E
                   <button
                     type="button"
                     class="flex h-6 items-center justify-between text-ctp-subtext0 enabled:cursor-pointer enabled:hover:text-accent disabled:opacity-40"
-                    disabled={!isVisible(props.widget)}
+                    disabled={!isVisible(props.widget) || isLocked(part.key)}
                     onClick={() => toggle(part.key)}
                   >
-                    {part.label}
+                    {isLocked(part.key) ? `${part.label} (always on here)` : part.label}
                     <Switch on={isVisible(part.key)} />
                   </button>
                 )}
