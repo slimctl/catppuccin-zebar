@@ -30,8 +30,19 @@ With accent colored icons, in blue, green, peach and pink (14 accents to choose 
 
 ![Pink accent](docs/accent-pink.png)
 
+Hover an item for its details:
+
 <p align="center">
-  <img src="docs/settings.png" alt="The settings panel" width="600">
+  <img src="docs/hover-calendar.png" alt="Calendar" width="270">
+  <img src="docs/hover-network.png" alt="Network details" width="270">
+  <img src="docs/hover-wsl.png" alt="WSL details" width="270">
+</p>
+
+Choose the theme, and which widgets and parts to show:
+
+<p align="center">
+  <img src="docs/settings.png" alt="Theme settings" width="520">
+  <img src="docs/widgets-open.png" alt="Widget settings" width="230">
 </p>
 
 <sub>Screenshots use demo data.</sub>
