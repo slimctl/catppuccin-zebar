@@ -8,6 +8,10 @@ behavior can still change.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-29
+
+The first release outside beta: the same bar as 0.1.0-beta.2.
+
 ## [0.1.0-beta.2] - 2026-12-29
 
 Panels open on click, the bar fits narrower screens, and there are more ways to shape how it looks.
@@ -68,6 +72,7 @@ First beta: a Catppuccin top bar for Zebar 3.x and GlazeWM on Windows.
   transparent background, and any installed font.
 - About tab with the version and the bar's memory use, a feedback button and an exit button.
 
-[Unreleased]: https://github.com/slimctl/catppuccin-zebar/compare/v0.1.0-beta.2...HEAD
+[Unreleased]: https://github.com/slimctl/catppuccin-zebar/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/slimctl/catppuccin-zebar/compare/v0.1.0-beta.2...v0.1.0
 [0.1.0-beta.2]: https://github.com/slimctl/catppuccin-zebar/compare/v0.1.0-beta.1...v0.1.0-beta.2
 [0.1.0-beta.1]: https://github.com/slimctl/catppuccin-zebar/releases/tag/v0.1.0-beta.1
