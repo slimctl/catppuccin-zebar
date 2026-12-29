@@ -2,7 +2,6 @@ import { For } from 'solid-js';
 import { MenuOption } from '../MenuOption';
 import { Section } from './Section';
 
-/** A titled row of options of which one is chosen. */
 export function Choices<T extends string>(props: {
   title: string;
   options: readonly T[];

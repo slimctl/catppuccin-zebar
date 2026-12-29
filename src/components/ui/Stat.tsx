@@ -3,13 +3,10 @@ import { dynamic } from '@solidjs/web';
 import { Show } from 'solid-js';
 import { iconClass, type Level, warningClass } from '../../utils/warning';
 
-/** An icon with a value next to it, as shown in the bar. Both change color for a warning. */
 export function Stat(props: {
   icon: LucideIcon;
-  /** The icon's everyday color, such as 'text-ctp-mauve'. */
   color: string;
   level: Level;
-  /** False when the value is hidden in the settings. */
   value: string | false;
 }) {
   const Icon = dynamic(() => props.icon);

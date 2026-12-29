@@ -7,7 +7,6 @@ import { ExitButton } from './ExitButton';
 import { ThemeOptions } from './ThemeOptions';
 import { WidgetSettings } from './WidgetSettings';
 
-// Space between the bar, the panel and the bottom of the window.
 const GAP = 8;
 
 const TABS = { widgets: 'Widgets', theme: 'Theme' } as const;
@@ -32,7 +31,6 @@ export function SettingsMenu() {
     if (open()) show(true);
   });
 
-  // Close on Escape, on a click elsewhere in the window, or when another window gets focus.
   const onPointerDown = (event: PointerEvent) => {
     if (!root?.contains(event.target as Node)) show(false);
   };

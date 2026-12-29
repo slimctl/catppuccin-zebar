@@ -1,7 +1,6 @@
 import type { JSX } from '@solidjs/web';
 import type { ParentProps } from 'solid-js';
 
-/** One clickable search result. */
 export function ResultButton(
   props: ParentProps<{ onClick: () => void; style?: JSX.CSSProperties }>,
 ) {

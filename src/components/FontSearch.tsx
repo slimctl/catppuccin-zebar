@@ -5,14 +5,12 @@ import { listFonts } from '../zebar/fonts';
 import { ResultButton } from './ui/ResultButton';
 import { SearchBox } from './ui/SearchBox';
 
-/** Picks one of the fonts installed in Windows. */
 export function FontSearch() {
   const [fonts, setFonts] = createSignal<string[]>([]);
   const [query, setQuery] = createSignal('');
   const [status, setStatus] = createSignal<'idle' | 'loading' | 'ready' | 'failed'>('idle');
   const results = () => matchFonts(fonts(), query());
 
-  // Asked only when you start searching, and only once.
   const load = async () => {
     if (status() === 'loading' || status() === 'ready') return;
     setStatus('loading');

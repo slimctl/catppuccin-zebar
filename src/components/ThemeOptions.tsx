@@ -14,7 +14,6 @@ import { FontSearch } from './FontSearch';
 import { Choices } from './ui/Choices';
 import { Section } from './ui/Section';
 
-/** Flavor, accent, icon color, background and font choices. */
 export function ThemeOptions() {
   return (
     <>

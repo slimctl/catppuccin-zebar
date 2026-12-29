@@ -37,7 +37,6 @@ export type Toggle = WidgetKey | PartKey;
 
 export const WIDGET_KEYS = Object.keys(WIDGETS) as WidgetKey[];
 
-/** The hideable parts of a widget with their labels. Empty when it has none. */
 export function partsOf(widget: WidgetKey) {
   const { parts = {} }: Widget = WIDGETS[widget];
   return Object.entries(parts).map(([part, label]) => ({
@@ -51,7 +50,6 @@ const TOGGLE_KEYS = WIDGET_KEYS.flatMap((widget): Toggle[] => [
   ...partsOf(widget).map((part) => part.key),
 ]);
 
-/** Hidden items are stored as a comma-separated list. Unknown names are dropped. */
 export function parseHidden(value: string | null): Toggle[] {
   const names = value?.split(',') ?? [];
   return TOGGLE_KEYS.filter((key) => names.includes(key));

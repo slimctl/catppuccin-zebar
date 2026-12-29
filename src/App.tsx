@@ -47,7 +47,6 @@ export function App() {
           {(media) => <NowPlaying media={media()} />}
         </Show>
       </div>
-      {/* What you glance at: date, time and weather. */}
       {/* The outer div keeps the middle column, even when the pill inside is hidden. */}
       <div>
         <div class="pill gap-3 empty:hidden">
@@ -67,7 +66,6 @@ export function App() {
             <Wsl />
           </Show>
         </div>
-        {/* Controls. A group disappears when everything in it is hidden. */}
         <div class="pill gap-2.5 empty:hidden">
           <Show when={isVisible('keyboard') && output.keyboard}>
             {(keyboard) => <Keyboard layout={keyboard().layout} />}
@@ -80,7 +78,6 @@ export function App() {
             )}
           </Show>
         </div>
-        {/* System */}
         <div class="pill gap-2.5 empty:hidden">
           <Show when={isVisible('network') && hasNetworkParts() && output.network}>
             {(network) => <Network network={network()} publicIp={output.ip?.address} />}

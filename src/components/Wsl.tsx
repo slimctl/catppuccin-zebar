@@ -10,7 +10,6 @@ const REFRESH_MS = 30_000;
 type Distro = Awaited<ReturnType<typeof listDistros>>[number];
 type Usage = Awaited<ReturnType<typeof distroUsage>>;
 
-/** Which WSL distributions run. Shows nothing without WSL, or without permission to ask. */
 export function Wsl() {
   const [distros, setDistros] = createSignal<Distro[]>([]);
   const [usage, setUsage] = createSignal<Record<string, Usage>>({});

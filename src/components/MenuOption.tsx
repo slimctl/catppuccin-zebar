@@ -1,6 +1,5 @@
 import type { ParentProps } from 'solid-js';
 
-/** One on/off choice in the settings panel. */
 export function MenuOption(props: ParentProps<{ active: boolean; onClick: () => void }>) {
   return (
     <button

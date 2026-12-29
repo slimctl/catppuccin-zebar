@@ -2,7 +2,6 @@ import Power from '@lucide/solid/icons/power';
 import { createSignal, onCleanup } from 'solid-js';
 import { exitZebar } from '../zebar/exit';
 
-// How long the button waits for the second click.
 const CONFIRM_MS = 4000;
 
 /** Quits Zebar on the second click, so that one stray click does not. */

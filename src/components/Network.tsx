@@ -15,7 +15,6 @@ import { iconClass, warningClass } from '../utils/warning';
 import type { Output } from '../zebar/providers';
 import { Detail, HoverPanel } from './HoverPanel';
 
-/** A download or upload speed. */
 function Speed(props: { icon: LucideIcon; bytes: number; connected: boolean }) {
   const Icon = dynamic(() => props.icon);
   const value = () => speed(props.bytes);
@@ -24,7 +23,6 @@ function Speed(props: { icon: LucideIcon; bytes: number; connected: boolean }) {
     <span
       class={[
         'flex items-center gap-1',
-        // Red along with the network icon when there is no connection.
         props.connected ? 'text-ctp-subtext1' : warningClass('critical'),
         // Idle speeds are dimmed, but not while disconnected: the warning has to stay bright.
         { 'opacity-70 latte:opacity-100': props.connected && value().idle },

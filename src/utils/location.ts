@@ -1,4 +1,3 @@
-/** A place picked for the weather. */
 export type City = { name: string; latitude: number; longitude: number };
 
 export function parseCity(value: string | null): City | null {

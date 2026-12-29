@@ -30,7 +30,6 @@ export function closePanel(id: string) {
   restoreWindow();
 }
 
-/** For when the mouse leaves. Coming back within the delay keeps the panel open. */
 export function closePanelSoon(id: string) {
   if (current?.id !== id || current.pinned) return;
   clearTimeout(timer);

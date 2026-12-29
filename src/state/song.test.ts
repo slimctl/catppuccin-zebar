@@ -16,7 +16,6 @@ const track = (changes: Partial<NonNullable<Session>> = {}) =>
 
 let dispose: () => void;
 
-/** Runs createSong against a player that the test controls. */
 function play(initial: Session) {
   const [session, setSession] = createSignal({ current: initial });
   const song = createRoot((disposeRoot) => {

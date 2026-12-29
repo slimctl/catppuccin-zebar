@@ -3,20 +3,16 @@ import { MenuOption } from '../MenuOption';
 import { Section } from './Section';
 import { TextInput } from './TextInput';
 
-/** A titled search field. The results go in as children. */
 export function SearchBox(
   props: ParentProps<{
     title: Element;
     placeholder: string;
     query: string;
     onQuery: (query: string) => void;
-    /** Pressing Enter. */
     onSubmit?: () => void;
     onFocus?: () => void;
-    /** Shows a button that goes back to the default. */
     onReset?: () => void;
     resetLabel: string;
-    /** A status line below the results. Empty shows nothing. */
     message: string;
   }>,
 ) {

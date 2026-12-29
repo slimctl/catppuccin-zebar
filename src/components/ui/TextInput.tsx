@@ -1,6 +1,5 @@
 import type { JSX } from '@solidjs/web';
 
-/** A rounded text field. Takes the usual input attributes. */
 export function TextInput(props: Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'class'>) {
   return (
     <input

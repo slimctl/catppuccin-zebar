@@ -2,12 +2,10 @@ import type { JSX } from '@solidjs/web';
 import { onCleanup, type ParentProps } from 'solid-js';
 import { closePanel, closePanelSoon, isOpen, openPanel } from '../state/panel';
 
-// Space below the panel.
 const GAP = 8;
 // Smallest distance to the right edge of the screen.
 const MARGIN = 12;
 
-/** A bar item that shows a panel below itself while the mouse is over either of them. */
 export function HoverPanel(
   props: ParentProps<{
     title: string;
@@ -63,7 +61,6 @@ export function HoverPanel(
   );
 }
 
-/** A label and value row inside a panel. */
 export function Detail(props: { label: string; value: string }) {
   return (
     <div class="flex justify-between gap-3">

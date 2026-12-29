@@ -4,10 +4,8 @@ import { type City, searchUrl, toResults } from '../utils/location';
 import { ResultButton } from './ui/ResultButton';
 import { SearchBox } from './ui/SearchBox';
 
-// How long typing has to pause before searching.
 const TYPING_PAUSE_MS = 500;
 
-/** Picks the city for the weather. */
 export function CitySearch() {
   const [results, setResults] = createSignal<ReturnType<typeof toResults>>([]);
   const [message, setMessage] = createSignal('');
@@ -17,7 +15,6 @@ export function CitySearch() {
   // Counts searches, so that a slow answer to an older one is ignored.
   let latest = 0;
 
-  // Forgets the waiting or running search and what it showed.
   const reset = () => {
     clearTimeout(timer);
     latest++;
@@ -69,7 +66,6 @@ export function CitySearch() {
       placeholder="Search a city"
       query={query()}
       onQuery={onQuery}
-      // Enter searches without waiting.
       onSubmit={search}
       onReset={city() ? () => choose(null) : undefined}
       resetLabel="Automatic"

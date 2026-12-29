@@ -3,7 +3,6 @@ import { monthGrid } from '../utils/calendar';
 
 const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 
-/** The current month, with today highlighted. */
 export function Calendar(props: { today: Date }) {
   return (
     <div class="grid grid-cols-7 justify-items-center gap-1 tabular-nums">
