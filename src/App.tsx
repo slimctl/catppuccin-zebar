@@ -26,8 +26,9 @@ export function App() {
     <main
       class={[
         'grid h-(--bar-height,100%) grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] items-center gap-2 whitespace-nowrap px-2 font-medium text-ctp-text text-xs',
-        // The window itself is transparent, so without this only the pills show.
-        { 'bg-ctp-crust': background() === 'filled' },
+        // The window itself is transparent, so without this only the pills show. The line keeps
+        // the bar apart from a window of the same color below it.
+        { 'border-ctp-surface0 border-b bg-ctp-crust': background() === 'filled' },
       ]}
     >
       <div class="flex gap-2 justify-self-start">
