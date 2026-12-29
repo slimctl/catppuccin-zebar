@@ -13,6 +13,7 @@ export function Cpu(props: { cpu: NonNullable<Output['cpu']> }) {
       label={
         <Stat
           icon={CpuIcon}
+          name="CPU"
           color="text-ctp-mauve"
           level={usageLevel(props.cpu.usage)}
           value={isVisible('cpu.percent') && `${Math.round(props.cpu.usage)}%`}

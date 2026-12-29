@@ -8,8 +8,17 @@ import {
   setBackground,
   setFlavor,
   setIconColors,
+  setStatStyle,
+  statStyle,
 } from '../state/preferences';
-import { ACCENTS, accentColor, BACKGROUNDS, FLAVORS, ICON_COLORS } from '../utils/theme';
+import {
+  ACCENTS,
+  accentColor,
+  BACKGROUNDS,
+  FLAVORS,
+  ICON_COLORS,
+  STAT_STYLES,
+} from '../utils/theme';
 import { FontSearch } from './FontSearch';
 import { Choices } from './ui/Choices';
 import { Section } from './ui/Section';
@@ -43,6 +52,7 @@ export function ThemeOptions() {
         </div>
       </Section>
       <Choices title="Icons" options={ICON_COLORS} value={iconColors()} onChoose={setIconColors} />
+      <Choices title="Stats" options={STAT_STYLES} value={statStyle()} onChoose={setStatStyle} />
       <Choices
         title="Background"
         options={BACKGROUNDS}

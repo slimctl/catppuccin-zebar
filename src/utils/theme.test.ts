@@ -6,6 +6,7 @@ import {
   parseBackground,
   parseFlavor,
   parseIconColors,
+  parseStatStyle,
 } from './theme';
 
 describe('parseFlavor', () => {
@@ -30,6 +31,13 @@ describe('parseBackground', () => {
   it('accepts transparent and is filled by default', () => {
     expect(parseBackground('transparent')).toBe('transparent');
     expect(parseBackground(null)).toBe('filled');
+  });
+});
+
+describe('parseStatStyle', () => {
+  it('accepts text and shows icons by default', () => {
+    expect(parseStatStyle('text')).toBe('text');
+    expect(parseStatStyle(null)).toBe('icons');
   });
 });
 

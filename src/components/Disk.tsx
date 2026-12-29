@@ -22,6 +22,7 @@ export function Disk(props: { disks: Drive[] }) {
           label={
             <Stat
               icon={HardDrive}
+              name="DISK"
               color="text-ctp-teal"
               level={level(main())}
               value={isVisible('disk.free') && free(main())}

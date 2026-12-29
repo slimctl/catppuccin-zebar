@@ -30,6 +30,7 @@ export function Memory(props: { memory: NonNullable<Output['memory']> }) {
       label={
         <Stat
           icon={MemoryStick}
+          name="RAM"
           color="text-ctp-green"
           level={usageLevel(props.memory.usage)}
           value={isVisible('memory.percent') && `${Math.round(props.memory.usage)}%`}

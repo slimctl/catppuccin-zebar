@@ -1,10 +1,11 @@
 import Terminal from '@lucide/solid/icons/terminal';
 import { createSignal, For, onCleanup, Show } from 'solid-js';
-import { isVisible } from '../state/preferences';
+import { isVisible, statStyle } from '../state/preferences';
 import { formatGigabytes } from '../utils/format';
 import { distroUsage, listDistros, openTerminal } from '../zebar/wsl';
 import { Detail, Panel } from './Panel';
 import { ActionButton } from './ui/ActionButton';
+import { Named } from './ui/Stat';
 
 const REFRESH_MS = 30_000;
 
@@ -58,26 +59,35 @@ export function Wsl() {
     return used == null ? '…' : `${formatGigabytes(used)} GB`;
   };
 
+  const color = () =>
+    running().length ? 'text-ctp-sapphire accent-icons:text-accent' : 'text-ctp-overlay1';
+  const BarIcon = () => <Terminal size={14} class={color()} />;
+  const Status = () => (
+    <Show when={isVisible('wsl.status')}>
+      {/* A narrow screen has no room for the name, which the panel shows too. */}
+      <span class="hidden max-w-24 truncate 2xl:inline">{status()}</span>
+    </Show>
+  );
+
   return (
     <Show when={distros().length > 0}>
       <Panel
         title="WSL"
         onOpen={loadUsage}
         label={
-          <>
-            <Terminal
-              size={14}
-              class={
-                running().length
-                  ? 'text-ctp-sapphire accent-icons:text-accent'
-                  : 'text-ctp-overlay1'
-              }
-            />
-            <Show when={isVisible('wsl.status')}>
-              {/* A narrow screen has no room for the name, which the panel shows too. */}
-              <span class="hidden max-w-24 truncate 2xl:inline">{status()}</span>
-            </Show>
-          </>
+          <Show
+            when={statStyle() === 'text'}
+            fallback={
+              <>
+                <BarIcon />
+                <Status />
+              </>
+            }
+          >
+            <Named name="WSL" color={color()}>
+              <Status />
+            </Named>
+          </Show>
         }
       >
         <For each={distros()}>

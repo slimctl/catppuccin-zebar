@@ -3,7 +3,13 @@ import { createSignal } from 'solid-js';
 import { DEFAULT_DATE_FORMAT, DEFAULT_TIME_FORMAT } from '../utils/clock';
 import { parseCity } from '../utils/location';
 import { parseHidden, type Toggle, toggled } from '../utils/settings';
-import { parseAccent, parseBackground, parseFlavor, parseIconColors } from '../utils/theme';
+import {
+  parseAccent,
+  parseBackground,
+  parseFlavor,
+  parseIconColors,
+  parseStatStyle,
+} from '../utils/theme';
 import { isNarrow } from './screen';
 
 const listeners = new AbortController();
@@ -35,6 +41,7 @@ function createPreference<T>(
 export const [flavor, setFlavor] = createPreference('flavor', parseFlavor);
 export const [accent, setAccent] = createPreference('accent', parseAccent);
 export const [iconColors, setIconColors] = createPreference('icons', parseIconColors);
+export const [statStyle, setStatStyle] = createPreference('stats', parseStatStyle);
 export const [background, setBackground] = createPreference('background', parseBackground);
 /** An installed font's name. Empty means the default font. */
 export const [font, setFont] = createPreference('font', (stored) => stored ?? '');

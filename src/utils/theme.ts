@@ -47,3 +47,11 @@ export type IconColors = (typeof ICON_COLORS)[number];
 export function parseIconColors(value: string | null): IconColors {
   return ICON_COLORS.find((colors) => colors === value) ?? 'colorful';
 }
+
+/** How CPU, memory, disk and WSL are named on the bar. */
+export const STAT_STYLES = ['icons', 'text'] as const;
+export type StatStyle = (typeof STAT_STYLES)[number];
+
+export function parseStatStyle(value: string | null): StatStyle {
+  return STAT_STYLES.find((style) => style === value) ?? 'icons';
+}
