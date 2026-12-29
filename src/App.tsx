@@ -1,5 +1,6 @@
 import { Show } from 'solid-js';
 import { Battery } from './components/Battery';
+import { Bluetooth } from './components/Bluetooth';
 import { Clock } from './components/Clock';
 import { Cpu } from './components/Cpu';
 import { Disk } from './components/Disk';
@@ -76,6 +77,9 @@ export function App() {
           </Show>
         </div>
         <div class="pill gap-2.5 empty:hidden">
+          <Show when={isVisible('bluetooth')}>
+            <Bluetooth />
+          </Show>
           <Show when={isShown('network', isVisible) && output.network}>
             {(network) => <Network network={network()} publicIp={output.ip?.address} />}
           </Show>

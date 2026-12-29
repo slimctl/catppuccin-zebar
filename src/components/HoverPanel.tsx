@@ -26,6 +26,11 @@ export function HoverPanel(
     props.onOpen?.();
   };
 
+  // Content that arrives after opening makes the panel taller, and the window has to follow.
+  const resizeObserver = new ResizeObserver(() => {
+    if (isOpen(id()) && panel) openPanel(id(), panel.offsetHeight + GAP);
+  });
+
   const hide = (event: MouseEvent) => {
     if (event.buttons === 0) return closePanelSoon(id());
     // Dragging (the volume slider) may leave the panel: decide when the button is released.
@@ -35,7 +40,10 @@ export function HoverPanel(
     window.addEventListener('mouseup', release, { once: true });
   };
 
-  onCleanup(() => closePanel(id()));
+  onCleanup(() => {
+    resizeObserver.disconnect();
+    closePanel(id());
+  });
 
   return (
     <span
@@ -48,7 +56,10 @@ export function HoverPanel(
       {props.label}
       {/* Always mounted, so that its height can be measured before opening. */}
       <div
-        ref={(element) => (panel = element)}
+        ref={(element) => {
+          panel = element;
+          resizeObserver.observe(element);
+        }}
         class={[
           'fixed top-(--bar-height,100vh) flex w-60 select-text flex-col gap-2 rounded-2xl border border-ctp-surface0 bg-ctp-base p-3 text-ctp-text',
           isOpen(props.title) ? 'visible' : 'invisible',

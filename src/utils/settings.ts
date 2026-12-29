@@ -16,6 +16,7 @@ export const WIDGETS = {
   wsl: { label: 'WSL', parts: { status: 'Status text' } },
   keyboard: { label: 'Keyboard', parts: { layout: 'Layout name' } },
   volume: { label: 'Volume', parts: { percent: 'Percentage' } },
+  bluetooth: { label: 'Bluetooth' },
   network: {
     label: 'Network',
     parts: { icon: 'Icon', name: 'Wi-Fi name', download: 'Download', upload: 'Upload' },
